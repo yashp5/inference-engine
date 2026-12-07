@@ -73,7 +73,7 @@ run:
 #   make run-worker PYTHON=python3.12
 .PHONY: run-worker
 run-worker:
-	$(PYTHON) cmd/worker/worker.py
+	$(PYTHON) cmd/worker/worker.py --mode stream
 
 BENCH_MIX   ?= 16:0.8,256:0.2
 BENCH_SWEEP ?= 8,16,32
@@ -134,3 +134,29 @@ help:
 	@echo "                (default: venv/bin/python, i.e. cmd/worker/venv)"
 	@echo "                Example: make test WORKER_PY=../../venv/bin/python"
 	@echo ""
+
+REPO_ROOT := $(shell dir="$(abspath $(dir $(lastword $(MAKEFILE_LIST))))"; while :; do if [ -f "$$dir/proto/inference.proto" ]; then printf '%s' "$$dir"; break; fi; [ "$$dir" = / ] && break; dir=$$(dirname "$$dir"); done)
+ifeq ($(REPO_ROOT),)
+$(error Could not find proto/inference.proto in the Makefile directory or any parent directory)
+endif
+
+.PHONY: frontend
+
+frontend: generate-ts viz-dev viz-build viz-test
+
+.PHONY: generate-ts
+generate-ts:
+	mkdir -p "$(REPO_ROOT)/web/viz/src/gen"
+	protoc --plugin=protoc-gen-ts_proto="$(REPO_ROOT)/web/viz/node_modules/.bin/protoc-gen-ts_proto" --ts_proto_out="$(REPO_ROOT)/web/viz/src/gen" --ts_proto_opt=outputEncodeMethods=false,outputClientImpl=false,forceLong=number,oneof=unions,outputServices=none,enumsAsLiterals=true --proto_path="$(REPO_ROOT)/proto" "$(REPO_ROOT)/proto/inference.proto"
+
+.PHONY: viz-dev
+viz-dev:
+	pnpm --dir "$(REPO_ROOT)/web/viz" run dev
+
+.PHONY: viz-build
+viz-build:
+	pnpm --dir "$(REPO_ROOT)/web/viz" run build
+
+.PHONY: viz-test
+viz-test:
+	pnpm --dir "$(REPO_ROOT)/web/viz" exec vitest run

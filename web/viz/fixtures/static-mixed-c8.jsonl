@@ -1,0 +1,1224 @@
+{"header": {"version": 1, "source": "recorder-py", "policy": "static", "nSlots": 8, "perSeqCtx": 512, "nBatch": 512, "model": "llama 1B Q4_K - Medium", "workload": "16:0.8,256:0.2 c=8 n=12"}}
+{"tUs": "20", "gateway": {"arrived": {"requestId": "R1", "maxTokens": 16}}}
+{"tUs": "35", "gateway": {"arrived": {"requestId": "R2", "maxTokens": 256}}}
+{"tUs": "43", "gateway": {"arrived": {"requestId": "R3", "maxTokens": 16}}}
+{"tUs": "49", "gateway": {"arrived": {"requestId": "R4", "maxTokens": 16}}}
+{"tUs": "55", "gateway": {"arrived": {"requestId": "R5", "maxTokens": 16}}}
+{"tUs": "59", "gateway": {"arrived": {"requestId": "R6", "maxTokens": 16}}}
+{"tUs": "63", "gateway": {"arrived": {"requestId": "R7", "maxTokens": 16}}}
+{"tUs": "66", "gateway": {"arrived": {"requestId": "R8", "maxTokens": 16}}}
+{"tUs": "19360", "engine": {"admitted": {"requestId": "R1"}}}
+{"tUs": "87135", "engine": {"token": {"requestId": "R1", "text": "4", "tokenId": 29946}}}
+{"tUs": "87176", "engine": {"stats": {"step": "1", "activeSlots": 1, "freeSlots": 7, "waiting": 7, "batchTokens": 6, "prefillTokens": 6, "stepTimeUs": 18957, "kvUsed": 6}}}
+{"tUs": "120223", "engine": {"admitted": {"requestId": "R2", "slotId": 1}}}
+{"tUs": "129370", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Paris", "tokenId": 3681}}}
+{"tUs": "129449", "engine": {"token": {"requestId": "R1", "text": ".", "tokenId": 29889, "index": 1}}}
+{"tUs": "129474", "engine": {"stats": {"step": "2", "activeSlots": 2, "freeSlots": 6, "waiting": 6, "batchTokens": 7, "prefillTokens": 6, "stepTimeUs": 32941, "kvUsed": 13}}}
+{"tUs": "168443", "engine": {"admitted": {"requestId": "R3", "slotId": 2}}}
+{"tUs": "183527", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " A", "tokenId": 319}}}
+{"tUs": "183609", "engine": {"token": {"requestId": "R1", "text": "\n", "tokenId": 13, "index": 2}}}
+{"tUs": "183669", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 1}}}
+{"tUs": "183690", "engine": {"stats": {"step": "3", "activeSlots": 3, "freeSlots": 5, "waiting": 5, "batchTokens": 13, "prefillTokens": 11, "stepTimeUs": 38864, "kvUsed": 26}}}
+{"tUs": "216877", "engine": {"admitted": {"requestId": "R4", "slotId": 3}}}
+{"tUs": "239001", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": "4", "tokenId": 29946}}}
+{"tUs": "239079", "engine": {"token": {"requestId": "R1", "text": "\n", "tokenId": 13, "index": 3}}}
+{"tUs": "239137", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 2}}}
+{"tUs": "239200", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " queue", "tokenId": 9521, "index": 1}}}
+{"tUs": "239220", "engine": {"stats": {"step": "4", "activeSlots": 4, "freeSlots": 4, "waiting": 4, "batchTokens": 9, "prefillTokens": 6, "stepTimeUs": 33104, "kvUsed": 35}}}
+{"tUs": "272923", "engine": {"admitted": {"requestId": "R5", "slotId": 4}}}
+{"tUs": "294468", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": " Paris", "tokenId": 3681}}}
+{"tUs": "294541", "engine": {"token": {"requestId": "R1", "text": "2", "tokenId": 29906, "index": 4}}}
+{"tUs": "294598", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 3}}}
+{"tUs": "294654", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " is", "tokenId": 338, "index": 2}}}
+{"tUs": "294708", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": ".", "tokenId": 29889, "index": 1}}}
+{"tUs": "294727", "engine": {"stats": {"step": "5", "activeSlots": 5, "freeSlots": 3, "waiting": 3, "batchTokens": 10, "prefillTokens": 6, "stepTimeUs": 33616, "kvUsed": 45}}}
+{"tUs": "333353", "engine": {"admitted": {"requestId": "R6", "slotId": 5}}}
+{"tUs": "359154", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " A", "tokenId": 319}}}
+{"tUs": "359250", "engine": {"token": {"requestId": "R1", "text": ".", "tokenId": 29889, "index": 5}}}
+{"tUs": "359314", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "2", "tokenId": 29906, "index": 4}}}
+{"tUs": "359373", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " a", "tokenId": 263, "index": 3}}}
+{"tUs": "359429", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": "\n", "tokenId": 13, "index": 2}}}
+{"tUs": "359483", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": ".", "tokenId": 29889, "index": 1}}}
+{"tUs": "359504", "engine": {"stats": {"step": "6", "activeSlots": 6, "freeSlots": 2, "waiting": 2, "batchTokens": 16, "prefillTokens": 11, "stepTimeUs": 38537, "kvUsed": 61}}}
+{"tUs": "392006", "engine": {"admitted": {"requestId": "R7", "slotId": 6}}}
+{"tUs": "425502", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": "4", "tokenId": 29946}}}
+{"tUs": "425584", "engine": {"token": {"requestId": "R1", "text": " The", "tokenId": 450, "index": 6}}}
+{"tUs": "425647", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 5}}}
+{"tUs": "425710", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " collection", "tokenId": 4333, "index": 4}}}
+{"tUs": "425770", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": "\n", "tokenId": 13, "index": 3}}}
+{"tUs": "425827", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": "\n", "tokenId": 13, "index": 2}}}
+{"tUs": "425884", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " queue", "tokenId": 9521, "index": 1}}}
+{"tUs": "425904", "engine": {"stats": {"step": "7", "activeSlots": 7, "freeSlots": 1, "waiting": 1, "batchTokens": 12, "prefillTokens": 6, "stepTimeUs": 32418, "kvUsed": 73}}}
+{"tUs": "458912", "engine": {"admitted": {"requestId": "R8", "slotId": 7}}}
+{"tUs": "497251", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": " Paris", "tokenId": 3681}}}
+{"tUs": "497353", "engine": {"token": {"requestId": "R1", "text": " sum", "tokenId": 2533, "index": 7}}}
+{"tUs": "497414", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " B", "tokenId": 350, "index": 6}}}
+{"tUs": "497471", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " of", "tokenId": 310, "index": 5}}}
+{"tUs": "497525", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": "2", "tokenId": 29906, "index": 4}}}
+{"tUs": "497580", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": "\n", "tokenId": 13, "index": 3}}}
+{"tUs": "497656", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " is", "tokenId": 338, "index": 2}}}
+{"tUs": "497709", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": ".", "tokenId": 29889, "index": 1}}}
+{"tUs": "497727", "engine": {"stats": {"step": "8", "activeSlots": 8, "batchTokens": 13, "prefillTokens": 6, "stepTimeUs": 32911, "kvUsed": 86}}}
+{"tUs": "539292", "engine": {"token": {"requestId": "R1", "text": " of", "tokenId": 310, "index": 8}}}
+{"tUs": "539356", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 7}}}
+{"tUs": "539409", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " items", "tokenId": 4452, "index": 6}}}
+{"tUs": "539453", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": ".", "tokenId": 29889, "index": 5}}}
+{"tUs": "539499", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": "2", "tokenId": 29906, "index": 4}}}
+{"tUs": "539542", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " a", "tokenId": 263, "index": 3}}}
+{"tUs": "539586", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": "\n", "tokenId": 13, "index": 2}}}
+{"tUs": "539632", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": ".", "tokenId": 29889, "index": 1}}}
+{"tUs": "539650", "engine": {"stats": {"step": "9", "activeSlots": 8, "batchTokens": 8, "stepTimeUs": 1118, "kvUsed": 94}}}
+{"tUs": "580552", "engine": {"token": {"requestId": "R1", "text": " the", "tokenId": 278, "index": 9}}}
+{"tUs": "580624", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "C", "tokenId": 29907, "index": 8}}}
+{"tUs": "580673", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " that", "tokenId": 393, "index": 7}}}
+{"tUs": "580718", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": " The", "tokenId": 450, "index": 6}}}
+{"tUs": "580772", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": ".", "tokenId": 29889, "index": 5}}}
+{"tUs": "580816", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " collection", "tokenId": 4333, "index": 4}}}
+{"tUs": "580859", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": "\n", "tokenId": 13, "index": 3}}}
+{"tUs": "580902", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": "\n", "tokenId": 13, "index": 2}}}
+{"tUs": "580918", "engine": {"stats": {"step": "10", "activeSlots": 8, "batchTokens": 8, "stepTimeUs": 562, "kvUsed": 102}}}
+{"tUs": "621787", "engine": {"token": {"requestId": "R1", "text": " first", "tokenId": 937, "index": 10}}}
+{"tUs": "621867", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 9}}}
+{"tUs": "621924", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " are", "tokenId": 526, "index": 8}}}
+{"tUs": "621980", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": " sum", "tokenId": 2533, "index": 7}}}
+{"tUs": "622033", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": " B", "tokenId": 350, "index": 6}}}
+{"tUs": "622085", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " of", "tokenId": 310, "index": 5}}}
+{"tUs": "622137", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": "2", "tokenId": 29906, "index": 4}}}
+{"tUs": "622188", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": "\n", "tokenId": 13, "index": 3}}}
+{"tUs": "622207", "engine": {"stats": {"step": "11", "activeSlots": 8, "batchTokens": 8, "stepTimeUs": 499, "kvUsed": 110}}}
+{"tUs": "663147", "engine": {"token": {"requestId": "R1", "text": " ", "tokenId": 29871, "index": 11}}}
+{"tUs": "663230", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 10}}}
+{"tUs": "663301", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " arranged", "tokenId": 21050, "index": 9}}}
+{"tUs": "663368", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": " of", "tokenId": 310, "index": 8}}}
+{"tUs": "663432", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": ".", "tokenId": 29889, "index": 7}}}
+{"tUs": "663496", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " items", "tokenId": 4452, "index": 6}}}
+{"tUs": "663561", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": ".", "tokenId": 29889, "index": 5}}}
+{"tUs": "663625", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": "2", "tokenId": 29906, "index": 4}}}
+{"tUs": "663647", "engine": {"stats": {"step": "12", "activeSlots": 8, "batchTokens": 8, "stepTimeUs": 589, "kvUsed": 118}}}
+{"tUs": "704646", "engine": {"token": {"requestId": "R1", "text": "1", "tokenId": 29896, "index": 12}}}
+{"tUs": "704741", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 11}}}
+{"tUs": "704818", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " in", "tokenId": 297, "index": 10}}}
+{"tUs": "704890", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": " the", "tokenId": 278, "index": 9}}}
+{"tUs": "704971", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": "C", "tokenId": 29907, "index": 8}}}
+{"tUs": "705049", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " that", "tokenId": 393, "index": 7}}}
+{"tUs": "705122", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": " The", "tokenId": 450, "index": 6}}}
+{"tUs": "705193", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": ".", "tokenId": 29889, "index": 5}}}
+{"tUs": "705217", "engine": {"stats": {"step": "13", "activeSlots": 8, "batchTokens": 8, "stepTimeUs": 641, "kvUsed": 126}}}
+{"tUs": "746248", "engine": {"token": {"requestId": "R1", "text": "0", "tokenId": 29900, "index": 13}}}
+{"tUs": "746329", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 12}}}
+{"tUs": "746400", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " a", "tokenId": 263, "index": 11}}}
+{"tUs": "746467", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": " first", "tokenId": 937, "index": 10}}}
+{"tUs": "746534", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": ".", "tokenId": 29889, "index": 9}}}
+{"tUs": "746601", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " are", "tokenId": 526, "index": 8}}}
+{"tUs": "746665", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": " sum", "tokenId": 2533, "index": 7}}}
+{"tUs": "746732", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": " B", "tokenId": 350, "index": 6}}}
+{"tUs": "746753", "engine": {"stats": {"step": "14", "activeSlots": 8, "batchTokens": 8, "stepTimeUs": 697, "kvUsed": 134}}}
+{"tUs": "787917", "engine": {"token": {"requestId": "R1", "text": " natural", "tokenId": 5613, "index": 14}}}
+{"tUs": "788017", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 13}}}
+{"tUs": "788098", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " specific", "tokenId": 2702, "index": 12}}}
+{"tUs": "788173", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": " ", "tokenId": 29871, "index": 11}}}
+{"tUs": "788244", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": " The", "tokenId": 450, "index": 10}}}
+{"tUs": "788315", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " arranged", "tokenId": 21050, "index": 9}}}
+{"tUs": "788389", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": " of", "tokenId": 310, "index": 8}}}
+{"tUs": "788461", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": ".", "tokenId": 29889, "index": 7}}}
+{"tUs": "788485", "engine": {"stats": {"step": "15", "activeSlots": 8, "batchTokens": 8, "stepTimeUs": 634, "kvUsed": 142}}}
+{"tUs": "829585", "engine": {"token": {"requestId": "R1", "text": " numbers", "tokenId": 3694, "index": 15}}}
+{"tUs": "829622", "engine": {"finished": {"requestId": "R1", "reason": "FINISH_REASON_LENGTH", "tokensGenerated": 16}}}
+{"tUs": "829632", "gateway": {"arrived": {"requestId": "R9", "maxTokens": 16}}}
+{"tUs": "829744", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 14}}}
+{"tUs": "829831", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": " order", "tokenId": 1797, "index": 13}}}
+{"tUs": "829906", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": "1", "tokenId": 29896, "index": 12}}}
+{"tUs": "829983", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": " capital", "tokenId": 7483, "index": 11}}}
+{"tUs": "830061", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " in", "tokenId": 297, "index": 10}}}
+{"tUs": "830137", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": " the", "tokenId": 278, "index": 9}}}
+{"tUs": "830222", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": "C", "tokenId": 29907, "index": 8}}}
+{"tUs": "830247", "engine": {"stats": {"step": "16", "activeSlots": 7, "freeSlots": 1, "batchTokens": 8, "stepTimeUs": 708, "kvUsed": 129}}}
+{"tUs": "871205", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 15}}}
+{"tUs": "871315", "engine": {"token": {"requestId": "R3", "slotId": 2, "text": ".", "tokenId": 29889, "index": 14}}}
+{"tUs": "871406", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": "0", "tokenId": 29900, "index": 13}}}
+{"tUs": "871492", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": " of", "tokenId": 310, "index": 12}}}
+{"tUs": "871573", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " a", "tokenId": 263, "index": 11}}}
+{"tUs": "871655", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": " first", "tokenId": 937, "index": 10}}}
+{"tUs": "871737", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": ".", "tokenId": 29889, "index": 9}}}
+{"tUs": "871767", "engine": {"stats": {"step": "17", "activeSlots": 7, "freeSlots": 1, "waiting": 1, "batchTokens": 7, "stepTimeUs": 1491, "kvUsed": 136}}}
+{"tUs": "911418", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 16}}}
+{"tUs": "911560", "engine": {"token": {"requestId": "R3", "slotId": 2, "tokenId": 2, "index": 15}}}
+{"tUs": "911594", "engine": {"finished": {"requestId": "R3", "slotId": 2, "reason": "FINISH_REASON_LENGTH", "tokensGenerated": 16}}}
+{"tUs": "911607", "gateway": {"arrived": {"requestId": "R10", "maxTokens": 16}}}
+{"tUs": "911724", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": " natural", "tokenId": 5613, "index": 14}}}
+{"tUs": "911821", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": " ancient", "tokenId": 12297, "index": 13}}}
+{"tUs": "911921", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " specific", "tokenId": 2702, "index": 12}}}
+{"tUs": "912019", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": " ", "tokenId": 29871, "index": 11}}}
+{"tUs": "912108", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": " The", "tokenId": 450, "index": 10}}}
+{"tUs": "912139", "engine": {"stats": {"step": "18", "activeSlots": 6, "freeSlots": 2, "waiting": 1, "batchTokens": 7, "stepTimeUs": 757, "kvUsed": 117}}}
+{"tUs": "950298", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 17}}}
+{"tUs": "950397", "engine": {"token": {"requestId": "R4", "slotId": 3, "text": " numbers", "tokenId": 3694, "index": 15}}}
+{"tUs": "950420", "engine": {"finished": {"requestId": "R4", "slotId": 3, "reason": "FINISH_REASON_LENGTH", "tokensGenerated": 16}}}
+{"tUs": "950430", "gateway": {"arrived": {"requestId": "R11", "maxTokens": 256}}}
+{"tUs": "950535", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": " Rome", "tokenId": 9184, "index": 14}}}
+{"tUs": "950638", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": " order", "tokenId": 1797, "index": 13}}}
+{"tUs": "950734", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": "1", "tokenId": 29896, "index": 12}}}
+{"tUs": "950825", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": " capital", "tokenId": 7483, "index": 11}}}
+{"tUs": "950854", "engine": {"stats": {"step": "19", "activeSlots": 5, "freeSlots": 3, "waiting": 2, "batchTokens": 6, "stepTimeUs": 12142, "kvUsed": 102}}}
+{"tUs": "983879", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 18}}}
+{"tUs": "983986", "engine": {"token": {"requestId": "R5", "slotId": 4, "text": " was", "tokenId": 471, "index": 15}}}
+{"tUs": "984008", "engine": {"finished": {"requestId": "R5", "slotId": 4, "reason": "FINISH_REASON_LENGTH", "tokensGenerated": 16}}}
+{"tUs": "984018", "gateway": {"arrived": {"requestId": "R12", "maxTokens": 16}}}
+{"tUs": "984121", "engine": {"token": {"requestId": "R6", "slotId": 5, "text": ".", "tokenId": 29889, "index": 14}}}
+{"tUs": "984213", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": "0", "tokenId": 29900, "index": 13}}}
+{"tUs": "984295", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": " of", "tokenId": 310, "index": 12}}}
+{"tUs": "984321", "engine": {"stats": {"step": "20", "activeSlots": 4, "freeSlots": 4, "waiting": 3, "batchTokens": 5, "stepTimeUs": 11286, "kvUsed": 86}}}
+{"tUs": "1018561", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 19}}}
+{"tUs": "1018656", "engine": {"token": {"requestId": "R6", "slotId": 5, "tokenId": 2, "index": 15}}}
+{"tUs": "1018679", "engine": {"finished": {"requestId": "R6", "slotId": 5, "reason": "FINISH_REASON_LENGTH", "tokensGenerated": 16}}}
+{"tUs": "1018787", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": " natural", "tokenId": 5613, "index": 14}}}
+{"tUs": "1018884", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": " ancient", "tokenId": 12297, "index": 13}}}
+{"tUs": "1018912", "engine": {"stats": {"step": "21", "activeSlots": 3, "freeSlots": 5, "waiting": 4, "batchTokens": 4, "stepTimeUs": 11812, "kvUsed": 64}}}
+{"tUs": "1045835", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "3", "tokenId": 29941, "index": 20}}}
+{"tUs": "1045928", "engine": {"token": {"requestId": "R7", "slotId": 6, "text": " numbers", "tokenId": 3694, "index": 15}}}
+{"tUs": "1045948", "engine": {"finished": {"requestId": "R7", "slotId": 6, "reason": "FINISH_REASON_LENGTH", "tokensGenerated": 16}}}
+{"tUs": "1046043", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": " Rome", "tokenId": 9184, "index": 14}}}
+{"tUs": "1046067", "engine": {"stats": {"step": "22", "activeSlots": 2, "freeSlots": 6, "waiting": 4, "batchTokens": 3, "stepTimeUs": 11765, "kvUsed": 46}}}
+{"tUs": "1066761", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 21}}}
+{"tUs": "1066859", "engine": {"token": {"requestId": "R8", "slotId": 7, "text": " was", "tokenId": 471, "index": 15}}}
+{"tUs": "1066879", "engine": {"finished": {"requestId": "R8", "slotId": 7, "reason": "FINISH_REASON_LENGTH", "tokensGenerated": 16}}}
+{"tUs": "1066917", "engine": {"stats": {"step": "23", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 2, "stepTimeUs": 11588, "kvUsed": 27}}}
+{"tUs": "1077721", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " A", "tokenId": 319, "index": 22}}}
+{"tUs": "1077751", "engine": {"stats": {"step": "24", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 1448, "kvUsed": 28}}}
+{"tUs": "1088266", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 23}}}
+{"tUs": "1088293", "engine": {"stats": {"step": "25", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 599, "kvUsed": 29}}}
+{"tUs": "1098886", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "D", "tokenId": 29928, "index": 24}}}
+{"tUs": "1098929", "engine": {"stats": {"step": "26", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 543, "kvUsed": 30}}}
+{"tUs": "1110218", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 25}}}
+{"tUs": "1110359", "engine": {"stats": {"step": "27", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 666, "kvUsed": 31}}}
+{"tUs": "1121886", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 26}}}
+{"tUs": "1121935", "engine": {"stats": {"step": "28", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 1260, "kvUsed": 32}}}
+{"tUs": "1132236", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 27}}}
+{"tUs": "1132280", "engine": {"stats": {"step": "29", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 636, "kvUsed": 33}}}
+{"tUs": "1142737", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 28}}}
+{"tUs": "1142784", "engine": {"stats": {"step": "30", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 594, "kvUsed": 34}}}
+{"tUs": "1153264", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 29}}}
+{"tUs": "1153306", "engine": {"stats": {"step": "31", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 642, "kvUsed": 35}}}
+{"tUs": "1163993", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 30}}}
+{"tUs": "1164037", "engine": {"stats": {"step": "32", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 624, "kvUsed": 36}}}
+{"tUs": "1175475", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 31}}}
+{"tUs": "1175543", "engine": {"stats": {"step": "33", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 660, "kvUsed": 37}}}
+{"tUs": "1187051", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 32}}}
+{"tUs": "1187104", "engine": {"stats": {"step": "34", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 797, "kvUsed": 38}}}
+{"tUs": "1197926", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 33}}}
+{"tUs": "1197972", "engine": {"stats": {"step": "35", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 608, "kvUsed": 39}}}
+{"tUs": "1208277", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 34}}}
+{"tUs": "1208312", "engine": {"stats": {"step": "36", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 557, "kvUsed": 40}}}
+{"tUs": "1219143", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 35}}}
+{"tUs": "1219175", "engine": {"stats": {"step": "37", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 474, "kvUsed": 41}}}
+{"tUs": "1229171", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "4", "tokenId": 29946, "index": 36}}}
+{"tUs": "1229208", "engine": {"stats": {"step": "38", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 441, "kvUsed": 42}}}
+{"tUs": "1240038", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 37}}}
+{"tUs": "1240079", "engine": {"stats": {"step": "39", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 459, "kvUsed": 43}}}
+{"tUs": "1250518", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " P", "tokenId": 349, "index": 38}}}
+{"tUs": "1250550", "engine": {"stats": {"step": "40", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 480, "kvUsed": 44}}}
+{"tUs": "1260756", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 39}}}
+{"tUs": "1260783", "engine": {"stats": {"step": "41", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 451, "kvUsed": 45}}}
+{"tUs": "1270421", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "R", "tokenId": 29934, "index": 40}}}
+{"tUs": "1270453", "engine": {"stats": {"step": "42", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 426, "kvUsed": 46}}}
+{"tUs": "1280396", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 41}}}
+{"tUs": "1280431", "engine": {"stats": {"step": "43", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 493, "kvUsed": 47}}}
+{"tUs": "1290132", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 42}}}
+{"tUs": "1290161", "engine": {"stats": {"step": "44", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 427, "kvUsed": 48}}}
+{"tUs": "1300363", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 43}}}
+{"tUs": "1300392", "engine": {"stats": {"step": "45", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 418, "kvUsed": 49}}}
+{"tUs": "1311057", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 44}}}
+{"tUs": "1311083", "engine": {"stats": {"step": "46", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 433, "kvUsed": 50}}}
+{"tUs": "1321849", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 45}}}
+{"tUs": "1321887", "engine": {"stats": {"step": "47", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 440, "kvUsed": 51}}}
+{"tUs": "1331445", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 46}}}
+{"tUs": "1331471", "engine": {"stats": {"step": "48", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 461, "kvUsed": 52}}}
+{"tUs": "1341263", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 47}}}
+{"tUs": "1341302", "engine": {"stats": {"step": "49", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 397, "kvUsed": 53}}}
+{"tUs": "1350746", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 48}}}
+{"tUs": "1350769", "engine": {"stats": {"step": "50", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 496, "kvUsed": 54}}}
+{"tUs": "1360189", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 49}}}
+{"tUs": "1360210", "engine": {"stats": {"step": "51", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 375, "kvUsed": 55}}}
+{"tUs": "1370076", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 50}}}
+{"tUs": "1370099", "engine": {"stats": {"step": "52", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 394, "kvUsed": 56}}}
+{"tUs": "1379439", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 51}}}
+{"tUs": "1379459", "engine": {"stats": {"step": "53", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 372, "kvUsed": 57}}}
+{"tUs": "1389136", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "5", "tokenId": 29945, "index": 52}}}
+{"tUs": "1389159", "engine": {"stats": {"step": "54", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 368, "kvUsed": 58}}}
+{"tUs": "1399219", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 53}}}
+{"tUs": "1399240", "engine": {"stats": {"step": "55", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 398, "kvUsed": 59}}}
+{"tUs": "1408711", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " A", "tokenId": 319, "index": 54}}}
+{"tUs": "1408742", "engine": {"stats": {"step": "56", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 373, "kvUsed": 60}}}
+{"tUs": "1418602", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 55}}}
+{"tUs": "1418628", "engine": {"stats": {"step": "57", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 428, "kvUsed": 61}}}
+{"tUs": "1428423", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "D", "tokenId": 29928, "index": 56}}}
+{"tUs": "1428447", "engine": {"stats": {"step": "58", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 413, "kvUsed": 62}}}
+{"tUs": "1439049", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 57}}}
+{"tUs": "1439077", "engine": {"stats": {"step": "59", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 416, "kvUsed": 63}}}
+{"tUs": "1449200", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 58}}}
+{"tUs": "1449227", "engine": {"stats": {"step": "60", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 428, "kvUsed": 64}}}
+{"tUs": "1459150", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 59}}}
+{"tUs": "1459177", "engine": {"stats": {"step": "61", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 443, "kvUsed": 65}}}
+{"tUs": "1468677", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 60}}}
+{"tUs": "1468702", "engine": {"stats": {"step": "62", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 443, "kvUsed": 66}}}
+{"tUs": "1478533", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 61}}}
+{"tUs": "1478558", "engine": {"stats": {"step": "63", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 412, "kvUsed": 67}}}
+{"tUs": "1488432", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 62}}}
+{"tUs": "1488458", "engine": {"stats": {"step": "64", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 463, "kvUsed": 68}}}
+{"tUs": "1499038", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 63}}}
+{"tUs": "1499069", "engine": {"stats": {"step": "65", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 456, "kvUsed": 69}}}
+{"tUs": "1509109", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 64}}}
+{"tUs": "1509131", "engine": {"stats": {"step": "66", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 440, "kvUsed": 70}}}
+{"tUs": "1519154", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 65}}}
+{"tUs": "1519176", "engine": {"stats": {"step": "67", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 455, "kvUsed": 71}}}
+{"tUs": "1529136", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 66}}}
+{"tUs": "1529160", "engine": {"stats": {"step": "68", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 446, "kvUsed": 72}}}
+{"tUs": "1539224", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 67}}}
+{"tUs": "1539245", "engine": {"stats": {"step": "69", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 471, "kvUsed": 73}}}
+{"tUs": "1549337", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "6", "tokenId": 29953, "index": 68}}}
+{"tUs": "1549362", "engine": {"stats": {"step": "70", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 430, "kvUsed": 74}}}
+{"tUs": "1559582", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 69}}}
+{"tUs": "1559605", "engine": {"stats": {"step": "71", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 472, "kvUsed": 75}}}
+{"tUs": "1569358", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " P", "tokenId": 349, "index": 70}}}
+{"tUs": "1569380", "engine": {"stats": {"step": "72", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 449, "kvUsed": 76}}}
+{"tUs": "1579473", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 71}}}
+{"tUs": "1579496", "engine": {"stats": {"step": "73", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 438, "kvUsed": 77}}}
+{"tUs": "1589411", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "R", "tokenId": 29934, "index": 72}}}
+{"tUs": "1589435", "engine": {"stats": {"step": "74", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 473, "kvUsed": 78}}}
+{"tUs": "1600194", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 73}}}
+{"tUs": "1600247", "engine": {"stats": {"step": "75", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 470, "kvUsed": 79}}}
+{"tUs": "1610059", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 74}}}
+{"tUs": "1610089", "engine": {"stats": {"step": "76", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 503, "kvUsed": 80}}}
+{"tUs": "1620153", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 75}}}
+{"tUs": "1620177", "engine": {"stats": {"step": "77", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 443, "kvUsed": 81}}}
+{"tUs": "1630101", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 76}}}
+{"tUs": "1630125", "engine": {"stats": {"step": "78", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 417, "kvUsed": 82}}}
+{"tUs": "1640811", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 77}}}
+{"tUs": "1640850", "engine": {"stats": {"step": "79", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 465, "kvUsed": 83}}}
+{"tUs": "1651564", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 78}}}
+{"tUs": "1651596", "engine": {"stats": {"step": "80", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 523, "kvUsed": 84}}}
+{"tUs": "1661746", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 79}}}
+{"tUs": "1661772", "engine": {"stats": {"step": "81", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 441, "kvUsed": 85}}}
+{"tUs": "1671442", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 80}}}
+{"tUs": "1671461", "engine": {"stats": {"step": "82", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 412, "kvUsed": 86}}}
+{"tUs": "1680802", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 81}}}
+{"tUs": "1680824", "engine": {"stats": {"step": "83", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 372, "kvUsed": 87}}}
+{"tUs": "1690510", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 82}}}
+{"tUs": "1690533", "engine": {"stats": {"step": "84", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 370, "kvUsed": 88}}}
+{"tUs": "1700824", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 83}}}
+{"tUs": "1700844", "engine": {"stats": {"step": "85", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 870, "kvUsed": 89}}}
+{"tUs": "1710856", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "7", "tokenId": 29955, "index": 84}}}
+{"tUs": "1710879", "engine": {"stats": {"step": "86", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 373, "kvUsed": 90}}}
+{"tUs": "1720712", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 85}}}
+{"tUs": "1720740", "engine": {"stats": {"step": "87", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 376, "kvUsed": 91}}}
+{"tUs": "1730883", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " A", "tokenId": 319, "index": 86}}}
+{"tUs": "1730915", "engine": {"stats": {"step": "88", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 411, "kvUsed": 92}}}
+{"tUs": "1741345", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 87}}}
+{"tUs": "1741373", "engine": {"stats": {"step": "89", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 435, "kvUsed": 93}}}
+{"tUs": "1751436", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "D", "tokenId": 29928, "index": 88}}}
+{"tUs": "1751461", "engine": {"stats": {"step": "90", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 406, "kvUsed": 94}}}
+{"tUs": "1761738", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 89}}}
+{"tUs": "1761766", "engine": {"stats": {"step": "91", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 400, "kvUsed": 95}}}
+{"tUs": "1771275", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 90}}}
+{"tUs": "1771296", "engine": {"stats": {"step": "92", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 439, "kvUsed": 96}}}
+{"tUs": "1781134", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 91}}}
+{"tUs": "1781169", "engine": {"stats": {"step": "93", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 384, "kvUsed": 97}}}
+{"tUs": "1790845", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 92}}}
+{"tUs": "1790868", "engine": {"stats": {"step": "94", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 409, "kvUsed": 98}}}
+{"tUs": "1801084", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 93}}}
+{"tUs": "1801120", "engine": {"stats": {"step": "95", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 383, "kvUsed": 99}}}
+{"tUs": "1810824", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 94}}}
+{"tUs": "1810848", "engine": {"stats": {"step": "96", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 430, "kvUsed": 100}}}
+{"tUs": "1820806", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 95}}}
+{"tUs": "1820824", "engine": {"stats": {"step": "97", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 400, "kvUsed": 101}}}
+{"tUs": "1830826", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 96}}}
+{"tUs": "1830849", "engine": {"stats": {"step": "98", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 365, "kvUsed": 102}}}
+{"tUs": "1840280", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 97}}}
+{"tUs": "1840304", "engine": {"stats": {"step": "99", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 398, "kvUsed": 103}}}
+{"tUs": "1849808", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 98}}}
+{"tUs": "1849832", "engine": {"stats": {"step": "100", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 438, "kvUsed": 104}}}
+{"tUs": "1859321", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 99}}}
+{"tUs": "1859345", "engine": {"stats": {"step": "101", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 395, "kvUsed": 105}}}
+{"tUs": "1869052", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "8", "tokenId": 29947, "index": 100}}}
+{"tUs": "1869072", "engine": {"stats": {"step": "102", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 441, "kvUsed": 106}}}
+{"tUs": "1878491", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 101}}}
+{"tUs": "1878513", "engine": {"stats": {"step": "103", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 371, "kvUsed": 107}}}
+{"tUs": "1887659", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " P", "tokenId": 349, "index": 102}}}
+{"tUs": "1887674", "engine": {"stats": {"step": "104", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 459, "kvUsed": 108}}}
+{"tUs": "1896980", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 103}}}
+{"tUs": "1896999", "engine": {"stats": {"step": "105", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 390, "kvUsed": 109}}}
+{"tUs": "1906831", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "R", "tokenId": 29934, "index": 104}}}
+{"tUs": "1906861", "engine": {"stats": {"step": "106", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 412, "kvUsed": 110}}}
+{"tUs": "1916293", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 105}}}
+{"tUs": "1916315", "engine": {"stats": {"step": "107", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 411, "kvUsed": 111}}}
+{"tUs": "1925720", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 106}}}
+{"tUs": "1925738", "engine": {"stats": {"step": "108", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 397, "kvUsed": 112}}}
+{"tUs": "1935109", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 107}}}
+{"tUs": "1935131", "engine": {"stats": {"step": "109", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 417, "kvUsed": 113}}}
+{"tUs": "1944286", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 108}}}
+{"tUs": "1944302", "engine": {"stats": {"step": "110", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 388, "kvUsed": 114}}}
+{"tUs": "1953632", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 109}}}
+{"tUs": "1953650", "engine": {"stats": {"step": "111", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 364, "kvUsed": 115}}}
+{"tUs": "1962860", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 110}}}
+{"tUs": "1962879", "engine": {"stats": {"step": "112", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 371, "kvUsed": 116}}}
+{"tUs": "1972435", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 111}}}
+{"tUs": "1972477", "engine": {"stats": {"step": "113", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 383, "kvUsed": 117}}}
+{"tUs": "1981991", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 112}}}
+{"tUs": "1982022", "engine": {"stats": {"step": "114", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 497, "kvUsed": 118}}}
+{"tUs": "1991235", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 113}}}
+{"tUs": "1991257", "engine": {"stats": {"step": "115", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 402, "kvUsed": 119}}}
+{"tUs": "2000463", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 114}}}
+{"tUs": "2000484", "engine": {"stats": {"step": "116", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 412, "kvUsed": 120}}}
+{"tUs": "2010250", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 115}}}
+{"tUs": "2010276", "engine": {"stats": {"step": "117", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 379, "kvUsed": 121}}}
+{"tUs": "2020054", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "9", "tokenId": 29929, "index": 116}}}
+{"tUs": "2020076", "engine": {"stats": {"step": "118", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 397, "kvUsed": 122}}}
+{"tUs": "2029464", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 117}}}
+{"tUs": "2029483", "engine": {"stats": {"step": "119", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 475, "kvUsed": 123}}}
+{"tUs": "2039356", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " A", "tokenId": 319, "index": 118}}}
+{"tUs": "2039384", "engine": {"stats": {"step": "120", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 400, "kvUsed": 124}}}
+{"tUs": "2048489", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 119}}}
+{"tUs": "2048507", "engine": {"stats": {"step": "121", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 444, "kvUsed": 125}}}
+{"tUs": "2057613", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "D", "tokenId": 29928, "index": 120}}}
+{"tUs": "2057630", "engine": {"stats": {"step": "122", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 478, "kvUsed": 126}}}
+{"tUs": "2066420", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 121}}}
+{"tUs": "2066437", "engine": {"stats": {"step": "123", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 379, "kvUsed": 127}}}
+{"tUs": "2075685", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 122}}}
+{"tUs": "2075709", "engine": {"stats": {"step": "124", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 343, "kvUsed": 128}}}
+{"tUs": "2085503", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 123}}}
+{"tUs": "2085540", "engine": {"stats": {"step": "125", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 389, "kvUsed": 129}}}
+{"tUs": "2094980", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 124}}}
+{"tUs": "2095002", "engine": {"stats": {"step": "126", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 417, "kvUsed": 130}}}
+{"tUs": "2104691", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 125}}}
+{"tUs": "2104712", "engine": {"stats": {"step": "127", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 355, "kvUsed": 131}}}
+{"tUs": "2114415", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 126}}}
+{"tUs": "2114438", "engine": {"stats": {"step": "128", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 370, "kvUsed": 132}}}
+{"tUs": "2124425", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 127}}}
+{"tUs": "2124442", "engine": {"stats": {"step": "129", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 366, "kvUsed": 133}}}
+{"tUs": "2134049", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 128}}}
+{"tUs": "2134065", "engine": {"stats": {"step": "130", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 346, "kvUsed": 134}}}
+{"tUs": "2144264", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 129}}}
+{"tUs": "2144296", "engine": {"stats": {"step": "131", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 410, "kvUsed": 135}}}
+{"tUs": "2154199", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 130}}}
+{"tUs": "2154221", "engine": {"stats": {"step": "132", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 412, "kvUsed": 136}}}
+{"tUs": "2163697", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 131}}}
+{"tUs": "2163715", "engine": {"stats": {"step": "133", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 420, "kvUsed": 137}}}
+{"tUs": "2173642", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "1", "tokenId": 29896, "index": 132}}}
+{"tUs": "2173670", "engine": {"stats": {"step": "134", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 389, "kvUsed": 138}}}
+{"tUs": "2183776", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "0", "tokenId": 29900, "index": 133}}}
+{"tUs": "2183802", "engine": {"stats": {"step": "135", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 456, "kvUsed": 139}}}
+{"tUs": "2193483", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 134}}}
+{"tUs": "2193503", "engine": {"stats": {"step": "136", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 451, "kvUsed": 140}}}
+{"tUs": "2203100", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " P", "tokenId": 349, "index": 135}}}
+{"tUs": "2203122", "engine": {"stats": {"step": "137", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 443, "kvUsed": 141}}}
+{"tUs": "2212864", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 136}}}
+{"tUs": "2212884", "engine": {"stats": {"step": "138", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 464, "kvUsed": 142}}}
+{"tUs": "2222869", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "R", "tokenId": 29934, "index": 137}}}
+{"tUs": "2222889", "engine": {"stats": {"step": "139", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 443, "kvUsed": 143}}}
+{"tUs": "2232819", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 138}}}
+{"tUs": "2232840", "engine": {"stats": {"step": "140", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 474, "kvUsed": 144}}}
+{"tUs": "2242815", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 139}}}
+{"tUs": "2242840", "engine": {"stats": {"step": "141", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 504, "kvUsed": 145}}}
+{"tUs": "2252858", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 140}}}
+{"tUs": "2252880", "engine": {"stats": {"step": "142", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 509, "kvUsed": 146}}}
+{"tUs": "2262303", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 141}}}
+{"tUs": "2262324", "engine": {"stats": {"step": "143", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 515, "kvUsed": 147}}}
+{"tUs": "2272131", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 142}}}
+{"tUs": "2272159", "engine": {"stats": {"step": "144", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 525, "kvUsed": 148}}}
+{"tUs": "2282124", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 143}}}
+{"tUs": "2282151", "engine": {"stats": {"step": "145", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 616, "kvUsed": 149}}}
+{"tUs": "2291991", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 144}}}
+{"tUs": "2292013", "engine": {"stats": {"step": "146", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 558, "kvUsed": 150}}}
+{"tUs": "2302149", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 145}}}
+{"tUs": "2302173", "engine": {"stats": {"step": "147", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 519, "kvUsed": 151}}}
+{"tUs": "2313541", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 146}}}
+{"tUs": "2313573", "engine": {"stats": {"step": "148", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 521, "kvUsed": 152}}}
+{"tUs": "2325191", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 147}}}
+{"tUs": "2325223", "engine": {"stats": {"step": "149", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 451, "kvUsed": 153}}}
+{"tUs": "2338039", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 148}}}
+{"tUs": "2338083", "engine": {"stats": {"step": "150", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 490, "kvUsed": 154}}}
+{"tUs": "2350148", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "1", "tokenId": 29896, "index": 149}}}
+{"tUs": "2350190", "engine": {"stats": {"step": "151", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 632, "kvUsed": 155}}}
+{"tUs": "2361169", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "1", "tokenId": 29896, "index": 150}}}
+{"tUs": "2361204", "engine": {"stats": {"step": "152", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 1695, "kvUsed": 156}}}
+{"tUs": "2371410", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 151}}}
+{"tUs": "2371445", "engine": {"stats": {"step": "153", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 468, "kvUsed": 157}}}
+{"tUs": "2381198", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " A", "tokenId": 319, "index": 152}}}
+{"tUs": "2381230", "engine": {"stats": {"step": "154", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 457, "kvUsed": 158}}}
+{"tUs": "2391539", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 153}}}
+{"tUs": "2391587", "engine": {"stats": {"step": "155", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 464, "kvUsed": 159}}}
+{"tUs": "2401580", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "D", "tokenId": 29928, "index": 154}}}
+{"tUs": "2401615", "engine": {"stats": {"step": "156", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 527, "kvUsed": 160}}}
+{"tUs": "2411555", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 155}}}
+{"tUs": "2411591", "engine": {"stats": {"step": "157", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 625, "kvUsed": 161}}}
+{"tUs": "2421907", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 156}}}
+{"tUs": "2421948", "engine": {"stats": {"step": "158", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 491, "kvUsed": 162}}}
+{"tUs": "2432382", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 157}}}
+{"tUs": "2432414", "engine": {"stats": {"step": "159", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 551, "kvUsed": 163}}}
+{"tUs": "2442374", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 158}}}
+{"tUs": "2442415", "engine": {"stats": {"step": "160", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 446, "kvUsed": 164}}}
+{"tUs": "2454582", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 159}}}
+{"tUs": "2454627", "engine": {"stats": {"step": "161", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 622, "kvUsed": 165}}}
+{"tUs": "2467425", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 160}}}
+{"tUs": "2467465", "engine": {"stats": {"step": "162", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 783, "kvUsed": 166}}}
+{"tUs": "2479807", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 161}}}
+{"tUs": "2479969", "engine": {"stats": {"step": "163", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 1216, "kvUsed": 167}}}
+{"tUs": "2493107", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 162}}}
+{"tUs": "2493150", "engine": {"stats": {"step": "164", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 2321, "kvUsed": 168}}}
+{"tUs": "2505439", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 163}}}
+{"tUs": "2505489", "engine": {"stats": {"step": "165", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 824, "kvUsed": 169}}}
+{"tUs": "2516103", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 164}}}
+{"tUs": "2516137", "engine": {"stats": {"step": "166", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 478, "kvUsed": 170}}}
+{"tUs": "2526201", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 165}}}
+{"tUs": "2526236", "engine": {"stats": {"step": "167", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 434, "kvUsed": 171}}}
+{"tUs": "2535498", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "1", "tokenId": 29896, "index": 166}}}
+{"tUs": "2535528", "engine": {"stats": {"step": "168", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 432, "kvUsed": 172}}}
+{"tUs": "2544878", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "2", "tokenId": 29906, "index": 167}}}
+{"tUs": "2544900", "engine": {"stats": {"step": "169", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 435, "kvUsed": 173}}}
+{"tUs": "2554235", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 168}}}
+{"tUs": "2554258", "engine": {"stats": {"step": "170", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 368, "kvUsed": 174}}}
+{"tUs": "2564002", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " P", "tokenId": 349, "index": 169}}}
+{"tUs": "2564025", "engine": {"stats": {"step": "171", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 375, "kvUsed": 175}}}
+{"tUs": "2573350", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 170}}}
+{"tUs": "2573369", "engine": {"stats": {"step": "172", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 432, "kvUsed": 176}}}
+{"tUs": "2582542", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "R", "tokenId": 29934, "index": 171}}}
+{"tUs": "2582560", "engine": {"stats": {"step": "173", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 409, "kvUsed": 177}}}
+{"tUs": "2591920", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 172}}}
+{"tUs": "2591952", "engine": {"stats": {"step": "174", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 404, "kvUsed": 178}}}
+{"tUs": "2601902", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 173}}}
+{"tUs": "2601931", "engine": {"stats": {"step": "175", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 486, "kvUsed": 179}}}
+{"tUs": "2611334", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 174}}}
+{"tUs": "2611356", "engine": {"stats": {"step": "176", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 502, "kvUsed": 180}}}
+{"tUs": "2620683", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 175}}}
+{"tUs": "2620703", "engine": {"stats": {"step": "177", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 476, "kvUsed": 181}}}
+{"tUs": "2630071", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 176}}}
+{"tUs": "2630097", "engine": {"stats": {"step": "178", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 455, "kvUsed": 182}}}
+{"tUs": "2639241", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 177}}}
+{"tUs": "2639262", "engine": {"stats": {"step": "179", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 506, "kvUsed": 183}}}
+{"tUs": "2648585", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 178}}}
+{"tUs": "2648601", "engine": {"stats": {"step": "180", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 477, "kvUsed": 184}}}
+{"tUs": "2657552", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 179}}}
+{"tUs": "2657575", "engine": {"stats": {"step": "181", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 415, "kvUsed": 185}}}
+{"tUs": "2666967", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 180}}}
+{"tUs": "2666986", "engine": {"stats": {"step": "182", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 408, "kvUsed": 186}}}
+{"tUs": "2676519", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 181}}}
+{"tUs": "2676535", "engine": {"stats": {"step": "183", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 374, "kvUsed": 187}}}
+{"tUs": "2685778", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 182}}}
+{"tUs": "2685791", "engine": {"stats": {"step": "184", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 350, "kvUsed": 188}}}
+{"tUs": "2694939", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "1", "tokenId": 29896, "index": 183}}}
+{"tUs": "2694966", "engine": {"stats": {"step": "185", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 335, "kvUsed": 189}}}
+{"tUs": "2704402", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "3", "tokenId": 29941, "index": 184}}}
+{"tUs": "2704423", "engine": {"stats": {"step": "186", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 383, "kvUsed": 190}}}
+{"tUs": "2713656", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 185}}}
+{"tUs": "2713675", "engine": {"stats": {"step": "187", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 364, "kvUsed": 191}}}
+{"tUs": "2722986", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " A", "tokenId": 319, "index": 186}}}
+{"tUs": "2723004", "engine": {"stats": {"step": "188", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 349, "kvUsed": 192}}}
+{"tUs": "2732206", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 187}}}
+{"tUs": "2732221", "engine": {"stats": {"step": "189", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 352, "kvUsed": 193}}}
+{"tUs": "2741197", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "D", "tokenId": 29928, "index": 188}}}
+{"tUs": "2741210", "engine": {"stats": {"step": "190", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 338, "kvUsed": 194}}}
+{"tUs": "2750485", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 189}}}
+{"tUs": "2750513", "engine": {"stats": {"step": "191", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 326, "kvUsed": 195}}}
+{"tUs": "2760296", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 190}}}
+{"tUs": "2760317", "engine": {"stats": {"step": "192", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 357, "kvUsed": 196}}}
+{"tUs": "2769594", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 191}}}
+{"tUs": "2769609", "engine": {"stats": {"step": "193", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 354, "kvUsed": 197}}}
+{"tUs": "2778769", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 192}}}
+{"tUs": "2778800", "engine": {"stats": {"step": "194", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 338, "kvUsed": 198}}}
+{"tUs": "2788132", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 193}}}
+{"tUs": "2788152", "engine": {"stats": {"step": "195", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 361, "kvUsed": 199}}}
+{"tUs": "2797652", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 194}}}
+{"tUs": "2797675", "engine": {"stats": {"step": "196", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 408, "kvUsed": 200}}}
+{"tUs": "2806763", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 195}}}
+{"tUs": "2806777", "engine": {"stats": {"step": "197", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 385, "kvUsed": 201}}}
+{"tUs": "2815989", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 196}}}
+{"tUs": "2816003", "engine": {"stats": {"step": "198", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 341, "kvUsed": 202}}}
+{"tUs": "2824893", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 197}}}
+{"tUs": "2824907", "engine": {"stats": {"step": "199", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 346, "kvUsed": 203}}}
+{"tUs": "2833975", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 198}}}
+{"tUs": "2833997", "engine": {"stats": {"step": "200", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 329, "kvUsed": 204}}}
+{"tUs": "2843238", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 199}}}
+{"tUs": "2843250", "engine": {"stats": {"step": "201", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 370, "kvUsed": 205}}}
+{"tUs": "2852370", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "1", "tokenId": 29896, "index": 200}}}
+{"tUs": "2852382", "engine": {"stats": {"step": "202", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 316, "kvUsed": 206}}}
+{"tUs": "2862489", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "4", "tokenId": 29946, "index": 201}}}
+{"tUs": "2862511", "engine": {"stats": {"step": "203", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 322, "kvUsed": 207}}}
+{"tUs": "2872178", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 202}}}
+{"tUs": "2872193", "engine": {"stats": {"step": "204", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 326, "kvUsed": 208}}}
+{"tUs": "2881642", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " P", "tokenId": 349, "index": 203}}}
+{"tUs": "2881661", "engine": {"stats": {"step": "205", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 372, "kvUsed": 209}}}
+{"tUs": "2890982", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 204}}}
+{"tUs": "2891002", "engine": {"stats": {"step": "206", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 347, "kvUsed": 210}}}
+{"tUs": "2900046", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "R", "tokenId": 29934, "index": 205}}}
+{"tUs": "2900059", "engine": {"stats": {"step": "207", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 379, "kvUsed": 211}}}
+{"tUs": "2908962", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 206}}}
+{"tUs": "2908983", "engine": {"stats": {"step": "208", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 325, "kvUsed": 212}}}
+{"tUs": "2918153", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 207}}}
+{"tUs": "2918166", "engine": {"stats": {"step": "209", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 339, "kvUsed": 213}}}
+{"tUs": "2927305", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 208}}}
+{"tUs": "2927317", "engine": {"stats": {"step": "210", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 316, "kvUsed": 214}}}
+{"tUs": "2936301", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 209}}}
+{"tUs": "2936317", "engine": {"stats": {"step": "211", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 315, "kvUsed": 215}}}
+{"tUs": "2945360", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 210}}}
+{"tUs": "2945379", "engine": {"stats": {"step": "212", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 331, "kvUsed": 216}}}
+{"tUs": "2954460", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 211}}}
+{"tUs": "2954475", "engine": {"stats": {"step": "213", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 349, "kvUsed": 217}}}
+{"tUs": "2963573", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 212}}}
+{"tUs": "2963589", "engine": {"stats": {"step": "214", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 334, "kvUsed": 218}}}
+{"tUs": "2972586", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 213}}}
+{"tUs": "2972600", "engine": {"stats": {"step": "215", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 338, "kvUsed": 219}}}
+{"tUs": "2981879", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 214}}}
+{"tUs": "2981894", "engine": {"stats": {"step": "216", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 347, "kvUsed": 220}}}
+{"tUs": "2990975", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 215}}}
+{"tUs": "2990988", "engine": {"stats": {"step": "217", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 333, "kvUsed": 221}}}
+{"tUs": "3000020", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 216}}}
+{"tUs": "3000039", "engine": {"stats": {"step": "218", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 323, "kvUsed": 222}}}
+{"tUs": "3009101", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "1", "tokenId": 29896, "index": 217}}}
+{"tUs": "3009116", "engine": {"stats": {"step": "219", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 344, "kvUsed": 223}}}
+{"tUs": "3018246", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "5", "tokenId": 29945, "index": 218}}}
+{"tUs": "3018263", "engine": {"stats": {"step": "220", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 350, "kvUsed": 224}}}
+{"tUs": "3027318", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 219}}}
+{"tUs": "3027338", "engine": {"stats": {"step": "221", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 330, "kvUsed": 225}}}
+{"tUs": "3036403", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " A", "tokenId": 319, "index": 220}}}
+{"tUs": "3036415", "engine": {"stats": {"step": "222", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 347, "kvUsed": 226}}}
+{"tUs": "3045438", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 221}}}
+{"tUs": "3045451", "engine": {"stats": {"step": "223", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 337, "kvUsed": 227}}}
+{"tUs": "3054747", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "D", "tokenId": 29928, "index": 222}}}
+{"tUs": "3054759", "engine": {"stats": {"step": "224", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 326, "kvUsed": 228}}}
+{"tUs": "3064069", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 223}}}
+{"tUs": "3064080", "engine": {"stats": {"step": "225", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 319, "kvUsed": 229}}}
+{"tUs": "3073294", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 224}}}
+{"tUs": "3073305", "engine": {"stats": {"step": "226", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 310, "kvUsed": 230}}}
+{"tUs": "3082533", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 225}}}
+{"tUs": "3082548", "engine": {"stats": {"step": "227", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 309, "kvUsed": 231}}}
+{"tUs": "3092192", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 226}}}
+{"tUs": "3092205", "engine": {"stats": {"step": "228", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 325, "kvUsed": 232}}}
+{"tUs": "3101791", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 227}}}
+{"tUs": "3101803", "engine": {"stats": {"step": "229", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 317, "kvUsed": 233}}}
+{"tUs": "3111237", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 228}}}
+{"tUs": "3111253", "engine": {"stats": {"step": "230", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 314, "kvUsed": 234}}}
+{"tUs": "3120552", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 229}}}
+{"tUs": "3120563", "engine": {"stats": {"step": "231", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 309, "kvUsed": 235}}}
+{"tUs": "3129822", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 230}}}
+{"tUs": "3129836", "engine": {"stats": {"step": "232", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 319, "kvUsed": 236}}}
+{"tUs": "3139463", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 231}}}
+{"tUs": "3139474", "engine": {"stats": {"step": "233", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 323, "kvUsed": 237}}}
+{"tUs": "3148941", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 232}}}
+{"tUs": "3148954", "engine": {"stats": {"step": "234", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 326, "kvUsed": 238}}}
+{"tUs": "3158419", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 233}}}
+{"tUs": "3158431", "engine": {"stats": {"step": "235", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 318, "kvUsed": 239}}}
+{"tUs": "3167959", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "1", "tokenId": 29896, "index": 234}}}
+{"tUs": "3167972", "engine": {"stats": {"step": "236", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 308, "kvUsed": 240}}}
+{"tUs": "3177316", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "6", "tokenId": 29953, "index": 235}}}
+{"tUs": "3177327", "engine": {"stats": {"step": "237", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 344, "kvUsed": 241}}}
+{"tUs": "3186564", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 236}}}
+{"tUs": "3186575", "engine": {"stats": {"step": "238", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 320, "kvUsed": 242}}}
+{"tUs": "3195842", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " P", "tokenId": 349, "index": 237}}}
+{"tUs": "3195857", "engine": {"stats": {"step": "239", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 312, "kvUsed": 243}}}
+{"tUs": "3205160", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 238}}}
+{"tUs": "3205173", "engine": {"stats": {"step": "240", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 330, "kvUsed": 244}}}
+{"tUs": "3214630", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "R", "tokenId": 29934, "index": 239}}}
+{"tUs": "3214642", "engine": {"stats": {"step": "241", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 322, "kvUsed": 245}}}
+{"tUs": "3224220", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 240}}}
+{"tUs": "3224232", "engine": {"stats": {"step": "242", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 310, "kvUsed": 246}}}
+{"tUs": "3233504", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " The", "tokenId": 450, "index": 241}}}
+{"tUs": "3233521", "engine": {"stats": {"step": "243", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 317, "kvUsed": 247}}}
+{"tUs": "3243079", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " capital", "tokenId": 7483, "index": 242}}}
+{"tUs": "3243104", "engine": {"stats": {"step": "244", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 351, "kvUsed": 248}}}
+{"tUs": "3252577", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " of", "tokenId": 310, "index": 243}}}
+{"tUs": "3252596", "engine": {"stats": {"step": "245", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 401, "kvUsed": 249}}}
+{"tUs": "3261831", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " ancient", "tokenId": 12297, "index": 244}}}
+{"tUs": "3261848", "engine": {"stats": {"step": "246", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 373, "kvUsed": 250}}}
+{"tUs": "3271034", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 245}}}
+{"tUs": "3271048", "engine": {"stats": {"step": "247", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 380, "kvUsed": 251}}}
+{"tUs": "3280142", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " was", "tokenId": 471, "index": 246}}}
+{"tUs": "3280163", "engine": {"stats": {"step": "248", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 346, "kvUsed": 252}}}
+{"tUs": "3289228", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " Rome", "tokenId": 9184, "index": 247}}}
+{"tUs": "3289241", "engine": {"stats": {"step": "249", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 357, "kvUsed": 253}}}
+{"tUs": "3298390", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 248}}}
+{"tUs": "3298411", "engine": {"stats": {"step": "250", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 325, "kvUsed": 254}}}
+{"tUs": "3307798", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 249}}}
+{"tUs": "3307818", "engine": {"stats": {"step": "251", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 362, "kvUsed": 255}}}
+{"tUs": "3317672", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "\n", "tokenId": 13, "index": 250}}}
+{"tUs": "3317696", "engine": {"stats": {"step": "252", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 360, "kvUsed": 256}}}
+{"tUs": "3328324", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "1", "tokenId": 29896, "index": 251}}}
+{"tUs": "3328368", "engine": {"stats": {"step": "253", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 954, "kvUsed": 257}}}
+{"tUs": "3340700", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": "7", "tokenId": 29955, "index": 252}}}
+{"tUs": "3340744", "engine": {"stats": {"step": "254", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 599, "kvUsed": 258}}}
+{"tUs": "3361877", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 253}}}
+{"tUs": "3361949", "engine": {"stats": {"step": "255", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 674, "kvUsed": 259}}}
+{"tUs": "3373860", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": " A", "tokenId": 319, "index": 254}}}
+{"tUs": "3373902", "engine": {"stats": {"step": "256", "activeSlots": 1, "freeSlots": 7, "waiting": 4, "batchTokens": 1, "stepTimeUs": 1890, "kvUsed": 260}}}
+{"tUs": "3383479", "engine": {"token": {"requestId": "R2", "slotId": 1, "text": ".", "tokenId": 29889, "index": 255}}}
+{"tUs": "3383510", "engine": {"finished": {"requestId": "R2", "slotId": 1, "reason": "FINISH_REASON_LENGTH", "tokensGenerated": 256}}}
+{"tUs": "3383589", "engine": {"stats": {"step": "257", "freeSlots": 8, "waiting": 4, "batchTokens": 1, "stepTimeUs": 629}}}
+{"tUs": "3405231", "engine": {"admitted": {"requestId": "R9"}}}
+{"tUs": "3441018", "engine": {"token": {"requestId": "R9", "text": " A", "tokenId": 319}}}
+{"tUs": "3441059", "engine": {"stats": {"step": "258", "activeSlots": 1, "freeSlots": 7, "waiting": 3, "batchTokens": 11, "prefillTokens": 11, "stepTimeUs": 1110, "kvUsed": 11}}}
+{"tUs": "3474090", "engine": {"admitted": {"requestId": "R10", "slotId": 2}}}
+{"tUs": "3483669", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": "4", "tokenId": 29946}}}
+{"tUs": "3484207", "engine": {"token": {"requestId": "R9", "text": " queue", "tokenId": 9521, "index": 1}}}
+{"tUs": "3484357", "engine": {"stats": {"step": "259", "activeSlots": 2, "freeSlots": 6, "waiting": 2, "batchTokens": 7, "prefillTokens": 6, "stepTimeUs": 32921, "kvUsed": 18}}}
+{"tUs": "3527250", "engine": {"admitted": {"requestId": "R11", "slotId": 3}}}
+{"tUs": "3536923", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Paris", "tokenId": 3681}}}
+{"tUs": "3536999", "engine": {"token": {"requestId": "R9", "text": " is", "tokenId": 338, "index": 2}}}
+{"tUs": "3537059", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": ".", "tokenId": 29889, "index": 1}}}
+{"tUs": "3537079", "engine": {"stats": {"step": "260", "activeSlots": 3, "freeSlots": 5, "waiting": 1, "batchTokens": 8, "prefillTokens": 6, "stepTimeUs": 42664, "kvUsed": 26}}}
+{"tUs": "3583073", "engine": {"admitted": {"requestId": "R12", "slotId": 4}}}
+{"tUs": "3597472", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " A", "tokenId": 319}}}
+{"tUs": "3597544", "engine": {"token": {"requestId": "R9", "text": " a", "tokenId": 263, "index": 3}}}
+{"tUs": "3597603", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": "\n", "tokenId": 13, "index": 2}}}
+{"tUs": "3597663", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 1}}}
+{"tUs": "3597682", "engine": {"stats": {"step": "261", "activeSlots": 4, "freeSlots": 4, "batchTokens": 14, "prefillTokens": 11, "stepTimeUs": 45892, "kvUsed": 40}}}
+{"tUs": "3628733", "engine": {"token": {"requestId": "R9", "text": " collection", "tokenId": 4333, "index": 4}}}
+{"tUs": "3628807", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": "\n", "tokenId": 13, "index": 3}}}
+{"tUs": "3628867", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 2}}}
+{"tUs": "3628924", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " queue", "tokenId": 9521, "index": 1}}}
+{"tUs": "3628942", "engine": {"stats": {"step": "262", "activeSlots": 4, "freeSlots": 4, "batchTokens": 4, "stepTimeUs": 9821, "kvUsed": 44}}}
+{"tUs": "3660442", "engine": {"token": {"requestId": "R9", "text": " of", "tokenId": 310, "index": 5}}}
+{"tUs": "3660510", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": "2", "tokenId": 29906, "index": 4}}}
+{"tUs": "3660559", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 3}}}
+{"tUs": "3660606", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " is", "tokenId": 338, "index": 2}}}
+{"tUs": "3660625", "engine": {"stats": {"step": "263", "activeSlots": 4, "freeSlots": 4, "batchTokens": 4, "stepTimeUs": 9982, "kvUsed": 48}}}
+{"tUs": "3694131", "engine": {"token": {"requestId": "R9", "text": " items", "tokenId": 4452, "index": 6}}}
+{"tUs": "3694236", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": ".", "tokenId": 29889, "index": 5}}}
+{"tUs": "3694300", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "2", "tokenId": 29906, "index": 4}}}
+{"tUs": "3694357", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " a", "tokenId": 263, "index": 3}}}
+{"tUs": "3694379", "engine": {"stats": {"step": "264", "activeSlots": 4, "freeSlots": 4, "batchTokens": 4, "stepTimeUs": 11762, "kvUsed": 52}}}
+{"tUs": "3726839", "engine": {"token": {"requestId": "R9", "text": " that", "tokenId": 393, "index": 7}}}
+{"tUs": "3726916", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": " The", "tokenId": 450, "index": 6}}}
+{"tUs": "3726975", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 5}}}
+{"tUs": "3727031", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " collection", "tokenId": 4333, "index": 4}}}
+{"tUs": "3727049", "engine": {"stats": {"step": "265", "activeSlots": 4, "freeSlots": 4, "batchTokens": 4, "stepTimeUs": 11345, "kvUsed": 56}}}
+{"tUs": "3758312", "engine": {"token": {"requestId": "R9", "text": " are", "tokenId": 526, "index": 8}}}
+{"tUs": "3758384", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": " sum", "tokenId": 2533, "index": 7}}}
+{"tUs": "3758435", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " B", "tokenId": 350, "index": 6}}}
+{"tUs": "3758485", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " of", "tokenId": 310, "index": 5}}}
+{"tUs": "3758501", "engine": {"stats": {"step": "266", "activeSlots": 4, "freeSlots": 4, "batchTokens": 4, "stepTimeUs": 9869, "kvUsed": 60}}}
+{"tUs": "3789429", "engine": {"token": {"requestId": "R9", "text": " arranged", "tokenId": 21050, "index": 9}}}
+{"tUs": "3789484", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": " of", "tokenId": 310, "index": 8}}}
+{"tUs": "3789532", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 7}}}
+{"tUs": "3789583", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " items", "tokenId": 4452, "index": 6}}}
+{"tUs": "3789598", "engine": {"stats": {"step": "267", "activeSlots": 4, "freeSlots": 4, "batchTokens": 4, "stepTimeUs": 9752, "kvUsed": 64}}}
+{"tUs": "3820557", "engine": {"token": {"requestId": "R9", "text": " in", "tokenId": 297, "index": 10}}}
+{"tUs": "3820627", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": " the", "tokenId": 278, "index": 9}}}
+{"tUs": "3820684", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "C", "tokenId": 29907, "index": 8}}}
+{"tUs": "3820738", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " that", "tokenId": 393, "index": 7}}}
+{"tUs": "3820755", "engine": {"stats": {"step": "268", "activeSlots": 4, "freeSlots": 4, "batchTokens": 4, "stepTimeUs": 9593, "kvUsed": 68}}}
+{"tUs": "3851856", "engine": {"token": {"requestId": "R9", "text": " a", "tokenId": 263, "index": 11}}}
+{"tUs": "3851921", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": " first", "tokenId": 937, "index": 10}}}
+{"tUs": "3851983", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 9}}}
+{"tUs": "3852032", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " are", "tokenId": 526, "index": 8}}}
+{"tUs": "3852048", "engine": {"stats": {"step": "269", "activeSlots": 4, "freeSlots": 4, "batchTokens": 4, "stepTimeUs": 9906, "kvUsed": 72}}}
+{"tUs": "3883420", "engine": {"token": {"requestId": "R9", "text": " specific", "tokenId": 2702, "index": 12}}}
+{"tUs": "3883494", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": " ", "tokenId": 29871, "index": 11}}}
+{"tUs": "3883551", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 10}}}
+{"tUs": "3883603", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " arranged", "tokenId": 21050, "index": 9}}}
+{"tUs": "3883621", "engine": {"stats": {"step": "270", "activeSlots": 4, "freeSlots": 4, "batchTokens": 4, "stepTimeUs": 10034, "kvUsed": 76}}}
+{"tUs": "3916556", "engine": {"token": {"requestId": "R9", "text": " order", "tokenId": 1797, "index": 13}}}
+{"tUs": "3916627", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": "1", "tokenId": 29896, "index": 12}}}
+{"tUs": "3916684", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 11}}}
+{"tUs": "3916749", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " in", "tokenId": 297, "index": 10}}}
+{"tUs": "3916769", "engine": {"stats": {"step": "271", "activeSlots": 4, "freeSlots": 4, "batchTokens": 4, "stepTimeUs": 10787, "kvUsed": 80}}}
+{"tUs": "3948535", "engine": {"token": {"requestId": "R9", "text": ".", "tokenId": 29889, "index": 14}}}
+{"tUs": "3948612", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": "0", "tokenId": 29900, "index": 13}}}
+{"tUs": "3948668", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 12}}}
+{"tUs": "3948724", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " a", "tokenId": 263, "index": 11}}}
+{"tUs": "3948746", "engine": {"stats": {"step": "272", "activeSlots": 4, "freeSlots": 4, "batchTokens": 4, "stepTimeUs": 10558, "kvUsed": 84}}}
+{"tUs": "3980502", "engine": {"token": {"requestId": "R9", "tokenId": 2, "index": 15}}}
+{"tUs": "3980530", "engine": {"finished": {"requestId": "R9", "reason": "FINISH_REASON_LENGTH", "tokensGenerated": 16}}}
+{"tUs": "3980606", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": " natural", "tokenId": 5613, "index": 14}}}
+{"tUs": "3980661", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 13}}}
+{"tUs": "3980713", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " specific", "tokenId": 2702, "index": 12}}}
+{"tUs": "3980730", "engine": {"stats": {"step": "273", "activeSlots": 3, "freeSlots": 5, "batchTokens": 4, "stepTimeUs": 10427, "kvUsed": 62}}}
+{"tUs": "4002215", "engine": {"token": {"requestId": "R10", "slotId": 2, "text": " numbers", "tokenId": 3694, "index": 15}}}
+{"tUs": "4002234", "engine": {"finished": {"requestId": "R10", "slotId": 2, "reason": "FINISH_REASON_LENGTH", "tokensGenerated": 16}}}
+{"tUs": "4002291", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 14}}}
+{"tUs": "4002346", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": " order", "tokenId": 1797, "index": 13}}}
+{"tUs": "4002360", "engine": {"stats": {"step": "274", "activeSlots": 2, "freeSlots": 6, "batchTokens": 3, "stepTimeUs": 467, "kvUsed": 44}}}
+{"tUs": "4017693", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 15}}}
+{"tUs": "4017754", "engine": {"token": {"requestId": "R12", "slotId": 4, "text": ".", "tokenId": 29889, "index": 14}}}
+{"tUs": "4017774", "engine": {"stats": {"step": "275", "activeSlots": 2, "freeSlots": 6, "batchTokens": 2, "stepTimeUs": 860, "kvUsed": 46}}}
+{"tUs": "4032664", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 16}}}
+{"tUs": "4032726", "engine": {"token": {"requestId": "R12", "slotId": 4, "tokenId": 2, "index": 15}}}
+{"tUs": "4032742", "engine": {"finished": {"requestId": "R12", "slotId": 4, "reason": "FINISH_REASON_LENGTH", "tokensGenerated": 16}}}
+{"tUs": "4032770", "engine": {"stats": {"step": "276", "activeSlots": 1, "freeSlots": 7, "batchTokens": 2, "stepTimeUs": 445, "kvUsed": 22}}}
+{"tUs": "4042254", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 17}}}
+{"tUs": "4042282", "engine": {"stats": {"step": "277", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 926, "kvUsed": 23}}}
+{"tUs": "4051548", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 18}}}
+{"tUs": "4051577", "engine": {"stats": {"step": "278", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 439, "kvUsed": 24}}}
+{"tUs": "4062016", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 19}}}
+{"tUs": "4062081", "engine": {"stats": {"step": "279", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 462, "kvUsed": 25}}}
+{"tUs": "4072077", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "3", "tokenId": 29941, "index": 20}}}
+{"tUs": "4072107", "engine": {"stats": {"step": "280", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 484, "kvUsed": 26}}}
+{"tUs": "4082393", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 21}}}
+{"tUs": "4082447", "engine": {"stats": {"step": "281", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 430, "kvUsed": 27}}}
+{"tUs": "4093463", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " A", "tokenId": 319, "index": 22}}}
+{"tUs": "4093495", "engine": {"stats": {"step": "282", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 660, "kvUsed": 28}}}
+{"tUs": "4103147", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 23}}}
+{"tUs": "4103183", "engine": {"stats": {"step": "283", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 451, "kvUsed": 29}}}
+{"tUs": "4112587", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "D", "tokenId": 29928, "index": 24}}}
+{"tUs": "4112615", "engine": {"stats": {"step": "284", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 480, "kvUsed": 30}}}
+{"tUs": "4122568", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 25}}}
+{"tUs": "4122599", "engine": {"stats": {"step": "285", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 419, "kvUsed": 31}}}
+{"tUs": "4132139", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 26}}}
+{"tUs": "4132165", "engine": {"stats": {"step": "286", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 470, "kvUsed": 32}}}
+{"tUs": "4141582", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 27}}}
+{"tUs": "4141601", "engine": {"stats": {"step": "287", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 454, "kvUsed": 33}}}
+{"tUs": "4150800", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 28}}}
+{"tUs": "4150817", "engine": {"stats": {"step": "288", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 380, "kvUsed": 34}}}
+{"tUs": "4160031", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 29}}}
+{"tUs": "4160049", "engine": {"stats": {"step": "289", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 372, "kvUsed": 35}}}
+{"tUs": "4169693", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 30}}}
+{"tUs": "4169712", "engine": {"stats": {"step": "290", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 356, "kvUsed": 36}}}
+{"tUs": "4178917", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 31}}}
+{"tUs": "4178941", "engine": {"stats": {"step": "291", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 421, "kvUsed": 37}}}
+{"tUs": "4188129", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 32}}}
+{"tUs": "4188143", "engine": {"stats": {"step": "292", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 372, "kvUsed": 38}}}
+{"tUs": "4197270", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 33}}}
+{"tUs": "4197285", "engine": {"stats": {"step": "293", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 350, "kvUsed": 39}}}
+{"tUs": "4206469", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 34}}}
+{"tUs": "4206484", "engine": {"stats": {"step": "294", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 348, "kvUsed": 40}}}
+{"tUs": "4215614", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 35}}}
+{"tUs": "4215628", "engine": {"stats": {"step": "295", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 345, "kvUsed": 41}}}
+{"tUs": "4224744", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "4", "tokenId": 29946, "index": 36}}}
+{"tUs": "4224758", "engine": {"stats": {"step": "296", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 346, "kvUsed": 42}}}
+{"tUs": "4233664", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 37}}}
+{"tUs": "4233681", "engine": {"stats": {"step": "297", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 343, "kvUsed": 43}}}
+{"tUs": "4243204", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " P", "tokenId": 349, "index": 38}}}
+{"tUs": "4243230", "engine": {"stats": {"step": "298", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 665, "kvUsed": 44}}}
+{"tUs": "4252690", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 39}}}
+{"tUs": "4252721", "engine": {"stats": {"step": "299", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 395, "kvUsed": 45}}}
+{"tUs": "4262619", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "R", "tokenId": 29934, "index": 40}}}
+{"tUs": "4262642", "engine": {"stats": {"step": "300", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 458, "kvUsed": 46}}}
+{"tUs": "4271860", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 41}}}
+{"tUs": "4271877", "engine": {"stats": {"step": "301", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 411, "kvUsed": 47}}}
+{"tUs": "4280941", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 42}}}
+{"tUs": "4280961", "engine": {"stats": {"step": "302", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 360, "kvUsed": 48}}}
+{"tUs": "4290196", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 43}}}
+{"tUs": "4290210", "engine": {"stats": {"step": "303", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 369, "kvUsed": 49}}}
+{"tUs": "4299190", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 44}}}
+{"tUs": "4299202", "engine": {"stats": {"step": "304", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 342, "kvUsed": 50}}}
+{"tUs": "4308192", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 45}}}
+{"tUs": "4308204", "engine": {"stats": {"step": "305", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 333, "kvUsed": 51}}}
+{"tUs": "4317282", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 46}}}
+{"tUs": "4317297", "engine": {"stats": {"step": "306", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 329, "kvUsed": 52}}}
+{"tUs": "4326322", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 47}}}
+{"tUs": "4326337", "engine": {"stats": {"step": "307", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 349, "kvUsed": 53}}}
+{"tUs": "4335727", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 48}}}
+{"tUs": "4335740", "engine": {"stats": {"step": "308", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 343, "kvUsed": 54}}}
+{"tUs": "4344968", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 49}}}
+{"tUs": "4344984", "engine": {"stats": {"step": "309", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 336, "kvUsed": 55}}}
+{"tUs": "4354284", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 50}}}
+{"tUs": "4354299", "engine": {"stats": {"step": "310", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 346, "kvUsed": 56}}}
+{"tUs": "4363498", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 51}}}
+{"tUs": "4363511", "engine": {"stats": {"step": "311", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 344, "kvUsed": 57}}}
+{"tUs": "4372727", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "5", "tokenId": 29945, "index": 52}}}
+{"tUs": "4372739", "engine": {"stats": {"step": "312", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 324, "kvUsed": 58}}}
+{"tUs": "4381706", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 53}}}
+{"tUs": "4381730", "engine": {"stats": {"step": "313", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 332, "kvUsed": 59}}}
+{"tUs": "4390867", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " A", "tokenId": 319, "index": 54}}}
+{"tUs": "4390879", "engine": {"stats": {"step": "314", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 371, "kvUsed": 60}}}
+{"tUs": "4400014", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 55}}}
+{"tUs": "4400025", "engine": {"stats": {"step": "315", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 331, "kvUsed": 61}}}
+{"tUs": "4409382", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "D", "tokenId": 29928, "index": 56}}}
+{"tUs": "4409394", "engine": {"stats": {"step": "316", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 321, "kvUsed": 62}}}
+{"tUs": "4418619", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 57}}}
+{"tUs": "4418638", "engine": {"stats": {"step": "317", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 319, "kvUsed": 63}}}
+{"tUs": "4428121", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 58}}}
+{"tUs": "4428139", "engine": {"stats": {"step": "318", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 347, "kvUsed": 64}}}
+{"tUs": "4437547", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 59}}}
+{"tUs": "4437562", "engine": {"stats": {"step": "319", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 348, "kvUsed": 65}}}
+{"tUs": "4446786", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 60}}}
+{"tUs": "4446803", "engine": {"stats": {"step": "320", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 353, "kvUsed": 66}}}
+{"tUs": "4455890", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 61}}}
+{"tUs": "4455913", "engine": {"stats": {"step": "321", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 365, "kvUsed": 67}}}
+{"tUs": "4465051", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 62}}}
+{"tUs": "4465074", "engine": {"stats": {"step": "322", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 372, "kvUsed": 68}}}
+{"tUs": "4474208", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 63}}}
+{"tUs": "4474220", "engine": {"stats": {"step": "323", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 341, "kvUsed": 69}}}
+{"tUs": "4483294", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 64}}}
+{"tUs": "4483305", "engine": {"stats": {"step": "324", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 322, "kvUsed": 70}}}
+{"tUs": "4492293", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 65}}}
+{"tUs": "4492305", "engine": {"stats": {"step": "325", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 315, "kvUsed": 71}}}
+{"tUs": "4501284", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 66}}}
+{"tUs": "4501296", "engine": {"stats": {"step": "326", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 324, "kvUsed": 72}}}
+{"tUs": "4510379", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 67}}}
+{"tUs": "4510390", "engine": {"stats": {"step": "327", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 316, "kvUsed": 73}}}
+{"tUs": "4519424", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "6", "tokenId": 29953, "index": 68}}}
+{"tUs": "4519441", "engine": {"stats": {"step": "328", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 314, "kvUsed": 74}}}
+{"tUs": "4528920", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 69}}}
+{"tUs": "4528935", "engine": {"stats": {"step": "329", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 370, "kvUsed": 75}}}
+{"tUs": "4538293", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " P", "tokenId": 349, "index": 70}}}
+{"tUs": "4538305", "engine": {"stats": {"step": "330", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 343, "kvUsed": 76}}}
+{"tUs": "4548089", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 71}}}
+{"tUs": "4548100", "engine": {"stats": {"step": "331", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 324, "kvUsed": 77}}}
+{"tUs": "4557723", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "R", "tokenId": 29934, "index": 72}}}
+{"tUs": "4557740", "engine": {"stats": {"step": "332", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 321, "kvUsed": 78}}}
+{"tUs": "4567141", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 73}}}
+{"tUs": "4567154", "engine": {"stats": {"step": "333", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 343, "kvUsed": 79}}}
+{"tUs": "4576582", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 74}}}
+{"tUs": "4576595", "engine": {"stats": {"step": "334", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 333, "kvUsed": 80}}}
+{"tUs": "4585915", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 75}}}
+{"tUs": "4585928", "engine": {"stats": {"step": "335", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 344, "kvUsed": 81}}}
+{"tUs": "4595101", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 76}}}
+{"tUs": "4595114", "engine": {"stats": {"step": "336", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 328, "kvUsed": 82}}}
+{"tUs": "4604304", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 77}}}
+{"tUs": "4604316", "engine": {"stats": {"step": "337", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 328, "kvUsed": 83}}}
+{"tUs": "4613483", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 78}}}
+{"tUs": "4613506", "engine": {"stats": {"step": "338", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 334, "kvUsed": 84}}}
+{"tUs": "4623429", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 79}}}
+{"tUs": "4623444", "engine": {"stats": {"step": "339", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 358, "kvUsed": 85}}}
+{"tUs": "4632746", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 80}}}
+{"tUs": "4632759", "engine": {"stats": {"step": "340", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 338, "kvUsed": 86}}}
+{"tUs": "4641765", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 81}}}
+{"tUs": "4641776", "engine": {"stats": {"step": "341", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 324, "kvUsed": 87}}}
+{"tUs": "4650802", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 82}}}
+{"tUs": "4650816", "engine": {"stats": {"step": "342", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 314, "kvUsed": 88}}}
+{"tUs": "4659720", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 83}}}
+{"tUs": "4659733", "engine": {"stats": {"step": "343", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 328, "kvUsed": 89}}}
+{"tUs": "4668774", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "7", "tokenId": 29955, "index": 84}}}
+{"tUs": "4668785", "engine": {"stats": {"step": "344", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 337, "kvUsed": 90}}}
+{"tUs": "4677787", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 85}}}
+{"tUs": "4677797", "engine": {"stats": {"step": "345", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 319, "kvUsed": 91}}}
+{"tUs": "4686679", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " A", "tokenId": 319, "index": 86}}}
+{"tUs": "4686706", "engine": {"stats": {"step": "346", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 312, "kvUsed": 92}}}
+{"tUs": "4695874", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 87}}}
+{"tUs": "4695886", "engine": {"stats": {"step": "347", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 338, "kvUsed": 93}}}
+{"tUs": "4704851", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "D", "tokenId": 29928, "index": 88}}}
+{"tUs": "4704868", "engine": {"stats": {"step": "348", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 323, "kvUsed": 94}}}
+{"tUs": "4713855", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 89}}}
+{"tUs": "4713866", "engine": {"stats": {"step": "349", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 336, "kvUsed": 95}}}
+{"tUs": "4722841", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 90}}}
+{"tUs": "4722851", "engine": {"stats": {"step": "350", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 313, "kvUsed": 96}}}
+{"tUs": "4731786", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 91}}}
+{"tUs": "4731801", "engine": {"stats": {"step": "351", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 313, "kvUsed": 97}}}
+{"tUs": "4740925", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 92}}}
+{"tUs": "4740938", "engine": {"stats": {"step": "352", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 346, "kvUsed": 98}}}
+{"tUs": "4749993", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 93}}}
+{"tUs": "4750003", "engine": {"stats": {"step": "353", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 321, "kvUsed": 99}}}
+{"tUs": "4759014", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 94}}}
+{"tUs": "4759025", "engine": {"stats": {"step": "354", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 314, "kvUsed": 100}}}
+{"tUs": "4768029", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 95}}}
+{"tUs": "4768040", "engine": {"stats": {"step": "355", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 317, "kvUsed": 101}}}
+{"tUs": "4776988", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 96}}}
+{"tUs": "4776998", "engine": {"stats": {"step": "356", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 315, "kvUsed": 102}}}
+{"tUs": "4786008", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 97}}}
+{"tUs": "4786018", "engine": {"stats": {"step": "357", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 315, "kvUsed": 103}}}
+{"tUs": "4794970", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 98}}}
+{"tUs": "4794982", "engine": {"stats": {"step": "358", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 312, "kvUsed": 104}}}
+{"tUs": "4804015", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 99}}}
+{"tUs": "4804030", "engine": {"stats": {"step": "359", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 317, "kvUsed": 105}}}
+{"tUs": "4813062", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "8", "tokenId": 29947, "index": 100}}}
+{"tUs": "4813073", "engine": {"stats": {"step": "360", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 326, "kvUsed": 106}}}
+{"tUs": "4822000", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 101}}}
+{"tUs": "4822013", "engine": {"stats": {"step": "361", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 313, "kvUsed": 107}}}
+{"tUs": "4830982", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " P", "tokenId": 349, "index": 102}}}
+{"tUs": "4830993", "engine": {"stats": {"step": "362", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 320, "kvUsed": 108}}}
+{"tUs": "4839984", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 103}}}
+{"tUs": "4839995", "engine": {"stats": {"step": "363", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 313, "kvUsed": 109}}}
+{"tUs": "4849039", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "R", "tokenId": 29934, "index": 104}}}
+{"tUs": "4849049", "engine": {"stats": {"step": "364", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 311, "kvUsed": 110}}}
+{"tUs": "4858100", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 105}}}
+{"tUs": "4858110", "engine": {"stats": {"step": "365", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 310, "kvUsed": 111}}}
+{"tUs": "4867126", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 106}}}
+{"tUs": "4867136", "engine": {"stats": {"step": "366", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 329, "kvUsed": 112}}}
+{"tUs": "4876230", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 107}}}
+{"tUs": "4876241", "engine": {"stats": {"step": "367", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 312, "kvUsed": 113}}}
+{"tUs": "4885288", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 108}}}
+{"tUs": "4885298", "engine": {"stats": {"step": "368", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 312, "kvUsed": 114}}}
+{"tUs": "4894403", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 109}}}
+{"tUs": "4894413", "engine": {"stats": {"step": "369", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 314, "kvUsed": 115}}}
+{"tUs": "4903468", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 110}}}
+{"tUs": "4903480", "engine": {"stats": {"step": "370", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 311, "kvUsed": 116}}}
+{"tUs": "4912476", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 111}}}
+{"tUs": "4912487", "engine": {"stats": {"step": "371", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 318, "kvUsed": 117}}}
+{"tUs": "4921381", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 112}}}
+{"tUs": "4921396", "engine": {"stats": {"step": "372", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 313, "kvUsed": 118}}}
+{"tUs": "4930395", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 113}}}
+{"tUs": "4930406", "engine": {"stats": {"step": "373", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 333, "kvUsed": 119}}}
+{"tUs": "4939456", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 114}}}
+{"tUs": "4939468", "engine": {"stats": {"step": "374", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 312, "kvUsed": 120}}}
+{"tUs": "4948809", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 115}}}
+{"tUs": "4948820", "engine": {"stats": {"step": "375", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 314, "kvUsed": 121}}}
+{"tUs": "4958046", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "9", "tokenId": 29929, "index": 116}}}
+{"tUs": "4958061", "engine": {"stats": {"step": "376", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 335, "kvUsed": 122}}}
+{"tUs": "4967850", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 117}}}
+{"tUs": "4967864", "engine": {"stats": {"step": "377", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 344, "kvUsed": 123}}}
+{"tUs": "4978243", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " A", "tokenId": 319, "index": 118}}}
+{"tUs": "4978257", "engine": {"stats": {"step": "378", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 339, "kvUsed": 124}}}
+{"tUs": "4988399", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 119}}}
+{"tUs": "4988417", "engine": {"stats": {"step": "379", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 343, "kvUsed": 125}}}
+{"tUs": "4998844", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "D", "tokenId": 29928, "index": 120}}}
+{"tUs": "4998858", "engine": {"stats": {"step": "380", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 353, "kvUsed": 126}}}
+{"tUs": "5008581", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 121}}}
+{"tUs": "5008598", "engine": {"stats": {"step": "381", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 382, "kvUsed": 127}}}
+{"tUs": "5018372", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 122}}}
+{"tUs": "5018387", "engine": {"stats": {"step": "382", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 338, "kvUsed": 128}}}
+{"tUs": "5028306", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 123}}}
+{"tUs": "5028327", "engine": {"stats": {"step": "383", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 354, "kvUsed": 129}}}
+{"tUs": "5037993", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 124}}}
+{"tUs": "5038015", "engine": {"stats": {"step": "384", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 383, "kvUsed": 130}}}
+{"tUs": "5048049", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 125}}}
+{"tUs": "5048065", "engine": {"stats": {"step": "385", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 393, "kvUsed": 131}}}
+{"tUs": "5057599", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 126}}}
+{"tUs": "5057614", "engine": {"stats": {"step": "386", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 357, "kvUsed": 132}}}
+{"tUs": "5067603", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 127}}}
+{"tUs": "5067624", "engine": {"stats": {"step": "387", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 347, "kvUsed": 133}}}
+{"tUs": "5077264", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 128}}}
+{"tUs": "5077284", "engine": {"stats": {"step": "388", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 368, "kvUsed": 134}}}
+{"tUs": "5087184", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 129}}}
+{"tUs": "5087198", "engine": {"stats": {"step": "389", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 355, "kvUsed": 135}}}
+{"tUs": "5097284", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 130}}}
+{"tUs": "5097296", "engine": {"stats": {"step": "390", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 331, "kvUsed": 136}}}
+{"tUs": "5106893", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 131}}}
+{"tUs": "5106908", "engine": {"stats": {"step": "391", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 323, "kvUsed": 137}}}
+{"tUs": "5116927", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "1", "tokenId": 29896, "index": 132}}}
+{"tUs": "5116939", "engine": {"stats": {"step": "392", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 327, "kvUsed": 138}}}
+{"tUs": "5126572", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "0", "tokenId": 29900, "index": 133}}}
+{"tUs": "5126583", "engine": {"stats": {"step": "393", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 322, "kvUsed": 139}}}
+{"tUs": "5135894", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 134}}}
+{"tUs": "5135908", "engine": {"stats": {"step": "394", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 316, "kvUsed": 140}}}
+{"tUs": "5145571", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " P", "tokenId": 349, "index": 135}}}
+{"tUs": "5145592", "engine": {"stats": {"step": "395", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 338, "kvUsed": 141}}}
+{"tUs": "5155114", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 136}}}
+{"tUs": "5155131", "engine": {"stats": {"step": "396", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 384, "kvUsed": 142}}}
+{"tUs": "5165452", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "R", "tokenId": 29934, "index": 137}}}
+{"tUs": "5165476", "engine": {"stats": {"step": "397", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 372, "kvUsed": 143}}}
+{"tUs": "5175668", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 138}}}
+{"tUs": "5175701", "engine": {"stats": {"step": "398", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 400, "kvUsed": 144}}}
+{"tUs": "5184866", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 139}}}
+{"tUs": "5184892", "engine": {"stats": {"step": "399", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 424, "kvUsed": 145}}}
+{"tUs": "5193993", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 140}}}
+{"tUs": "5194010", "engine": {"stats": {"step": "400", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 381, "kvUsed": 146}}}
+{"tUs": "5203047", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 141}}}
+{"tUs": "5203065", "engine": {"stats": {"step": "401", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 347, "kvUsed": 147}}}
+{"tUs": "5212202", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 142}}}
+{"tUs": "5212217", "engine": {"stats": {"step": "402", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 372, "kvUsed": 148}}}
+{"tUs": "5221386", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 143}}}
+{"tUs": "5221402", "engine": {"stats": {"step": "403", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 339, "kvUsed": 149}}}
+{"tUs": "5230495", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 144}}}
+{"tUs": "5230511", "engine": {"stats": {"step": "404", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 340, "kvUsed": 150}}}
+{"tUs": "5239721", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 145}}}
+{"tUs": "5239734", "engine": {"stats": {"step": "405", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 342, "kvUsed": 151}}}
+{"tUs": "5249244", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 146}}}
+{"tUs": "5249257", "engine": {"stats": {"step": "406", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 395, "kvUsed": 152}}}
+{"tUs": "5258797", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 147}}}
+{"tUs": "5258809", "engine": {"stats": {"step": "407", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 349, "kvUsed": 153}}}
+{"tUs": "5268339", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 148}}}
+{"tUs": "5268363", "engine": {"stats": {"step": "408", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 323, "kvUsed": 154}}}
+{"tUs": "5277556", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "1", "tokenId": 29896, "index": 149}}}
+{"tUs": "5277845", "engine": {"stats": {"step": "409", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 371, "kvUsed": 155}}}
+{"tUs": "5286933", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "1", "tokenId": 29896, "index": 150}}}
+{"tUs": "5286946", "engine": {"stats": {"step": "410", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 352, "kvUsed": 156}}}
+{"tUs": "5296030", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 151}}}
+{"tUs": "5296042", "engine": {"stats": {"step": "411", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 333, "kvUsed": 157}}}
+{"tUs": "5304997", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " A", "tokenId": 319, "index": 152}}}
+{"tUs": "5305014", "engine": {"stats": {"step": "412", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 317, "kvUsed": 158}}}
+{"tUs": "5314043", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 153}}}
+{"tUs": "5314055", "engine": {"stats": {"step": "413", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 329, "kvUsed": 159}}}
+{"tUs": "5323093", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "D", "tokenId": 29928, "index": 154}}}
+{"tUs": "5323104", "engine": {"stats": {"step": "414", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 319, "kvUsed": 160}}}
+{"tUs": "5332171", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 155}}}
+{"tUs": "5332181", "engine": {"stats": {"step": "415", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 326, "kvUsed": 161}}}
+{"tUs": "5341328", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 156}}}
+{"tUs": "5341339", "engine": {"stats": {"step": "416", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 317, "kvUsed": 162}}}
+{"tUs": "5350431", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 157}}}
+{"tUs": "5350447", "engine": {"stats": {"step": "417", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 311, "kvUsed": 163}}}
+{"tUs": "5359532", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 158}}}
+{"tUs": "5359545", "engine": {"stats": {"step": "418", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 331, "kvUsed": 164}}}
+{"tUs": "5368606", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 159}}}
+{"tUs": "5368617", "engine": {"stats": {"step": "419", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 316, "kvUsed": 165}}}
+{"tUs": "5377664", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 160}}}
+{"tUs": "5377675", "engine": {"stats": {"step": "420", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 313, "kvUsed": 166}}}
+{"tUs": "5386664", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 161}}}
+{"tUs": "5386678", "engine": {"stats": {"step": "421", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 310, "kvUsed": 167}}}
+{"tUs": "5395749", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 162}}}
+{"tUs": "5395761", "engine": {"stats": {"step": "422", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 323, "kvUsed": 168}}}
+{"tUs": "5404847", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 163}}}
+{"tUs": "5404857", "engine": {"stats": {"step": "423", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 312, "kvUsed": 169}}}
+{"tUs": "5413849", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 164}}}
+{"tUs": "5413861", "engine": {"stats": {"step": "424", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 313, "kvUsed": 170}}}
+{"tUs": "5423361", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 165}}}
+{"tUs": "5423380", "engine": {"stats": {"step": "425", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 401, "kvUsed": 171}}}
+{"tUs": "5432476", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "1", "tokenId": 29896, "index": 166}}}
+{"tUs": "5432492", "engine": {"stats": {"step": "426", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 369, "kvUsed": 172}}}
+{"tUs": "5441464", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "2", "tokenId": 29906, "index": 167}}}
+{"tUs": "5441476", "engine": {"stats": {"step": "427", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 342, "kvUsed": 173}}}
+{"tUs": "5450571", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 168}}}
+{"tUs": "5450586", "engine": {"stats": {"step": "428", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 328, "kvUsed": 174}}}
+{"tUs": "5459631", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " P", "tokenId": 349, "index": 169}}}
+{"tUs": "5459643", "engine": {"stats": {"step": "429", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 332, "kvUsed": 175}}}
+{"tUs": "5468778", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 170}}}
+{"tUs": "5468789", "engine": {"stats": {"step": "430", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 330, "kvUsed": 176}}}
+{"tUs": "5477888", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "R", "tokenId": 29934, "index": 171}}}
+{"tUs": "5477899", "engine": {"stats": {"step": "431", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 317, "kvUsed": 177}}}
+{"tUs": "5486921", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 172}}}
+{"tUs": "5486940", "engine": {"stats": {"step": "432", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 315, "kvUsed": 178}}}
+{"tUs": "5496033", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 173}}}
+{"tUs": "5496045", "engine": {"stats": {"step": "433", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 347, "kvUsed": 179}}}
+{"tUs": "5505127", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 174}}}
+{"tUs": "5505139", "engine": {"stats": {"step": "434", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 316, "kvUsed": 180}}}
+{"tUs": "5514201", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 175}}}
+{"tUs": "5514212", "engine": {"stats": {"step": "435", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 314, "kvUsed": 181}}}
+{"tUs": "5523261", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 176}}}
+{"tUs": "5523272", "engine": {"stats": {"step": "436", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 313, "kvUsed": 182}}}
+{"tUs": "5532265", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 177}}}
+{"tUs": "5532286", "engine": {"stats": {"step": "437", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 314, "kvUsed": 183}}}
+{"tUs": "5541357", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 178}}}
+{"tUs": "5541368", "engine": {"stats": {"step": "438", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 349, "kvUsed": 184}}}
+{"tUs": "5550349", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 179}}}
+{"tUs": "5550365", "engine": {"stats": {"step": "439", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 315, "kvUsed": 185}}}
+{"tUs": "5559490", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 180}}}
+{"tUs": "5559502", "engine": {"stats": {"step": "440", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 346, "kvUsed": 186}}}
+{"tUs": "5568616", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 181}}}
+{"tUs": "5568627", "engine": {"stats": {"step": "441", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 316, "kvUsed": 187}}}
+{"tUs": "5577682", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 182}}}
+{"tUs": "5577693", "engine": {"stats": {"step": "442", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 322, "kvUsed": 188}}}
+{"tUs": "5586885", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "1", "tokenId": 29896, "index": 183}}}
+{"tUs": "5586896", "engine": {"stats": {"step": "443", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 316, "kvUsed": 189}}}
+{"tUs": "5596372", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "3", "tokenId": 29941, "index": 184}}}
+{"tUs": "5596384", "engine": {"stats": {"step": "444", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 317, "kvUsed": 190}}}
+{"tUs": "5605950", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 185}}}
+{"tUs": "5605964", "engine": {"stats": {"step": "445", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 320, "kvUsed": 191}}}
+{"tUs": "5616381", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " A", "tokenId": 319, "index": 186}}}
+{"tUs": "5616570", "engine": {"stats": {"step": "446", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 328, "kvUsed": 192}}}
+{"tUs": "5628562", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 187}}}
+{"tUs": "5628613", "engine": {"stats": {"step": "447", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 537, "kvUsed": 193}}}
+{"tUs": "5640910", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "D", "tokenId": 29928, "index": 188}}}
+{"tUs": "5640958", "engine": {"stats": {"step": "448", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 1082, "kvUsed": 194}}}
+{"tUs": "5651245", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 189}}}
+{"tUs": "5651277", "engine": {"stats": {"step": "449", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 622, "kvUsed": 195}}}
+{"tUs": "5662810", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 190}}}
+{"tUs": "5662854", "engine": {"stats": {"step": "450", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 959, "kvUsed": 196}}}
+{"tUs": "5675112", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 191}}}
+{"tUs": "5675241", "engine": {"stats": {"step": "451", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 529, "kvUsed": 197}}}
+{"tUs": "5686496", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 192}}}
+{"tUs": "5686541", "engine": {"stats": {"step": "452", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 1416, "kvUsed": 198}}}
+{"tUs": "5697003", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 193}}}
+{"tUs": "5697076", "engine": {"stats": {"step": "453", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 578, "kvUsed": 199}}}
+{"tUs": "5707467", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 194}}}
+{"tUs": "5707544", "engine": {"stats": {"step": "454", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 1065, "kvUsed": 200}}}
+{"tUs": "5718928", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 195}}}
+{"tUs": "5718971", "engine": {"stats": {"step": "455", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 860, "kvUsed": 201}}}
+{"tUs": "5729738", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 196}}}
+{"tUs": "5729774", "engine": {"stats": {"step": "456", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 528, "kvUsed": 202}}}
+{"tUs": "5741273", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 197}}}
+{"tUs": "5741321", "engine": {"stats": {"step": "457", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 503, "kvUsed": 203}}}
+{"tUs": "5758618", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 198}}}
+{"tUs": "5758718", "engine": {"stats": {"step": "458", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 4158, "kvUsed": 204}}}
+{"tUs": "5790324", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 199}}}
+{"tUs": "5790378", "engine": {"stats": {"step": "459", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 21287, "kvUsed": 205}}}
+{"tUs": "5800879", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "1", "tokenId": 29896, "index": 200}}}
+{"tUs": "5800992", "engine": {"stats": {"step": "460", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 744, "kvUsed": 206}}}
+{"tUs": "5818040", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "4", "tokenId": 29946, "index": 201}}}
+{"tUs": "5818090", "engine": {"stats": {"step": "461", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 1220, "kvUsed": 207}}}
+{"tUs": "5829566", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 202}}}
+{"tUs": "5829599", "engine": {"stats": {"step": "462", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 1661, "kvUsed": 208}}}
+{"tUs": "5839484", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " P", "tokenId": 349, "index": 203}}}
+{"tUs": "5839506", "engine": {"stats": {"step": "463", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 999, "kvUsed": 209}}}
+{"tUs": "5848934", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 204}}}
+{"tUs": "5848971", "engine": {"stats": {"step": "464", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 411, "kvUsed": 210}}}
+{"tUs": "5858971", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "R", "tokenId": 29934, "index": 205}}}
+{"tUs": "5858998", "engine": {"stats": {"step": "465", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 417, "kvUsed": 211}}}
+{"tUs": "5868583", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 206}}}
+{"tUs": "5868608", "engine": {"stats": {"step": "466", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 436, "kvUsed": 212}}}
+{"tUs": "5877914", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 207}}}
+{"tUs": "5877938", "engine": {"stats": {"step": "467", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 421, "kvUsed": 213}}}
+{"tUs": "5887201", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 208}}}
+{"tUs": "5887220", "engine": {"stats": {"step": "468", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 383, "kvUsed": 214}}}
+{"tUs": "5896252", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 209}}}
+{"tUs": "5896279", "engine": {"stats": {"step": "469", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 373, "kvUsed": 215}}}
+{"tUs": "5906031", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 210}}}
+{"tUs": "5906059", "engine": {"stats": {"step": "470", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 384, "kvUsed": 216}}}
+{"tUs": "5915448", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 211}}}
+{"tUs": "5915472", "engine": {"stats": {"step": "471", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 432, "kvUsed": 217}}}
+{"tUs": "5925996", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 212}}}
+{"tUs": "5926098", "engine": {"stats": {"step": "472", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 410, "kvUsed": 218}}}
+{"tUs": "5935308", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 213}}}
+{"tUs": "5935336", "engine": {"stats": {"step": "473", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 669, "kvUsed": 219}}}
+{"tUs": "5944376", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 214}}}
+{"tUs": "5944404", "engine": {"stats": {"step": "474", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 391, "kvUsed": 220}}}
+{"tUs": "5954513", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 215}}}
+{"tUs": "5954538", "engine": {"stats": {"step": "475", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 661, "kvUsed": 221}}}
+{"tUs": "5963493", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 216}}}
+{"tUs": "5963522", "engine": {"stats": {"step": "476", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 420, "kvUsed": 222}}}
+{"tUs": "5972441", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "1", "tokenId": 29896, "index": 217}}}
+{"tUs": "5972466", "engine": {"stats": {"step": "477", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 414, "kvUsed": 223}}}
+{"tUs": "5982128", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "5", "tokenId": 29945, "index": 218}}}
+{"tUs": "5982151", "engine": {"stats": {"step": "478", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 379, "kvUsed": 224}}}
+{"tUs": "5992239", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 219}}}
+{"tUs": "5992265", "engine": {"stats": {"step": "479", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 416, "kvUsed": 225}}}
+{"tUs": "6002801", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " A", "tokenId": 319, "index": 220}}}
+{"tUs": "6002829", "engine": {"stats": {"step": "480", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 507, "kvUsed": 226}}}
+{"tUs": "6012249", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 221}}}
+{"tUs": "6012274", "engine": {"stats": {"step": "481", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 456, "kvUsed": 227}}}
+{"tUs": "6022712", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "D", "tokenId": 29928, "index": 222}}}
+{"tUs": "6022743", "engine": {"stats": {"step": "482", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 414, "kvUsed": 228}}}
+{"tUs": "6032069", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 223}}}
+{"tUs": "6032092", "engine": {"stats": {"step": "483", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 467, "kvUsed": 229}}}
+{"tUs": "6042326", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 224}}}
+{"tUs": "6042376", "engine": {"stats": {"step": "484", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 413, "kvUsed": 230}}}
+{"tUs": "6052861", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 225}}}
+{"tUs": "6052892", "engine": {"stats": {"step": "485", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 609, "kvUsed": 231}}}
+{"tUs": "6063316", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 226}}}
+{"tUs": "6063347", "engine": {"stats": {"step": "486", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 480, "kvUsed": 232}}}
+{"tUs": "6073192", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 227}}}
+{"tUs": "6073220", "engine": {"stats": {"step": "487", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 500, "kvUsed": 233}}}
+{"tUs": "6083417", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 228}}}
+{"tUs": "6083444", "engine": {"stats": {"step": "488", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 411, "kvUsed": 234}}}
+{"tUs": "6094691", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 229}}}
+{"tUs": "6094731", "engine": {"stats": {"step": "489", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 872, "kvUsed": 235}}}
+{"tUs": "6105768", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 230}}}
+{"tUs": "6105804", "engine": {"stats": {"step": "490", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 515, "kvUsed": 236}}}
+{"tUs": "6115340", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 231}}}
+{"tUs": "6115368", "engine": {"stats": {"step": "491", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 546, "kvUsed": 237}}}
+{"tUs": "6124600", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 232}}}
+{"tUs": "6124624", "engine": {"stats": {"step": "492", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 410, "kvUsed": 238}}}
+{"tUs": "6134110", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 233}}}
+{"tUs": "6134130", "engine": {"stats": {"step": "493", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 391, "kvUsed": 239}}}
+{"tUs": "6143942", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "1", "tokenId": 29896, "index": 234}}}
+{"tUs": "6143962", "engine": {"stats": {"step": "494", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 466, "kvUsed": 240}}}
+{"tUs": "6153014", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "6", "tokenId": 29953, "index": 235}}}
+{"tUs": "6153031", "engine": {"stats": {"step": "495", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 390, "kvUsed": 241}}}
+{"tUs": "6162316", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 236}}}
+{"tUs": "6162333", "engine": {"stats": {"step": "496", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 349, "kvUsed": 242}}}
+{"tUs": "6171335", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " P", "tokenId": 349, "index": 237}}}
+{"tUs": "6171350", "engine": {"stats": {"step": "497", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 362, "kvUsed": 243}}}
+{"tUs": "6180573", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 238}}}
+{"tUs": "6180591", "engine": {"stats": {"step": "498", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 345, "kvUsed": 244}}}
+{"tUs": "6189975", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "R", "tokenId": 29934, "index": 239}}}
+{"tUs": "6190003", "engine": {"stats": {"step": "499", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 371, "kvUsed": 245}}}
+{"tUs": "6199189", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 240}}}
+{"tUs": "6199211", "engine": {"stats": {"step": "500", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 388, "kvUsed": 246}}}
+{"tUs": "6208203", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " The", "tokenId": 450, "index": 241}}}
+{"tUs": "6208220", "engine": {"stats": {"step": "501", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 376, "kvUsed": 247}}}
+{"tUs": "6218043", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " capital", "tokenId": 7483, "index": 242}}}
+{"tUs": "6218068", "engine": {"stats": {"step": "502", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 354, "kvUsed": 248}}}
+{"tUs": "6228855", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " of", "tokenId": 310, "index": 243}}}
+{"tUs": "6228886", "engine": {"stats": {"step": "503", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 1400, "kvUsed": 249}}}
+{"tUs": "6238975", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " ancient", "tokenId": 12297, "index": 244}}}
+{"tUs": "6239112", "engine": {"stats": {"step": "504", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 413, "kvUsed": 250}}}
+{"tUs": "6249667", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 245}}}
+{"tUs": "6249695", "engine": {"stats": {"step": "505", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 1104, "kvUsed": 251}}}
+{"tUs": "6259708", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " was", "tokenId": 471, "index": 246}}}
+{"tUs": "6259737", "engine": {"stats": {"step": "506", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 440, "kvUsed": 252}}}
+{"tUs": "6270566", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " Rome", "tokenId": 9184, "index": 247}}}
+{"tUs": "6270605", "engine": {"stats": {"step": "507", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 418, "kvUsed": 253}}}
+{"tUs": "6281360", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 248}}}
+{"tUs": "6281386", "engine": {"stats": {"step": "508", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 484, "kvUsed": 254}}}
+{"tUs": "6292515", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 249}}}
+{"tUs": "6292568", "engine": {"stats": {"step": "509", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 435, "kvUsed": 255}}}
+{"tUs": "6304656", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "\n", "tokenId": 13, "index": 250}}}
+{"tUs": "6304689", "engine": {"stats": {"step": "510", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 2445, "kvUsed": 256}}}
+{"tUs": "6315595", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "1", "tokenId": 29896, "index": 251}}}
+{"tUs": "6315700", "engine": {"stats": {"step": "511", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 996, "kvUsed": 257}}}
+{"tUs": "6327055", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": "7", "tokenId": 29955, "index": 252}}}
+{"tUs": "6327086", "engine": {"stats": {"step": "512", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 1435, "kvUsed": 258}}}
+{"tUs": "6337166", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 253}}}
+{"tUs": "6337190", "engine": {"stats": {"step": "513", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 421, "kvUsed": 259}}}
+{"tUs": "6348349", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": " A", "tokenId": 319, "index": 254}}}
+{"tUs": "6348377", "engine": {"stats": {"step": "514", "activeSlots": 1, "freeSlots": 7, "batchTokens": 1, "stepTimeUs": 434, "kvUsed": 260}}}
+{"tUs": "6358300", "engine": {"token": {"requestId": "R11", "slotId": 3, "text": ".", "tokenId": 29889, "index": 255}}}
+{"tUs": "6358325", "engine": {"finished": {"requestId": "R11", "slotId": 3, "reason": "FINISH_REASON_LENGTH", "tokensGenerated": 256}}}
+{"tUs": "6358405", "engine": {"stats": {"step": "515", "freeSlots": 8, "batchTokens": 1, "stepTimeUs": 560}}}

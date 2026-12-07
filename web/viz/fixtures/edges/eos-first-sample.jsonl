@@ -1,0 +1,5 @@
+{"header":{"version":1,"source":"fixture","policy":"continuous","nSlots":1,"perSeqCtx":512,"nBatch":512,"model":"tinyllama-1.1b","workload":"EOS on the first sample"}}
+{"tUs":"10","gateway":{"arrived":{"requestId":"R1","maxTokens":4}}}
+{"tUs":"30500","engine":{"admitted":{"requestId":"R1"}}}
+{"tUs":"30700","engine":{"finished":{"requestId":"R1","reason":"FINISH_REASON_EOS"}}}
+{"tUs":"30800","engine":{"stats":{"step":"1","freeSlots":1,"batchTokens":3,"prefillTokens":3,"stepTimeUs":30000}}}

@@ -1,0 +1,4 @@
+[
+  { "policy": "continuous", "file": "continuous-mixed-c8.jsonl" },
+  { "policy": "static", "file": "static-mixed-c8.jsonl" }
+]

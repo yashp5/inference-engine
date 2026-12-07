@@ -1,0 +1,3 @@
+{"header":{"version":1,"source":"fixture","policy":"continuous","nSlots":1,"perSeqCtx":512,"nBatch":512,"model":"tinyllama-1.1b","workload":"Reject a request over the per-sequence budget"}}
+{"tUs":"10","gateway":{"arrived":{"requestId":"R1","maxTokens":512}}}
+{"tUs":"110","engine":{"rejected":{"requestId":"R1","reason":"prompt 3 + max_tokens 512 exceeds per-sequence context 512"}}}

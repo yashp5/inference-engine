@@ -1,0 +1,15 @@
+{"header":{"version":1,"source":"fixture","policy":"continuous","nSlots":2,"perSeqCtx":512,"nBatch":512,"model":"tinyllama-1.1b","workload":"KV eviction with two active slots"}}
+{"tUs":"10","gateway":{"arrived":{"requestId":"R1","maxTokens":3}}}
+{"tUs":"20","gateway":{"arrived":{"requestId":"R2","maxTokens":2}}}
+{"tUs":"30500","engine":{"admitted":{"requestId":"R1"}}}
+{"tUs":"30700","engine":{"token":{"requestId":"R1","text":"4","tokenId":29946}}}
+{"tUs":"30800","engine":{"stats":{"step":"1","activeSlots":1,"freeSlots":1,"waiting":1,"batchTokens":4,"prefillTokens":4,"stepTimeUs":30000,"kvUsed":4}}}
+{"tUs":"60500","engine":{"admitted":{"requestId":"R2","slotId":1}}}
+{"tUs":"60700","engine":{"token":{"requestId":"R2","slotId":1,"text":"4","tokenId":29946}}}
+{"tUs":"60800","engine":{"token":{"requestId":"R1","text":"4","tokenId":29946,"index":1}}}
+{"tUs":"60900","engine":{"stats":{"step":"2","activeSlots":2,"batchTokens":3,"prefillTokens":2,"stepTimeUs":29000,"kvUsed":7}}}
+{"tUs":"62000","engine":{"finished":{"requestId":"R1","reason":"FINISH_REASON_ERROR","tokensGenerated":2}}}
+{"tUs":"62100","engine":{"stats":{"step":"3","activeSlots":1,"freeSlots":1,"batchTokens":2,"stepTimeUs":900,"kvUsed":2}}}
+{"tUs":"80500","engine":{"token":{"requestId":"R2","slotId":1,"text":"4","tokenId":29946,"index":1}}}
+{"tUs":"80600","engine":{"finished":{"requestId":"R2","slotId":1,"reason":"FINISH_REASON_LENGTH","tokensGenerated":2}}}
+{"tUs":"80700","engine":{"stats":{"step":"4","freeSlots":2,"batchTokens":1,"stepTimeUs":18000}}}

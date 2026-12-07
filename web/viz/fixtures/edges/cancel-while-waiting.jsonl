@@ -1,0 +1,10 @@
+{"header":{"version":1,"source":"fixture","policy":"continuous","nSlots":1,"perSeqCtx":512,"nBatch":512,"model":"tinyllama-1.1b","workload":"Cancel a queued request"}}
+{"tUs":"10","gateway":{"arrived":{"requestId":"R1","maxTokens":2}}}
+{"tUs":"20","gateway":{"arrived":{"requestId":"R2","maxTokens":2}}}
+{"tUs":"30500","engine":{"admitted":{"requestId":"R1"}}}
+{"tUs":"30700","engine":{"token":{"requestId":"R1","text":"4","tokenId":29946}}}
+{"tUs":"30800","engine":{"stats":{"step":"1","activeSlots":1,"waiting":1,"batchTokens":3,"prefillTokens":3,"stepTimeUs":30000,"kvUsed":3}}}
+{"tUs":"31000","engine":{"rejected":{"requestId":"R2","reason":"cancelled before admission"}}}
+{"tUs":"50500","engine":{"token":{"requestId":"R1","text":"4","tokenId":29946,"index":1}}}
+{"tUs":"50600","engine":{"finished":{"requestId":"R1","reason":"FINISH_REASON_LENGTH","tokensGenerated":2}}}
+{"tUs":"50700","engine":{"stats":{"step":"2","freeSlots":1,"batchTokens":1,"stepTimeUs":19000}}}
