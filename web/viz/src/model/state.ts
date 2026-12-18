@@ -1,5 +1,10 @@
 import type { FinishReason, StepStats } from "../gen/inference";
 
+/**
+ * Step numbers throughout the model are 0-based group indexes: the request
+ * admitted while applying groups[i] has admittedAtStep === i. After applying
+ * n groups, state.stepIndex === n.
+ */
 export interface ActiveRequest {
   requestId: string;
   slotId: number;
@@ -20,6 +25,11 @@ export interface CompletedRequest {
 
 export interface ReplayState {
   slots: Array<ActiveRequest | undefined>;
+  /**
+   * Arrived requests not yet admitted or rejected, in arrival (FIFO) order.
+   * Includes requests the engine has not drained from its inbox yet; see
+   * splitWaiting.
+   */
   waiting: string[];
   completed: CompletedRequest[];
   stats?: StepStats;
@@ -33,4 +43,27 @@ export function createInitialState(nSlots: number): ReplayState {
     completed: [],
     stepIndex: 0,
   };
+}
+
+/**
+ * Tokens of this request held in the KV cache. The most recently sampled
+ * token is not decoded yet, so it is not in KV.
+ */
+export function kvLength(request: ActiveRequest): number {
+  return request.promptTokens + Math.max(request.generatedTokens - 1, 0);
+}
+
+/**
+ * Split the waiting list into the engine's queue and requests still in flight
+ * from the gateway. The engine drains its inbox at the start of a step, so a
+ * request that arrives mid-step is only queued from the next step on. The
+ * queue is FIFO, so the engine's queue is the first stats.waiting entries.
+ * M1's StepStats.waitingIds will replace this inference.
+ */
+export function splitWaiting(state: ReplayState): {
+  queued: string[];
+  inFlight: string[];
+} {
+  const n = Math.min(state.stats?.waiting ?? 0, state.waiting.length);
+  return { queued: state.waiting.slice(0, n), inFlight: state.waiting.slice(n) };
 }

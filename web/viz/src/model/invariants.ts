@@ -1,25 +1,94 @@
-import type { ReplayState } from "./state";
+import { FinishReason } from "../gen/inference";
+import type { ActiveRequest, ReplayState } from "./state";
+import { kvLength } from "./state";
 import type { StepGroup } from "../trace/schema";
 
+function activeOf(state: ReplayState): ActiveRequest[] {
+  return state.slots.filter(
+    (slot): slot is ActiveRequest => slot !== undefined,
+  );
+}
+
+/**
+ * Check one applied step against the engine's own StepStats, mirroring
+ * Engine.run in cmd/worker/engine.py. Returns one message per violation, so
+ * the viewer can flag a step instead of crashing. A trailing open step
+ * (no stats) only gets the per-event checks.
+ */
+export function checkStepInvariants(
+  prev: ReplayState,
+  next: ReplayState,
+  group: StepGroup,
+): string[] {
+  const errors: string[] = [];
+  const at = `step ${prev.stepIndex}`;
+
+  // Token.index counts from 0 per request; Finished reports the total.
+  const generated = new Map(
+    activeOf(prev).map((r) => [r.requestId, r.generatedTokens]),
+  );
+  // Slots cancelled in phase 0 leave before the batch is built. Every other
+  // slot active at the start of the step is in the batch, including ones
+  // that then finish (EOS, length) or are evicted (rc == 1, nothing sampled).
+  const cancelled = new Set<string>();
+  for (const event of group.events) {
+    if (event.kind !== "engine") continue;
+    const p = event.payload;
+    if (p.$case === "admitted") {
+      generated.set(p.admitted.requestId, 0);
+    } else if (p.$case === "token") {
+      const { requestId, index } = p.token;
+      const before = generated.get(requestId);
+      if (before !== index) {
+        errors.push(`${at}: ${requestId} token index ${index}, expected ${before}`);
+      }
+      generated.set(requestId, (before ?? 0) + 1);
+    } else if (p.$case === "finished") {
+      const { requestId, tokensGenerated, reason } = p.finished;
+      const count = generated.get(requestId);
+      if (count !== tokensGenerated) {
+        errors.push(`${at}: ${requestId} finished with ${tokensGenerated} tokens, replay counted ${count}`);
+      }
+      if (reason === FinishReason.FINISH_REASON_CANCELLED) cancelled.add(requestId);
+    }
+  }
+
+  const stats = group.stats;
+  if (!stats) return errors;
+
+  const decodeRows = activeOf(prev).filter(
+    (r) => !cancelled.has(r.requestId),
+  ).length;
+  if (decodeRows !== stats.batchTokens - stats.prefillTokens) {
+    errors.push(`${at}: decode rows replay=${decodeRows}, stats=${stats.batchTokens - stats.prefillTokens}`);
+  }
+
+  const active = activeOf(next);
+  if (active.length !== stats.activeSlots) {
+    errors.push(`${at}: activeSlots replay=${active.length}, stats=${stats.activeSlots}`);
+  }
+  const freeSlots = next.slots.length - active.length;
+  if (freeSlots !== stats.freeSlots) {
+    errors.push(`${at}: freeSlots replay=${freeSlots}, stats=${stats.freeSlots}`);
+  }
+  const kvUsed = active.reduce((sum, r) => sum + kvLength(r), 0);
+  if (kvUsed !== stats.kvUsed) {
+    errors.push(`${at}: kvUsed replay=${kvUsed}, stats=${stats.kvUsed}`);
+  }
+  // Arrivals the engine has not drained yet are in next.waiting but not in
+  // stats.waiting (see splitWaiting), so only a lower bound holds.
+  if (next.waiting.length < stats.waiting) {
+    errors.push(`${at}: waiting replay=${next.waiting.length} < stats=${stats.waiting}`);
+  }
+
+  return errors;
+}
+
 export function assertStepInvariants(
-  state: ReplayState,
+  prev: ReplayState,
+  next: ReplayState,
   group: StepGroup,
 ): void {
-  const stats = group.stats;
-  if (!stats) return; // trailing open step
-
-  const active = state.slots.filter(
-    (slot): slot is NonNullable<typeof slot> => slot !== undefined,
-  );
-  if (active.length !== stats.activeSlots) {
-    throw new Error(`active slots: expected ${stats.activeSlots}, got ${active.length}`);
-  }
-
-  const kvUsed = active.reduce(
-    (total, slot) => total + slot.promptTokens + slot.generatedTokens - 1,
-    0,
-  );
-  if (kvUsed !== stats.kvUsed) {
-    throw new Error(`KV usage: expected ${stats.kvUsed}, got ${kvUsed}`);
-  }
+  const errors = checkStepInvariants(prev, next, group);
+  if (errors.length > 0) throw new Error(errors.join("\n"));
 }
