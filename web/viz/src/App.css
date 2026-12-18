@@ -1,1 +1,290 @@
+/* Layout follows the design doc's mock-up: one surface, no panel boxes.
+   Only the queue cards carry outlines. */
 
+.app {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+h2 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+p { margin: 0; }
+.quiet { color: var(--ink-2); }
+.empty { color: var(--ink-2); font-size: 12px; margin: 2px 0 0; }
+
+.status { padding: 48px 24px; text-align: center; color: var(--ink-2); }
+.status.error { color: var(--critical); }
+
+/* ---------- header ---------- */
+
+.header {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--grid);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Controls are text in the page's own inks, like the mock-up's
+   "Play · Pause · Step · Speed": no filled or boxed buttons. */
+.controls { display: flex; align-items: center; gap: 2px; font-size: 13px; }
+
+.text-button,
+.status button {
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.text-button:hover { color: var(--ink); background: var(--wash); }
+.text-button.play { color: var(--ink); font-weight: 600; min-width: 68px; text-align: left; }
+.text-button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -1.5px 0 var(--ink);
+  border-radius: 0;
+}
+
+.sep { color: var(--ink-2); padding: 0 4px; }
+.speeds { display: flex; align-items: center; gap: 1px; }
+.speeds > .quiet { padding: 0 4px; font-size: 12px; }
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible { outline: 2px solid var(--hue-0); outline-offset: 2px; }
+
+/* Equal outer columns keep the policy centred on the page, whatever the
+   widths of the controls and the step readout. */
+.header-row.top { display: grid; grid-template-columns: 1fr auto 1fr; }
+.header-row.top > .step-info { justify-self: end; }
+.policy { text-align: center; }
+
+.step-info {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.step-count { color: var(--ink); }
+.warning { color: var(--critical); }
+
+/* Thin track in the chart's axis grey, played part in secondary ink. */
+.scrubber {
+  flex: 1 1 320px;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.scrubber::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(to right, var(--ink-2) var(--fill, 0%), var(--grid) var(--fill, 0%));
+}
+.scrubber::-moz-range-track { height: 2px; border-radius: 1px; background: var(--grid); }
+.scrubber::-moz-range-progress { height: 2px; border-radius: 1px; background: var(--ink-2); }
+.scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--ink-2);
+}
+.scrubber::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--surface);
+}
+.scrubber:hover::-webkit-slider-thumb { transform: scale(1.2); }
+
+.trace-picker { display: flex; align-items: center; gap: 1px; font-size: 13px; }
+.trace-picker > .quiet { padding: 0 4px; font-size: 12px; }
+
+/* ---------- columns ---------- */
+
+.columns {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) 210px;
+  gap: 32px;
+  margin-top: 20px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .columns { grid-template-columns: 1fr; }
+}
+
+.cards,
+.done-list,
+.slot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.swatch {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+/* ---------- queue ---------- */
+
+.cards { display: grid; gap: 8px; }
+
+.card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 8px;
+  padding: 5px 10px;
+  border: 1.25px solid var(--axis);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.card-meta { grid-column: 2; font-size: 11.5px; }
+.card-note { color: var(--ink-2); }
+.card-note.error { color: var(--critical); }
+.card.in-flight { border-style: dashed; opacity: 0.65; }
+.card.rolled-back { border-color: var(--critical); }
+
+.queue hr {
+  margin: 14px 0 10px;
+  border: 0;
+  border-top: 1px solid var(--grid);
+}
+
+/* ---------- slots ---------- */
+
+.slot-list { display: grid; gap: 10px; margin-top: 10px; }
+
+.slot {
+  display: grid;
+  /* the KV track gets most of the row: at 512 tokens per row, width is legibility */
+  grid-template-columns: 44px minmax(220px, 3fr) minmax(150px, 2fr);
+  /* Every row is two label lines tall, busy or free, so the grid never shifts
+     as slots fill and empty. Line one is centred on the track. */
+  align-items: start;
+  height: 34px;
+  gap: 12px;
+}
+
+.slot-id { font-size: 11.5px; line-height: 18px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+.track { position: relative; height: 18px; }
+
+.track-cells {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--grid);
+  border-radius: 3px;
+  /* one tick per TICK_TOKENS; background-size is set inline */
+  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px);
+}
+.track.free .track-cells {
+  border: 1px dashed var(--axis);
+  background-image: none;
+  display: grid;
+  place-items: center;
+}
+.free-label { font-size: 11.5px; color: var(--ink-2); }
+
+.kv { position: absolute; top: 0; bottom: 0; left: 0; min-width: 2px; }
+.kv.prompt { opacity: 0.85; }
+/* lighter tint, with a 1px surface gap so prompt and generated read as two fills */
+.kv.generated { opacity: 0.35; border-left: 1px solid var(--surface); }
+
+/* outlined = computed in this step's forward pass */
+.outline {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  border: 1.25px solid var(--ink);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.outline.prefill { left: -2px; }
+.outline.decode { width: 6px; }
+.outline.finish { left: -3px; right: -3px; border-width: 2px; border-radius: 5px; }
+
+.slot-label { min-width: 0; font-size: 12.5px; line-height: 18px; }
+/* line two (token text, or "next: …" under a finish) is 16px: 18 + 16 = the 34px row */
+.slot-label > * + * { line-height: 16px; font-size: 11.5px; }
+.slot-line { display: flex; align-items: baseline; gap: 4px; min-width: 0; height: 18px; white-space: nowrap; }
+.slot-line .quiet { overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.req { font-weight: 500; }
+
+.slot-text {
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: ellipsis;
+  font: 11px/16px var(--mono);
+  color: var(--ink-2);
+}
+
+.legend { margin-top: 16px; font-size: 11.5px; display: grid; gap: 2px; }
+
+/* ---------- right column ---------- */
+
+.side { display: grid; gap: 22px; }
+
+.meter {
+  height: 14px;
+  border: 1.25px solid var(--axis);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 4px 0 6px;
+}
+.meter-fill { height: 100%; background: var(--axis); }
+.kv-pool p { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+
+.done-list { display: grid; gap: 8px; max-height: 520px; overflow-y: auto; }
+
+.done {
+  display: grid;
+  grid-template-columns: 8px 1fr;
+  align-items: baseline;
+  column-gap: 8px;
+  font-size: 13px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; align-self: center; }
+.done-meta { grid-column: 2; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+
+.footnote { margin-top: 28px; font-size: 11.5px; }

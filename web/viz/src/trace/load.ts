@@ -20,6 +20,8 @@ export interface LoadedTrace {
   spans: RequestSpan[]
   /** Hue index per request id; see model/colors. */
   hues: Map<string, number>
+  /** Requested max_tokens per request id, from gateway arrivals. */
+  maxTokens: Map<string, number>
 }
 
 /** Served from public/traces/, respecting Vite's base (GitHub Pages). */
@@ -35,6 +37,9 @@ export function buildTrace(jsonl: string, file = '<memory>'): LoadedTrace {
     timeline: createTimeline(groups, header.nSlots),
     spans: deriveRequestSpans(groups),
     hues: assignHues(groups),
+    maxTokens: new Map(
+      events.flatMap(e => (e.kind === 'arrival' ? [[e.requestId, e.maxTokens] as const] : [])),
+    ),
   }
 }
 

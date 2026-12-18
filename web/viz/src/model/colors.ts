@@ -1,12 +1,13 @@
 import type { StepGroup } from "../trace/schema";
 
 /**
- * Number of request hues. Views map an index to a colour (for example a CSS
- * custom property --hue-0 … --hue-11); this module only decides who gets
- * which index. 12 > nSlots + typical queue depth, so live requests never
- * share a hue in the recorded c=8 traces.
+ * Number of request hues: the 8-slot categorical palette in index.css
+ * (--hue-0 … --hue-7), used in its fixed order and never extended. A
+ * closed-loop recording at concurrency c has at most c requests live, so
+ * c = 8 never shares a hue. Past that, hues are shared and the request id
+ * label carries identity.
  */
-export const PALETTE_SIZE = 12;
+export const PALETTE_SIZE = 8;
 
 /**
  * Assign every request a hue index in one pass over the trace, so a request

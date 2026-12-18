@@ -1,0 +1,81 @@
+/*
+ * Design tokens. Request hues are the validated 8-slot categorical palette,
+ * in its fixed order (index = model/colors hue index); dark mode uses the
+ * same hues stepped for the dark surface. Status colours are reserved for
+ * finish reasons and always ship with an icon and a label.
+ */
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --page: #f9f9f9;
+  --ink: #191919;
+  --ink-2: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --ring: rgba(11, 11, 11, 0.1);
+  --wash: rgba(11, 11, 11, 0.05);
+
+  --hue-0: #257de0;
+  --hue-1: #f47230;
+  --hue-2: #00b894;
+  --hue-3: #f2a600;
+  --hue-4: #ee7fac;
+  --hue-5: #008a17;
+  --hue-6: #6a4ce2;
+  --hue-7: #ec4647;
+
+  --good: #0aac23;
+  --critical: #dc3c3d;
+  --neutral: #666666;
+  --muted: #9c9c9c;
+
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface: #191919;
+    --page: #0b0b0b;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --ring: rgba(255, 255, 255, 0.1);
+    --wash: rgba(255, 255, 255, 0.06);
+
+    --hue-0: #338ced;
+    --hue-1: #e76624;
+    --hue-2: #00a888;
+    --hue-3: #d28e05;
+    --hue-4: #e24d8b;
+    --hue-5: #0aac23;
+    --hue-6: #9887ef;
+    --hue-7: #eb6263;
+
+    --neutral: #9c9c9c;
+    --muted: #666666;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 14px/1.4 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
