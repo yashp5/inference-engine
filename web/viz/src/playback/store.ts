@@ -1,0 +1,110 @@
+/** Playback speeds, in steps per second. */
+export const SPEEDS = [1, 4, 16, 64] as const;
+export const DEFAULT_SPEED = 4;
+
+/**
+ * position ∈ [0, length] counts applied step groups. Its integer part is the
+ * step whose state is shown (timeline.seek(step)); its fractional part is
+ * how far through animating group(step) the viewer is (used from F3 on).
+ */
+export interface PlaybackSnapshot {
+  readonly position: number;
+  readonly length: number;
+  readonly playing: boolean;
+  readonly speed: number;
+  /** True while the user drags the scrubber: views skip transitions. */
+  readonly scrubbing: boolean;
+}
+
+export interface Playback {
+  getSnapshot(): PlaybackSnapshot;
+  subscribe(listener: () => void): () => void;
+  play(): void;
+  pause(): void;
+  toggle(): void;
+  /** Jump to a position, clamped to [0, length]. Keeps playing state. */
+  seek(position: number): void;
+  /** Pause and move by whole steps from the current step. */
+  stepBy(delta: number): void;
+  setSpeed(speed: number): void;
+  setScrubbing(scrubbing: boolean): void;
+  /** Called by the clock each frame while playing. */
+  advance(seconds: number): void;
+}
+
+export function stepOf(snapshot: PlaybackSnapshot): number {
+  return Math.floor(snapshot.position);
+}
+
+export function fractionOf(snapshot: PlaybackSnapshot): number {
+  return snapshot.position - Math.floor(snapshot.position);
+}
+
+/**
+ * A small external store for useSyncExternalStore. Each change replaces the
+ * snapshot object, so equality checks on it are cheap.
+ */
+export function createPlayback(length: number, speed = DEFAULT_SPEED): Playback {
+  if (!Number.isInteger(length) || length < 0) {
+    throw new RangeError(`length must be a nonnegative integer; received ${length}`);
+  }
+  let snapshot: PlaybackSnapshot = {
+    position: 0,
+    length,
+    playing: false,
+    speed,
+    scrubbing: false,
+  };
+  const listeners = new Set<() => void>();
+  const clamp = (p: number) => Math.min(Math.max(p, 0), length);
+
+  const set = (patch: Partial<PlaybackSnapshot>) => {
+    const next = { ...snapshot, ...patch };
+    if (
+      next.position === snapshot.position &&
+      next.playing === snapshot.playing &&
+      next.speed === snapshot.speed &&
+      next.scrubbing === snapshot.scrubbing
+    ) {
+      return;
+    }
+    snapshot = next;
+    for (const listener of listeners) listener();
+  };
+
+  const playback: Playback = {
+    getSnapshot: () => snapshot,
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    play() {
+      if (length === 0) return;
+      // Play from the end restarts, like a media player.
+      set({ playing: true, position: snapshot.position >= length ? 0 : snapshot.position });
+    },
+    pause: () => set({ playing: false }),
+    toggle: () => (snapshot.playing ? playback.pause() : playback.play()),
+    seek(position) {
+      if (!Number.isFinite(position)) return;
+      set({ position: clamp(position) });
+    },
+    stepBy(delta) {
+      set({ playing: false, position: clamp(Math.floor(snapshot.position) + Math.trunc(delta)) });
+    },
+    setSpeed(next) {
+      if (!Number.isFinite(next) || next <= 0) {
+        throw new RangeError(`speed must be positive; received ${next}`);
+      }
+      set({ speed: next });
+    },
+    setScrubbing: (scrubbing) => set({ scrubbing }),
+    advance(seconds) {
+      if (!snapshot.playing || seconds <= 0) return;
+      const position = snapshot.position + seconds * snapshot.speed;
+      if (position >= length) set({ position: length, playing: false });
+      else set({ position });
+    },
+  };
+  return playback;
+}

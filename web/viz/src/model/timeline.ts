@@ -1,6 +1,7 @@
 import type { ReplayState } from "./state";
 import { createInitialState } from "./state";
 import { applyStep } from "./reduce";
+import { checkStepInvariants } from "./invariants";
 import type { StepGroup } from "../trace/schema";
 
 const CHECKPOINT_INTERVAL = 50;
@@ -8,24 +9,39 @@ const CHECKPOINT_INTERVAL = 50;
 export class Timeline {
   private readonly groups: StepGroup[];
   private readonly checkpoints = new Map<number, ReplayState>();
+  /** Invariant violations by 0-based group index; empty for a clean trace. */
+  readonly violations: ReadonlyMap<number, readonly string[]>;
 
   constructor(groups: readonly StepGroup[], initialState: ReplayState) {
     // Own the input so later caller mutations cannot invalidate checkpoints.
     this.groups = structuredClone([...groups]);
+    const violations = new Map<number, string[]>();
     let state = structuredClone(initialState);
     this.checkpoints.set(0, structuredClone(state));
 
     for (let index = 0; index < this.groups.length; index += 1) {
-      state = applyStep(state, this.groups[index]);
+      const next = applyStep(state, this.groups[index]);
+      const errors = checkStepInvariants(state, next, this.groups[index]);
+      if (errors.length > 0) violations.set(index, errors);
+      state = next;
       const appliedGroups = index + 1;
       if (appliedGroups % CHECKPOINT_INTERVAL === 0) {
         this.checkpoints.set(appliedGroups, structuredClone(state));
       }
     }
+    this.violations = violations;
   }
 
   get length(): number {
     return this.groups.length;
+  }
+
+  /**
+   * The group at a 0-based index: the step that turns seek(index) into
+   * seek(index + 1). Read-only; do not mutate it.
+   */
+  group(index: number): StepGroup | undefined {
+    return this.groups[index];
   }
 
   /**
