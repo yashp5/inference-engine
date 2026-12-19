@@ -159,4 +159,4 @@ viz-build:
 
 .PHONY: viz-test
 viz-test:
-	pnpm --dir "$(REPO_ROOT)/web/viz" exec vitest run
+	pnpm --dir "$(REPO_ROOT)/web/viz" run test

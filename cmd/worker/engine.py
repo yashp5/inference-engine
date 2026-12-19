@@ -236,6 +236,11 @@ class Engine:
             # phase 3: the single forward pass
             t0 = perf_counter()
             rc = llama_cpp.llama_decode(self.ctx.ctx, self.batch)
+            # On GPU backends (Metal) llama_decode only queues the work and
+            # returns; the wait would otherwise land in sampling, outside the
+            # timer, and decode steps would report ~0.4 ms. Sampling syncs
+            # anyway, so waiting here costs nothing.
+            llama_cpp.llama_synchronize(self.ctx.ctx)
             step_us = int((perf_counter() - t0) * 1_000_000)
             batch_tokens = self.batch.n_tokens
 
