@@ -1,11 +1,13 @@
 import { assignHues } from '../model/colors'
 import { deriveRequestSpans, deriveStepClock } from '../model/derive'
 import type { RequestSpan, StepClock } from '../model/derive'
+import { traceMetrics } from '../model/metrics'
+import type { TraceMetrics } from '../model/metrics'
 import { createTimeline } from '../model/timeline'
 import type { Timeline } from '../model/timeline'
 import { groupSteps } from './group'
 import { parseTrace } from './parse'
-import type { TraceHeader } from './schema'
+import type { ReplayEvent, TraceHeader } from './schema'
 
 export interface CatalogEntry {
   policy: TraceHeader['policy']
@@ -26,21 +28,31 @@ export interface LoadedTrace {
   clock: StepClock
   /** Largest step in the trace, to scale per-step bars. */
   peaks: { batchTokens: number; stepTimeUs: number }
+  /** Utilization, TTFT and throughput, for the comparison view. */
+  metrics: TraceMetrics
 }
 
 /** Served from public/traces/, respecting Vite's base (GitHub Pages). */
 export const TRACE_BASE = `${import.meta.env.BASE_URL}traces/`
 
-/** Parse and index a trace. Pure, so tests and the simulator can use it. */
+/** Parse and index a trace. Pure, so tests can use it. */
 export function buildTrace(jsonl: string, file = '<memory>'): LoadedTrace {
   const { header, events } = parseTrace(jsonl)
+  return buildTraceFromEvents(header, events, file)
+}
+
+/** Index already-parsed events (live mode will build traces this way). */
+export function buildTraceFromEvents(header: TraceHeader, events: readonly ReplayEvent[], file: string): LoadedTrace {
   const groups = groupSteps(events)
+  const spans = deriveRequestSpans(groups)
+  const clock = deriveStepClock(groups)
   return {
     file,
     header,
     timeline: createTimeline(groups, header.nSlots),
-    spans: deriveRequestSpans(groups),
-    clock: deriveStepClock(groups),
+    spans,
+    clock,
+    metrics: traceMetrics({ stats: i => groups[i]?.stats, clock, spans, nSlots: header.nSlots }),
     hues: assignHues(groups),
     maxTokens: new Map(
       events.flatMap(e => (e.kind === 'arrival' ? [[e.requestId, e.maxTokens] as const] : [])),

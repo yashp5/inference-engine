@@ -31,7 +31,17 @@ export interface HistoryAxis {
   toPosition(value: number): number;
 }
 
-export function createAxis(mode: AxisMode, clock: StepClock, length: number): HistoryAxis {
+/**
+ * range widens the wall-clock domain past this trace's own run, so several
+ * traces' strips share one time scale (the comparison view). Ignored on
+ * the steps axis.
+ */
+export function createAxis(
+  mode: AxisMode,
+  clock: StepClock,
+  length: number,
+  range?: { lo: number; hi: number },
+): HistoryAxis {
   if (mode === "steps" || length === 0) {
     return {
       mode,
@@ -45,24 +55,25 @@ export function createAxis(mode: AxisMode, clock: StepClock, length: number): Hi
     };
   }
   const { start, end } = clock;
-  const lo = start[0];
-  const hi = Math.max(end[length - 1], lo + 1);
+  const last = end[length - 1];
+  const lo = Math.min(range?.lo ?? start[0], start[0]);
+  const hi = Math.max(range?.hi ?? last, last, lo + 1);
   return {
     mode,
     length,
     lo,
     hi,
-    left: (i) => (i >= length ? hi : start[Math.max(i, 0)]),
-    right: (i) => (i >= length ? hi : end[Math.max(i, 0)]),
+    left: (i) => (i >= length ? last : start[Math.max(i, 0)]),
+    right: (i) => (i >= length ? last : end[Math.max(i, 0)]),
     at(p) {
       const i = Math.floor(p);
-      if (i >= length) return hi;
+      if (i >= length) return last;
       if (i < 0) return lo;
       return start[i] + (p - i) * (end[i] - start[i]);
     },
     toPosition(v) {
       if (v <= lo) return 0;
-      if (v >= hi) return length;
+      if (v >= last) return length;
       // the last step starting at or before v
       let a = 0;
       let b = length - 1;
@@ -205,6 +216,8 @@ export function hitTest(
 ): HistoryHit {
   const value = axis.lo + (Math.min(Math.max(px, 0), width) / width) * (axis.hi - axis.lo);
   const position = axis.toPosition(value);
+  // past this trace's end on a shared axis: nothing of this trace is there
+  if (axis.length === 0 || value > axis.right(axis.length - 1)) return { kind: "none", position };
   const step = Math.min(Math.floor(position), axis.length - 1);
   const layout = historyLayout(nSlots);
   if (py < layout.lanesHeight + LANE_GAP / 2) {

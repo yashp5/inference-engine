@@ -89,7 +89,7 @@ export interface StepClock {
 
 /**
  * Step i ends at its StepStats event's tUs and started stepTimeUs before.
- * Without tUs (the simulator, later) steps are laid end to end.
+ * Without tUs (a trace recorded without timestamps) steps are laid end to end.
  */
 export function deriveStepClock(groups: readonly StepGroup[]): StepClock {
   const start: number[] = [];

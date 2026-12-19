@@ -51,7 +51,7 @@ p { margin: 0; }
 
 /* Controls are text in the page's own inks, like the mock-up's
    "Play · Pause · Step · Speed": no filled or boxed buttons. */
-.controls { display: flex; align-items: center; gap: 2px; font-size: 13px; }
+.controls { display: flex; align-items: baseline; gap: 2px; font-size: 13px; }
 
 .text-button,
 .status button {
@@ -73,7 +73,7 @@ p { margin: 0; }
 }
 
 .sep { color: var(--ink-2); padding: 0 4px; }
-.speeds { display: flex; align-items: center; gap: 1px; }
+.speeds { display: flex; align-items: baseline; gap: 1px; }
 .speeds > .quiet { padding: 0 4px; font-size: 12px; }
 
 button:focus-visible,
@@ -82,7 +82,7 @@ input:focus-visible { outline: 2px solid var(--hue-0); outline-offset: 2px; }
 
 /* Equal outer columns keep the policy centred on the page, whatever the
    widths of the controls and the step readout. */
-.header-row.top { display: grid; grid-template-columns: 1fr auto 1fr; }
+.header-row.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; }
 .header-row.top > .step-info { justify-self: end; }
 .policy { text-align: center; }
 
@@ -132,7 +132,8 @@ input:focus-visible { outline: 2px solid var(--hue-0); outline-offset: 2px; }
 }
 .scrubber:hover::-webkit-slider-thumb { transform: scale(1.2); }
 
-.trace-picker { display: flex; align-items: center; gap: 1px; font-size: 13px; }
+/* Baseline, not centre: the 12px labels sit on the 13px options' line. */
+.trace-picker { display: flex; align-items: baseline; gap: 1px; font-size: 13px; }
 .trace-picker > .quiet { padding: 0 4px; font-size: 12px; }
 
 /* ---------- columns ---------- */
@@ -347,3 +348,73 @@ input:focus-visible { outline: 2px solid var(--hue-0); outline-offset: 2px; }
 .footnote { margin-top: 28px; font-size: 11.5px; }
 .edge-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 1px; margin-top: 6px; }
 .edge-picker .text-button { font-size: 11.5px; padding: 2px 5px; }
+
+/* ---------- comparison ---------- */
+
+/* Two viewers need more room than one, but not the whole window: capped,
+   with a margin that grows with the screen. Below ~1700px they stack, which
+   also lines the two history strips up on their shared time axis. */
+.app.wide {
+  max-width: 1680px;
+  padding: 20px clamp(24px, 4vw, 72px) 20px;
+}
+.app.wide h1 { margin-bottom: 8px; }
+.compare .header { gap: 6px; padding-bottom: 8px; }
+
+.panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+@media (max-width: 1700px) {
+  .panes { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+}
+
+.pane { padding-top: 10px; border-top: 1px solid var(--grid); }
+.pane-head { display: flex; align-items: baseline; gap: 14px; }
+.pane-head h2 { margin: 0; font-weight: 400; }
+.pane-head .step-info { margin-left: auto; }
+.done-badge { font-size: 12px; color: var(--good); }
+
+/* Within the capped width a pane has no room for a third column: the
+   side column (this step, KV pool, completed) becomes a row under the
+   slots, so the tracks and their labels keep their full width. */
+.compare .columns { grid-template-columns: 140px minmax(0, 1fr); gap: 16px 24px; margin-top: 10px; }
+.compare .side {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  height: auto;
+  min-height: 0;
+}
+/* Fit the comparison on one screen: the legends stay in the single view,
+   rows sit closer, and the side row is capped at a few lines. */
+.compare .legend { display: none; }
+.compare .slot-list { gap: 4px; margin-top: 6px; }
+.compare .side { height: 112px; overflow: hidden; }
+/* exactly two rows (34.3px each, 8px gap), so none shows cut in half */
+.compare .done-list { max-height: 77px; }
+.compare .completed > .quiet:last-child { display: none; }
+.compare .history { margin-top: 14px; padding-top: 10px; }
+.compare .footnote { margin-top: 12px; text-align: center; }
+@media (max-width: 960px) {
+  .compare .columns { grid-template-columns: 1fr; }
+}
+
+/* Whole-run metrics: plain rows, numbers right-aligned in tabular figures. */
+.metrics {
+  border-collapse: collapse;
+  margin: 10px auto 10px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.metrics caption { font-size: 12px; padding-bottom: 2px; }
+.metrics th,
+.metrics td { padding: 3px 18px 3px 0; text-align: left; white-space: nowrap; }
+.metrics thead th { font-weight: 400; color: var(--ink-2); font-size: 11.5px; border-bottom: 1px solid var(--grid); }
+.metrics tbody th { font-weight: 600; }
+.metrics .num { text-align: right; }
+.util { display: inline-flex; align-items: center; gap: 8px; }
+.util-track { display: block; width: 120px; height: 8px; border-radius: 2px; background: var(--grid); overflow: hidden; }
+.util-fill { display: block; height: 100%; background: var(--ink-2); border-radius: 2px; }

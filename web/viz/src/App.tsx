@@ -1,44 +1,88 @@
 import { useState } from "react";
 import "./App.css";
-import { useCatalog, useLoadedTrace } from "./view/useTrace";
+import type { CatalogEntry } from "./trace/load";
+import Compare from "./view/Compare";
+import { useCatalog, useLoadedTrace, useLoadedTraces } from "./view/useTrace";
 import Viewer from "./view/Viewer";
 
-/** ?trace=<file> picks the trace, so a link can point at one. */
-function initialTrace(): string | undefined {
-  return new URLSearchParams(window.location.search).get("trace") ?? undefined;
+/**
+ * What the page shows, from the URL so a link can point at it:
+ * ?trace=<file> for one trace, ?compare=<file>,<file> for two side by side.
+ */
+type Route = { kind: "single"; file?: string } | { kind: "compare"; files?: string[] };
+
+function initialRoute(): Route {
+  const params = new URLSearchParams(window.location.search);
+  const compare = params.get("compare");
+  if (compare !== null) {
+    const files = compare.split(",").filter(Boolean);
+    return { kind: "compare", files: files.length >= 2 ? files : undefined };
+  }
+  return { kind: "single", file: params.get("trace") ?? undefined };
+}
+
+function setUrl(route: Route) {
+  const url = new URL(window.location.href);
+  const params = new URLSearchParams();
+  if (route.kind === "single" && route.file) params.set("trace", route.file);
+  if (route.kind === "compare" && route.files) params.set("compare", route.files.join(","));
+  // keep the comma readable in ?compare=a,b
+  url.search = params.toString().replace(/%2C/gi, ",");
+  window.history.replaceState(null, "", url);
+}
+
+/** The first static and the first continuous trace, baseline first. */
+function defaultPair(entries: CatalogEntry[]): string[] | undefined {
+  const statik = entries.find((e) => e.policy === "static");
+  const continuous = entries.find((e) => e.policy === "continuous");
+  return statik && continuous ? [statik.file, continuous.file] : undefined;
 }
 
 function App() {
   const catalog = useCatalog();
-  const [chosen, setChosen] = useState(initialTrace);
+  const [route, setRoute] = useState(initialRoute);
   const entries = catalog.status === "ready" ? catalog.value : undefined;
-  const file = chosen ?? entries?.[0]?.file;
-  const trace = useLoadedTrace(entries ? file : undefined);
+  const pair = entries && defaultPair(entries);
 
-  const select = (next: string) => {
-    const url = new URL(window.location.href);
-    url.searchParams.set("trace", next);
-    window.history.replaceState(null, "", url);
-    setChosen(next);
+  const file = route.kind === "single" ? (route.file ?? entries?.[0]?.file) : undefined;
+  const files = route.kind === "compare" ? (route.files ?? pair) : undefined;
+  const trace = useLoadedTrace(entries ? file : undefined);
+  const compared = useLoadedTraces(entries ? files : undefined);
+
+  const go = (next: Route) => {
+    setUrl(next);
+    setRoute(next);
   };
+  const select = (next: string) => go({ kind: "single", file: next });
+  const compare = pair ? () => go({ kind: "compare", files: pair }) : undefined;
+  const nav = { catalog: entries ?? [], onSelectTrace: select, onCompare: compare };
 
   if (catalog.status === "error") return <p className="status error">Could not load the trace list: {catalog.error}</p>;
   if (!entries) return <p className="status">Loading traces…</p>;
   if (entries.length === 0) return <p className="status">No traces in public/traces/index.json.</p>;
-  if (trace.status === "error") {
+  const loading = route.kind === "single" ? trace : compared;
+  const what = route.kind === "single" ? file : files?.join(" and ");
+  if (route.kind === "compare" && !files) {
+    return <p className="status error">Comparing needs a static and a continuous trace in public/traces/index.json.</p>;
+  }
+  if (loading.status === "error") {
     return (
       <div className="status error">
-        <p>Could not load {file}: {trace.error}</p>
+        <p>Could not load {what}: {loading.error}</p>
         <button type="button" onClick={() => select(entries[0].file)}>Open {entries[0].file}</button>
       </div>
     );
   }
-  if (trace.status === "loading") return <p className="status">Loading {file}…</p>;
+  if (loading.status === "loading") return <p className="status">Loading {what}…</p>;
 
   return (
-    <div className="app">
+    <div className={route.kind === "compare" ? "app wide" : "app"}>
       <h1>Inference engine</h1>
-      <Viewer key={trace.value.file} trace={trace.value} catalog={entries} onSelectTrace={select} />
+      {route.kind === "compare" && compared.status === "ready" ? (
+        <Compare key={files!.join("|")} traces={compared.value} {...nav} />
+      ) : (
+        trace.status === "ready" && <Viewer key={trace.value.file} trace={trace.value} {...nav} />
+      )}
     </div>
   );
 }

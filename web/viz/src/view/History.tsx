@@ -54,11 +54,28 @@ function Tooltip({ trace, hit }: { trace: LoadedTrace; hit: HistoryHit }) {
  * The whole run at a glance: slots × steps with a bar per request, tokens
  * and step time per step below, and a playhead. Click or drag to seek.
  */
-function History({ trace, playback }: { trace: LoadedTrace; playback: Playback }) {
+interface HistoryProps {
+  trace: LoadedTrace;
+  playback: Playback;
+  /**
+   * Comparison view: lock the axis to wall clock over this shared range
+   * (trace microseconds), and seek by time so a click past this trace's
+   * end still moves the shared clock there.
+   */
+  shared?: { range: { lo: number; hi: number }; seekTime: (us: number) => void };
+}
+
+function History({ trace, playback, shared }: HistoryProps) {
   const { nSlots } = trace.header;
   const length = trace.timeline.length;
-  const [mode, setMode] = useState<AxisMode>("steps");
-  const axis = useMemo(() => createAxis(mode, trace.clock, length), [mode, trace, length]);
+  const [chosenMode, setMode] = useState<AxisMode>("steps");
+  const mode = shared ? "wall" : chosenMode;
+  const range = shared?.range;
+  const axis = useMemo(
+    () => createAxis(mode, trace.clock, length, range),
+    // range is compared by value: a fresh object each render must not redraw
+    [mode, trace, length, range?.lo, range?.hi], // eslint-disable-line react-hooks/exhaustive-deps
+  );
   const layout = historyLayout(nSlots);
   const busy = useMemo(() => occupancy(trace.spans, nSlots, length), [trace, nSlots, length]);
 
@@ -121,9 +138,13 @@ function History({ trace, playback }: { trace: LoadedTrace; playback: Playback }
     const box = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - box.left;
     const y = e.clientY - box.top;
-    return { x, y, hit: hitTest(trace.spans, nSlots, axis, width, x, y) };
+    const value = axis.lo + (Math.min(Math.max(x, 0), width) / width) * (axis.hi - axis.lo);
+    return { x, y, value, hit: hitTest(trace.spans, nSlots, axis, width, x, y) };
   };
-  const seekTo = (position: number) => playback.seek(Math.round(position));
+  const seekTo = ({ value, hit }: ReturnType<typeof locate>) => {
+    if (shared) shared.seekTime(value);
+    else playback.seek(Math.round(hit.position));
+  };
 
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 || width <= 0) return;
@@ -131,11 +152,11 @@ function History({ trace, playback }: { trace: LoadedTrace; playback: Playback }
     drag.current = { resume: playback.getSnapshot().playing };
     playback.pause();
     playback.setScrubbing(true);
-    seekTo(locate(e).hit.position);
+    seekTo(locate(e));
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const where = locate(e);
-    if (drag.current) seekTo(where.hit.position);
+    if (drag.current) seekTo(where);
     setHover(where.hit.kind === "none" ? undefined : where);
   };
   const onUp = () => {
@@ -151,15 +172,16 @@ function History({ trace, playback }: { trace: LoadedTrace; playback: Playback }
     <section className="history" aria-label="History">
       <div className="history-head">
         <h2>History</h2>
-        <span className="quiet small">slots busy {Math.round(busy * 100)}% of the run</span>
-        <div className="axis-toggle" role="group" aria-label="x axis">
+        {/* the comparison's metrics table gives the time-weighted figure instead */}
+        {!shared && <span className="quiet small">slots busy {Math.round(busy * 100)}% of the steps</span>}
+        {!shared && <div className="axis-toggle" role="group" aria-label="x axis">
           <span className="quiet">x axis</span>
           {(["steps", "wall"] as const).map((m) => (
             <button key={m} type="button" className="text-button" aria-pressed={mode === m} onClick={() => setMode(m)}>
               {m === "steps" ? "steps" : "wall clock"}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
       <div className="history-body">
         <div className="history-labels quiet" style={{ height: layout.height }} aria-hidden>
@@ -207,7 +229,8 @@ function History({ trace, playback }: { trace: LoadedTrace; playback: Playback }
       <p className="legend quiet">
         Each bar is a request in its slot, from admission to finish; a grey gap is an idle slot. Tokens per step:
         prefill (dark) on top of decode (light). Step time peaks at {formatMs(trace.peaks.stepTimeUs)}.
-        {mode === "wall" && " Wall clock shows the engine's idle gaps between steps."} Click or drag to seek.
+        {mode === "wall" && " Wall clock shows the engine's idle gaps between steps."}
+        {shared && " Both runs share this time axis."} Click or drag to seek.
       </p>
     </section>
   );

@@ -1,0 +1,54 @@
+# Build the visualizer (web/viz) and publish it to GitHub Pages, with the
+# recorded traces bundled. Needs Settings → Pages → Source: "GitHub Actions"
+# on the repository.
+#
+# Manual for now (Actions → viz pages → Run workflow): the site goes out once
+# live mode (F7) lands. Then add a push trigger:
+#   push: { branches: [main], paths: [web/viz/**, .github/workflows/viz-pages.yml] }
+name: viz pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web/viz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: web/viz/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      # tsc -b and vitest: invariants, seek, comparison metrics
+      - run: pnpm run test
+      - run: pnpm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/viz/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

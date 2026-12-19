@@ -43,3 +43,10 @@ export function useCatalog(): Loadable<CatalogEntry[]> {
 export function useLoadedTrace(file: string | undefined): Loadable<LoadedTrace> {
   return useLoad(file, (signal) => (isEdgeFixture(file!) ? loadEdgeFixture(file!) : loadTrace(file!, signal)));
 }
+
+/** Several traces at once, for the comparison view; ready when all are. */
+export function useLoadedTraces(files: readonly string[] | undefined): Loadable<LoadedTrace[]> {
+  return useLoad(files?.join("|"), (signal) =>
+    Promise.all(files!.map((file) => (isEdgeFixture(file) ? loadEdgeFixture(file) : loadTrace(file, signal)))),
+  );
+}

@@ -12,9 +12,10 @@ interface HeaderProps {
   state: ReplayState;
   catalog: CatalogEntry[];
   onSelectTrace: (file: string) => void;
+  onCompare?: () => void;
 }
 
-function Scrubber({ playback }: { playback: Playback }) {
+export function Scrubber({ playback, label = "Step" }: { playback: Playback; label?: string }) {
   const step = useStep(playback);
   const length = usePlaybackValue(playback, (s) => s.length);
   const resume = useRef(false);
@@ -38,7 +39,7 @@ function Scrubber({ playback }: { playback: Playback }) {
       max={length}
       step={1}
       value={step}
-      aria-label="Step"
+      aria-label={label}
       // the played part of the track is filled up to the thumb
       style={{ "--fill": `${length > 0 ? (step / length) * 100 : 0}%` } as CSSProperties}
       onPointerDown={begin}
@@ -49,7 +50,26 @@ function Scrubber({ playback }: { playback: Playback }) {
   );
 }
 
-function Controls({ playback }: { playback: Playback }) {
+/** Speeds in the playback's own units, with how to label them. */
+export interface SpeedOptions {
+  values: readonly number[];
+  label: (value: number) => string;
+  unit: string;
+  name: string;
+}
+
+const STEP_SPEEDS: SpeedOptions = {
+  values: SPEEDS,
+  label: String,
+  unit: "steps/s",
+  name: "Speed, steps per second",
+};
+
+export function Controls({ playback, speeds = STEP_SPEEDS, stepHint = "step" }: {
+  playback: Playback;
+  speeds?: SpeedOptions;
+  stepHint?: string;
+}) {
   const playing = usePlaybackValue(playback, (s) => s.playing);
   const speed = usePlaybackValue(playback, (s) => s.speed);
 
@@ -60,32 +80,37 @@ function Controls({ playback }: { playback: Playback }) {
         {playing ? "❚❚ Pause" : "▶ Play"}
       </button>
       <span className="sep" aria-hidden>·</span>
-      <button type="button" className="text-button" title="Previous step (←)" onClick={() => playback.stepBy(-1)}>
+      <button type="button" className="text-button" title={`Previous ${stepHint} (←)`} onClick={() => playback.stepBy(-1)}>
         ‹ Back
       </button>
-      <button type="button" className="text-button" title="Next step (→)" onClick={() => playback.stepBy(1)}>
+      <button type="button" className="text-button" title={`Next ${stepHint} (→)`} onClick={() => playback.stepBy(1)}>
         Step ›
       </button>
       <span className="sep" aria-hidden>·</span>
-      <div className="speeds" role="group" aria-label="Speed, steps per second">
+      <div className="speeds" role="group" aria-label={speeds.name}>
         <span className="quiet">Speed</span>
-        {SPEEDS.map((s) => (
+        {speeds.values.map((s) => (
           <button key={s} type="button" className="text-button" aria-pressed={speed === s}
             onClick={() => playback.setSpeed(s)}>
-            {s}
+            {speeds.label(s)}
           </button>
         ))}
-        <span className="quiet">steps/s</span>
+        {speeds.unit && <span className="quiet">{speeds.unit}</span>}
       </div>
     </div>
   );
 }
 
-/** Traces as text options, like the speeds; labelled by policy unless two share one. */
-function TracePicker({ catalog, file, onSelect }: {
+/**
+ * Traces as text options, like the speeds; labelled by policy unless two
+ * share one. "compare" opens static and continuous side by side.
+ */
+export function TracePicker({ catalog, file, onSelect, onCompare, comparing = false }: {
   catalog: CatalogEntry[];
-  file: string;
+  file?: string;
   onSelect: (file: string) => void;
+  onCompare?: () => void;
+  comparing?: boolean;
 }) {
   const policies = catalog.map((entry) => entry.policy);
   const label = (entry: CatalogEntry) =>
@@ -99,11 +124,20 @@ function TracePicker({ catalog, file, onSelect }: {
           {label(entry)}
         </button>
       ))}
+      {onCompare && (
+        <>
+          <span className="sep" aria-hidden>·</span>
+          <button type="button" className="text-button" aria-pressed={comparing}
+            title="Static and continuous side by side, on one clock" onClick={onCompare}>
+            compare
+          </button>
+        </>
+      )}
     </div>
   );
 }
 
-function StepInfo({ trace, state }: { trace: LoadedTrace; state: ReplayState }) {
+export function StepInfo({ trace, state }: { trace: LoadedTrace; state: ReplayState }) {
   const { timeline } = trace;
   const step = state.stepIndex;
   const violations = step > 0 ? timeline.violations.get(step - 1) : undefined;
@@ -122,7 +156,7 @@ function StepInfo({ trace, state }: { trace: LoadedTrace; state: ReplayState }) 
   );
 }
 
-function Header({ trace, playback, state, catalog, onSelectTrace }: HeaderProps) {
+function Header({ trace, playback, state, catalog, onSelectTrace, onCompare }: HeaderProps) {
   const { header } = trace;
   return (
     <header className="header">
@@ -135,7 +169,7 @@ function Header({ trace, playback, state, catalog, onSelectTrace }: HeaderProps)
       </div>
       <div className="header-row">
         <Scrubber playback={playback} />
-        <TracePicker catalog={catalog} file={trace.file} onSelect={onSelectTrace} />
+        <TracePicker catalog={catalog} file={trace.file} onSelect={onSelectTrace} onCompare={onCompare} />
       </div>
     </header>
   );
