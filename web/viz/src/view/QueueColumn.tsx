@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import type { StepEffects } from "../model/effects";
 import type { ReplayState } from "../model/state";
 import { splitWaiting } from "../model/state";
 import type { LoadedTrace } from "../trace/load";
@@ -7,6 +8,7 @@ import { hueVar } from "./reasons";
 interface QueueColumnProps {
   trace: LoadedTrace;
   state: ReplayState;
+  effects: StepEffects;
 }
 
 /** More cards than this collapse into a "+N more" line. */
@@ -22,7 +24,15 @@ function Card({ trace, requestId, note, inFlight, rolledBack }: {
   const maxTokens = trace.maxTokens.get(requestId);
   const className = ["card", inFlight && "in-flight", rolledBack && "rolled-back"].filter(Boolean).join(" ");
   return (
-    <motion.li layoutId={requestId} layout="position" className={className}>
+    <motion.li
+      layoutId={requestId}
+      layout="position"
+      className={className}
+      // Rolled back: it reached for a slot and bounced back to the head.
+      // Timing comes from the Viewer's MotionConfig, so it is instant when fast.
+      initial={false}
+      animate={{ x: rolledBack ? [0, 18, -3, 0] : 0 }}
+    >
       <span className="swatch" style={{ background: hueVar(trace.hues.get(requestId)) }} />
       <span>
         {requestId}
@@ -33,16 +43,11 @@ function Card({ trace, requestId, note, inFlight, rolledBack }: {
   );
 }
 
-function QueueColumn({ trace, state }: QueueColumnProps) {
+function QueueColumn({ trace, state, effects }: QueueColumnProps) {
   const { queued, inFlight } = splitWaiting(state);
-  const step = state.stepIndex;
-  const last = step > 0 ? trace.timeline.group(step - 1) : undefined;
-  // A prefill with no Admitted means the head's admission was rolled back
-  // (llama_decode returned 1) and it went back to the front of the queue.
-  const rolledBack =
-    !!last?.stats &&
-    last.stats.prefillTokens > 0 &&
-    !last.events.some((e) => e.kind === "engine" && e.payload.$case === "admitted");
+  // The head's admission was rolled back (llama_decode returned 1): it is
+  // back at the front of the queue. See model/effects.
+  const rolledBack = !!effects.rollback && effects.rollback.requestId === queued[0];
 
   const shownQueued = queued.slice(0, MAX_CARDS);
   const shownInFlight = inFlight.slice(0, Math.max(MAX_CARDS - shownQueued.length, 0));

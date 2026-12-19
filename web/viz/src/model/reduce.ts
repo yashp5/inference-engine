@@ -52,6 +52,7 @@ export function applyStep(state: ReplayState, group: StepGroup): ReplayState {
             requestId: finished.requestId,
             slotId: finished.slotId,
             reason: finished.reason,
+            promptTokens: active.promptTokens,
             tokensGenerated: finished.tokensGenerated,
             admittedAtStep: active.admittedAtStep,
             finishedAtStep: step,

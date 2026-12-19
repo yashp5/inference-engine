@@ -8,7 +8,7 @@ export interface FrameScheduler {
   cancel(handle: number): void;
 }
 
-const browserFrames: FrameScheduler = {
+export const browserFrames: FrameScheduler = {
   request: (callback) => requestAnimationFrame(callback),
   cancel: (handle) => cancelAnimationFrame(handle),
 };
@@ -16,8 +16,7 @@ const browserFrames: FrameScheduler = {
 /**
  * Drive playback from animation frames. Returns a stop function; call it on
  * unmount (React StrictMode mounts effects twice, which this tolerates).
- * Canvas views (F3+) should run their own rAF and read the store, rather
- * than hook in here.
+ * Canvas views redraw from playback/progress rather than hooking in here.
  */
 export function startClock(
   playback: Playback,

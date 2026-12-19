@@ -22,6 +22,8 @@ export interface LoadedTrace {
   hues: Map<string, number>
   /** Requested max_tokens per request id, from gateway arrivals. */
   maxTokens: Map<string, number>
+  /** Largest step in the trace, to scale per-step bars. */
+  peaks: { batchTokens: number; stepTimeUs: number }
 }
 
 /** Served from public/traces/, respecting Vite's base (GitHub Pages). */
@@ -40,6 +42,10 @@ export function buildTrace(jsonl: string, file = '<memory>'): LoadedTrace {
     maxTokens: new Map(
       events.flatMap(e => (e.kind === 'arrival' ? [[e.requestId, e.maxTokens] as const] : [])),
     ),
+    peaks: {
+      batchTokens: Math.max(0, ...groups.map(g => g.stats?.batchTokens ?? 0)),
+      stepTimeUs: Math.max(0, ...groups.map(g => g.stats?.stepTimeUs ?? 0)),
+    },
   }
 }
 

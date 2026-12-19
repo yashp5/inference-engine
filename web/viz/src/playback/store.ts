@@ -5,7 +5,8 @@ export const DEFAULT_SPEED = 4;
 /**
  * position ∈ [0, length] counts applied step groups. Its integer part is the
  * step whose state is shown (timeline.seek(step)); its fractional part is
- * how far through animating group(step) the viewer is (used from F3 on).
+ * how far the effects of group(step - 1), the step that produced that state,
+ * have played (see playback/progress).
  */
 export interface PlaybackSnapshot {
   readonly position: number;

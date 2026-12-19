@@ -5,7 +5,6 @@ import { usePlaybackValue, useStep } from "../playback/hooks";
 import type { Playback } from "../playback/store";
 import { SPEEDS } from "../playback/store";
 import type { CatalogEntry, LoadedTrace } from "../trace/load";
-import { formatMs } from "./reasons";
 
 interface HeaderProps {
   trace: LoadedTrace;
@@ -107,28 +106,18 @@ function TracePicker({ catalog, file, onSelect }: {
 function StepInfo({ trace, state }: { trace: LoadedTrace; state: ReplayState }) {
   const { timeline } = trace;
   const step = state.stepIndex;
-  const stats = step > 0 ? timeline.group(step - 1)?.stats : undefined;
   const violations = step > 0 ? timeline.violations.get(step - 1) : undefined;
 
   return (
     <div className="step-info">
-      <span className="step-count">
-        Step <strong>{step}</strong> / {timeline.length}
-      </span>
-      {stats ? (
-        <span className="quiet" title="Tokens in this step's llama_decode call">
-          {stats.prefillTokens > 0 ? `${stats.prefillTokens} prefill + ` : ""}
-          {stats.batchTokens - stats.prefillTokens} decode = {stats.batchTokens} tokens ·{" "}
-          {formatMs(stats.stepTimeUs)}
-        </span>
-      ) : (
-        <span className="quiet">{step === 0 ? "before the first step" : "step in progress"}</span>
-      )}
       {violations && (
         <span className="warning" role="status" title={violations.join("\n")}>
           ⚠ replay disagrees with the engine here
         </span>
       )}
+      <span className="step-count">
+        Step <strong>{step}</strong> / {timeline.length}
+      </span>
     </div>
   );
 }

@@ -207,42 +207,35 @@ input:focus-visible { outline: 2px solid var(--hue-0); outline-offset: 2px; }
 
 .slot-id { font-size: 11.5px; line-height: 18px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
-.track { position: relative; height: 18px; }
+.track { position: relative; height: 18px; cursor: crosshair; }
 
-.track-cells {
+/* Drawn by view/draw/drawGrid: the canvas overhangs the track by TRACK_PAD
+   on every side so step outlines can sit outside the cells. */
+.track-canvas { position: absolute; left: -4px; top: -4px; pointer-events: none; }
+.free-label {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  border: 1px solid var(--grid);
-  border-radius: 3px;
-  /* one tick per TICK_TOKENS; background-size is set inline */
-  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px);
-}
-.track.free .track-cells {
-  border: 1px dashed var(--axis);
-  background-image: none;
   display: grid;
   place-items: center;
-}
-.free-label { font-size: 11.5px; color: var(--ink-2); }
-
-.kv { position: absolute; top: 0; bottom: 0; left: 0; min-width: 2px; }
-.kv.prompt { opacity: 0.85; }
-/* lighter tint, with a 1px surface gap so prompt and generated read as two fills */
-.kv.generated { opacity: 0.35; border-left: 1px solid var(--surface); }
-
-/* outlined = computed in this step's forward pass */
-.outline {
-  position: absolute;
-  top: -3px;
-  bottom: -3px;
-  border: 1.25px solid var(--ink);
-  border-radius: 3px;
+  font-size: 11.5px;
+  color: var(--ink-2);
   pointer-events: none;
 }
-.outline.prefill { left: -2px; }
-.outline.decode { width: 6px; }
-.outline.finish { left: -3px; right: -3px; border-width: 2px; border-radius: 5px; }
+
+/* Hover lens: the cells around the pointer at 9px per token. */
+.lens {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  z-index: 2;
+  padding: 2px 4px 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--ring), 0 4px 14px var(--ring);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.lens canvas { display: block; }
+.lens-caption { padding: 0 4px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
 
 .slot-label { min-width: 0; font-size: 12.5px; line-height: 18px; }
 /* line two (token text, or "next: …" under a finish) is 16px: 18 + 16 = the 34px row */
@@ -264,6 +257,15 @@ input:focus-visible { outline: 2px solid var(--hue-0); outline-offset: 2px; }
 /* ---------- right column ---------- */
 
 .side { display: grid; gap: 22px; }
+.ink { color: var(--ink); }
+
+/* Step anatomy: thin bars on the trace's largest step, 2px surface gap
+   between the prefill and decode segments. */
+.anatomy p { font-size: 11.5px; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+.bar { display: flex; gap: 2px; height: 10px; margin: 4px 0; }
+.bar-seg { height: 100%; min-width: 2px; border-radius: 2px; }
+.bar-seg.decode { background: var(--ink-2); }
+.bar-seg.time { background: var(--axis); }
 
 .meter {
   height: 14px;
@@ -288,3 +290,5 @@ input:focus-visible { outline: 2px solid var(--hue-0); outline-offset: 2px; }
 .done-meta { grid-column: 2; font-size: 11.5px; font-variant-numeric: tabular-nums; }
 
 .footnote { margin-top: 28px; font-size: 11.5px; }
+.edge-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 1px; margin-top: 6px; }
+.edge-picker .text-button { font-size: 11.5px; padding: 2px 5px; }

@@ -18,6 +18,7 @@ export interface CompletedRequest {
   requestId: string;
   slotId: number;
   reason: FinishReason;
+  promptTokens: number;
   tokensGenerated: number;
   admittedAtStep: number;
   finishedAtStep: number;
@@ -49,7 +50,7 @@ export function createInitialState(nSlots: number): ReplayState {
  * Tokens of this request held in the KV cache. The most recently sampled
  * token is not decoded yet, so it is not in KV.
  */
-export function kvLength(request: ActiveRequest): number {
+export function kvLength(request: Pick<ActiveRequest, "promptTokens" | "generatedTokens">): number {
   return request.promptTokens + Math.max(request.generatedTokens - 1, 0);
 }
 

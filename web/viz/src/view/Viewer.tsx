@@ -1,24 +1,25 @@
 import { MotionConfig } from "framer-motion";
 import { useEffect, useMemo } from "react";
 import { ReplayCursor } from "../model/cursor";
+import { stepEffects } from "../model/effects";
 import { useClock, usePlaybackValue, useReplayState } from "../playback/hooks";
+import { ANIMATE_BELOW_SPEED, createProgress } from "../playback/progress";
 import { createPlayback } from "../playback/store";
 import type { Playback } from "../playback/store";
+import { EDGE_FIXTURES, EDGE_PREFIX } from "../trace/fixtures";
 import type { CatalogEntry, LoadedTrace } from "../trace/load";
 import CompletedList from "./CompletedList";
 import Header from "./Header";
 import KvPool from "./KvPool";
 import QueueColumn from "./QueueColumn";
 import SlotRows from "./SlotRows";
+import StepAnatomy from "./StepAnatomy";
 
 interface ViewerProps {
   trace: LoadedTrace;
   catalog: CatalogEntry[];
   onSelectTrace: (file: string) => void;
 }
-
-/** Card moves are skipped at or above this speed (steps per second). */
-const MOTION_MAX_SPEED = 16;
 
 function isTextControl(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && target.closest("input, select, textarea, button") !== null;
@@ -51,13 +52,16 @@ function useKeyboard(playback: Playback) {
 function Viewer({ trace, catalog, onSelectTrace }: ViewerProps) {
   const playback = useMemo(() => createPlayback(trace.timeline.length), [trace]);
   const cursor = useMemo(() => new ReplayCursor(trace.timeline), [trace]);
+  const progress = useMemo(() => createProgress(playback), [playback]);
   useClock(playback);
   useKeyboard(playback);
 
   const state = useReplayState(playback, cursor);
+  const effects = useMemo(() => stepEffects(trace.timeline.group(state.stepIndex - 1), state), [trace, state]);
+  // Card moves, like canvas effects, are skipped when they would only flicker.
   const motionOn = usePlaybackValue(
     playback,
-    (s) => !s.scrubbing && !(s.playing && s.speed >= MOTION_MAX_SPEED),
+    (s) => !s.scrubbing && !(s.playing && s.speed >= ANIMATE_BELOW_SPEED),
   );
 
   return (
@@ -65,9 +69,10 @@ function Viewer({ trace, catalog, onSelectTrace }: ViewerProps) {
       <div className="viewer">
         <Header trace={trace} playback={playback} state={state} catalog={catalog} onSelectTrace={onSelectTrace} />
         <main className="columns">
-          <QueueColumn trace={trace} state={state} />
-          <SlotRows trace={trace} state={state} />
+          <QueueColumn trace={trace} state={state} effects={effects} />
+          <SlotRows trace={trace} state={state} effects={effects} progress={progress} />
           <div className="side">
+            <StepAnatomy trace={trace} state={state} effects={effects} />
             <KvPool trace={trace} state={state} />
             <CompletedList trace={trace} state={state} />
           </div>
@@ -75,6 +80,17 @@ function Viewer({ trace, catalog, onSelectTrace }: ViewerProps) {
         <footer className="footnote quiet small">
           {trace.header.nSlots} slots · {trace.header.model} · {trace.header.workload} · recorded with{" "}
           {trace.header.source}. Keys: space play/pause, ←/→ step (shift: 10), Home/End.
+          {import.meta.env.DEV && (
+            <span className="edge-picker">
+              Edge-case fixtures (dev only):
+              {EDGE_FIXTURES.map((file) => (
+                <button key={file} type="button" className="text-button" aria-pressed={file === trace.file}
+                  onClick={() => onSelectTrace(file)}>
+                  {file.slice(EDGE_PREFIX.length).replace(/\.jsonl$/, "")}
+                </button>
+              ))}
+            </span>
+          )}
         </footer>
       </div>
     </MotionConfig>

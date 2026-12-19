@@ -1,12 +1,19 @@
 import { motion } from "framer-motion";
-import type { ActiveRequest, CompletedRequest, ReplayState } from "../model/state";
+import { useMemo } from "react";
+import type { FinishedEffect, StepEffects } from "../model/effects";
+import type { ActiveRequest, ReplayState } from "../model/state";
 import { kvLength } from "../model/state";
+import type { Progress } from "../playback/progress";
 import type { LoadedTrace } from "../trace/load";
-import { hueVar, reasonStyle } from "./reasons";
+import type { TrackScene } from "./draw/drawGrid";
+import { hueToken, reasonStyle } from "./reasons";
+import Track from "./Track";
 
 interface SlotRowsProps {
   trace: LoadedTrace;
   state: ReplayState;
+  effects: StepEffects;
+  progress: Progress;
 }
 
 /** A tick on the KV track every this many tokens. */
@@ -29,53 +36,44 @@ function nextAdmissions(trace: LoadedTrace, step: number): Map<number, string> {
   return next;
 }
 
-function Track({ request, perSeqCtx, hue, justAdmitted, finished }: {
-  request?: ActiveRequest;
-  perSeqCtx: number;
-  hue?: number;
-  justAdmitted: boolean;
-  finished?: CompletedRequest;
-}) {
-  const pct = (tokens: number) => `${Math.min((tokens / perSeqCtx) * 100, 100)}%`;
-  const prompt = request?.promptTokens ?? 0;
-  const kv = request ? kvLength(request) : 0;
-  const generated = kv - prompt;
+function sceneFor(
+  trace: LoadedTrace,
+  slotId: number,
+  request: ActiveRequest | undefined,
+  effects: StepEffects,
+): TrackScene {
+  const finished = effects.finished.get(slotId);
+  return {
+    perSeqCtx: trace.header.perSeqCtx,
+    tick: TICK_TOKENS,
+    active: request && {
+      hue: hueToken(trace.hues.get(request.requestId)),
+      prompt: request.promptTokens,
+      kv: kvLength(request),
+      prefill: effects.prefill?.slotId === slotId,
+      decode: effects.decoded.has(slotId),
+    },
+    finished: finished && {
+      hue: hueToken(trace.hues.get(finished.request.requestId)),
+      prompt: finished.request.promptTokens,
+      kv: finished.kv,
+      reason: reasonStyle(finished.request.reason).token,
+      evicted: finished.evicted,
+    },
+  };
+}
 
-  return (
-    <div className={request ? "track" : "track free"}>
-      <div
-        className="track-cells"
-        style={{ backgroundSize: `${(TICK_TOKENS / perSeqCtx) * 100}% 100%` }}
-        role="img"
-        aria-label={request ? `KV ${prompt} prompt + ${generated} generated of ${perSeqCtx}` : "free slot"}
-      >
-        {request && (
-          <>
-            <div className="kv prompt" style={{ width: pct(prompt), background: hueVar(hue) }} />
-            {generated > 0 && (
-              <div className="kv generated" style={{ left: pct(prompt), width: pct(generated), background: hueVar(hue) }} />
-            )}
-          </>
-        )}
-        {!request && <span className="free-label">free</span>}
-      </div>
-      {/* Outlined = computed in this step's forward pass. */}
-      {request && justAdmitted && <div className="outline prefill" style={{ width: `calc(${pct(prompt)} + 4px)` }} />}
-      {request && !justAdmitted && kv > 0 && (
-        <div className="outline decode" style={{ left: `calc(${pct(kv - 1)} - 2px)` }} />
-      )}
-      {!request && finished && (
-        <div className="outline finish" style={{ borderColor: reasonStyle(finished.reason).color }} />
-      )}
-    </div>
-  );
+function trackLabel(scene: TrackScene): string {
+  const active = scene.active;
+  if (!active) return "free slot";
+  return `KV ${active.prompt} prompt + ${active.kv - active.prompt} generated of ${scene.perSeqCtx}`;
 }
 
 function Label({ trace, request, justAdmitted, finished, next }: {
   trace: LoadedTrace;
   request?: ActiveRequest;
   justAdmitted: boolean;
-  finished?: CompletedRequest;
+  finished?: FinishedEffect;
   next?: string;
 }) {
   if (request) {
@@ -99,14 +97,16 @@ function Label({ trace, request, justAdmitted, finished, next }: {
       </div>
     );
   }
-  const reason = finished && reasonStyle(finished.reason);
+  const reason = finished && reasonStyle(finished.request.reason);
   return (
     <div className="slot-label">
       {finished && reason && (
         <div className="slot-line">
           <strong>
-            {finished.requestId} · <span style={{ color: reason.color }}>{reason.icon}</span> {reason.label}
+            {finished.request.requestId} · <span style={{ color: reason.color }}>{reason.icon}</span>{" "}
+            {finished.evicted ? "evicted" : reason.label}
           </strong>
+          {finished.evicted && <span className="quiet">· KV full, slot freed</span>}
         </div>
       )}
       {next ? (
@@ -118,39 +118,29 @@ function Label({ trace, request, justAdmitted, finished, next }: {
   );
 }
 
-function SlotRows({ trace, state }: SlotRowsProps) {
+function SlotRows({ trace, state, effects, progress }: SlotRowsProps) {
   const { perSeqCtx } = trace.header;
-  const applied = state.stepIndex - 1; // the group that produced this state
-  const finishedHere = new Map<number, CompletedRequest>();
-  for (let i = state.completed.length - 1; i >= 0; i -= 1) {
-    const done = state.completed[i];
-    if (done.finishedAtStep !== applied) break;
-    finishedHere.set(done.slotId, done);
-  }
   const next = nextAdmissions(trace, state.stepIndex);
+  const scenes = useMemo(
+    () => state.slots.map((request, slotId) => sceneFor(trace, slotId, request, effects)),
+    [trace, state, effects],
+  );
 
   return (
     <section className="slots" aria-label="Slots">
       <h2>Slots = KV cache, one cell per token</h2>
       <ol className="slot-list">
         {state.slots.map((request, slotId) => {
-          const justAdmitted = request?.admittedAtStep === applied;
-          const finished = finishedHere.get(slotId);
+          const scene = scenes[slotId];
           return (
             <li key={slotId} className="slot">
               <span className="slot-id">slot {slotId}</span>
-              <Track
-                request={request}
-                perSeqCtx={perSeqCtx}
-                hue={request && trace.hues.get(request.requestId)}
-                justAdmitted={justAdmitted}
-                finished={finished}
-              />
+              <Track scene={scene} step={state.stepIndex} progress={progress} label={trackLabel(scene)} />
               <Label
                 trace={trace}
                 request={request}
-                justAdmitted={justAdmitted}
-                finished={finished}
+                justAdmitted={effects.prefill?.slotId === slotId}
+                finished={effects.finished.get(slotId)}
                 next={next.get(slotId)}
               />
             </li>
@@ -160,7 +150,7 @@ function SlotRows({ trace, state }: SlotRowsProps) {
       <div className="legend quiet">
         <p>
           Solid = prompt, tint = generated, outlined = computed this step. Each row holds {perSeqCtx} tokens, with a
-          tick every {TICK_TOKENS}.
+          tick every {TICK_TOKENS}; hover a row to magnify its cells.
         </p>
         <p>One admission per step: the head of the queue takes a free slot on the next step.</p>
       </div>

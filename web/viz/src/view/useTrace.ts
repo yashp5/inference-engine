@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { isEdgeFixture, loadEdgeFixture } from "../trace/fixtures";
 import { fetchCatalog, loadTrace } from "../trace/load";
 import type { CatalogEntry, LoadedTrace } from "../trace/load";
 
@@ -40,5 +41,5 @@ export function useCatalog(): Loadable<CatalogEntry[]> {
 }
 
 export function useLoadedTrace(file: string | undefined): Loadable<LoadedTrace> {
-  return useLoad(file, (signal) => loadTrace(file!, signal));
+  return useLoad(file, (signal) => (isEdgeFixture(file!) ? loadEdgeFixture(file!) : loadTrace(file!, signal)));
 }

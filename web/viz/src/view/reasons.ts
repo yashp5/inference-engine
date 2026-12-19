@@ -4,7 +4,9 @@ export interface ReasonStyle {
   label: string;
   /** A glyph, so the reason never rests on colour alone. */
   icon: string;
-  /** CSS colour token. */
+  /** Design token name, for canvas (theme.tokenColor). */
+  token: string;
+  /** CSS colour, for the DOM. */
   color: string;
 }
 
@@ -12,20 +14,25 @@ export interface ReasonStyle {
 export function reasonStyle(reason: FinishReason): ReasonStyle {
   switch (reason) {
     case FinishReason.FINISH_REASON_EOS:
-      return { label: "EOS", icon: "✓", color: "var(--good)" };
+      return { label: "EOS", icon: "✓", token: "good", color: "var(--good)" };
     case FinishReason.FINISH_REASON_LENGTH:
-      return { label: "length", icon: "⇥", color: "var(--neutral)" };
+      return { label: "length", icon: "⇥", token: "neutral", color: "var(--neutral)" };
     case FinishReason.FINISH_REASON_CANCELLED:
-      return { label: "cancelled", icon: "⊘", color: "var(--muted)" };
+      return { label: "cancelled", icon: "⊘", token: "muted", color: "var(--muted)" };
     case FinishReason.FINISH_REASON_ERROR:
-      return { label: "error", icon: "✕", color: "var(--critical)" };
+      return { label: "error", icon: "✕", token: "critical", color: "var(--critical)" };
     default:
-      return { label: "unknown", icon: "?", color: "var(--muted)" };
+      return { label: "unknown", icon: "?", token: "muted", color: "var(--muted)" };
   }
 }
 
+/** The design token of a request hue; axis grey when it has none. */
+export function hueToken(hue: number | undefined): string {
+  return hue === undefined ? "axis" : `hue-${hue}`;
+}
+
 export function hueVar(hue: number | undefined): string {
-  return hue === undefined ? "var(--axis)" : `var(--hue-${hue})`;
+  return `var(--${hueToken(hue)})`;
 }
 
 export function formatMs(us: number): string {
