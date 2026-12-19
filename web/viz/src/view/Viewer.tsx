@@ -1,5 +1,5 @@
 import { MotionConfig } from "framer-motion";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ReplayCursor } from "../model/cursor";
 import { stepEffects } from "../model/effects";
 import { useClock, usePlaybackValue, useReplayState } from "../playback/hooks";
@@ -10,6 +10,7 @@ import { EDGE_FIXTURES, EDGE_PREFIX } from "../trace/fixtures";
 import type { CatalogEntry, LoadedTrace } from "../trace/load";
 import CompletedList from "./CompletedList";
 import Header from "./Header";
+import History from "./History";
 import KvPool from "./KvPool";
 import QueueColumn from "./QueueColumn";
 import SlotRows from "./SlotRows";
@@ -58,11 +59,23 @@ function Viewer({ trace, catalog, onSelectTrace }: ViewerProps) {
 
   const state = useReplayState(playback, cursor);
   const effects = useMemo(() => stepEffects(trace.timeline.group(state.stepIndex - 1), state), [trace, state]);
+
+  // A jump of more than one step (shift+arrow, Home/End, a history click)
+  // moves many cards at once; animating them only blurs the jump, and lets
+  // a new layout land mid-animation, which Framer Motion's projection can
+  // trip over. Previous-value state, per React's "storing information from
+  // previous renders".
+  const [shown, setShown] = useState({ step: state.stepIndex, jumped: false });
+  if (shown.step !== state.stepIndex) {
+    setShown({ step: state.stepIndex, jumped: Math.abs(state.stepIndex - shown.step) > 1 });
+  }
+
   // Card moves, like canvas effects, are skipped when they would only flicker.
-  const motionOn = usePlaybackValue(
+  const fastOrScrubbing = usePlaybackValue(
     playback,
-    (s) => !s.scrubbing && !(s.playing && s.speed >= ANIMATE_BELOW_SPEED),
+    (s) => s.scrubbing || (s.playing && s.speed >= ANIMATE_BELOW_SPEED),
   );
+  const motionOn = !fastOrScrubbing && !shown.jumped;
 
   return (
     <MotionConfig reducedMotion="user" transition={motionOn ? { duration: 0.22, ease: "easeOut" } : { duration: 0 }}>
@@ -77,6 +90,7 @@ function Viewer({ trace, catalog, onSelectTrace }: ViewerProps) {
             <CompletedList trace={trace} state={state} />
           </div>
         </main>
+        <History trace={trace} playback={playback} />
         <footer className="footnote quiet small">
           {trace.header.nSlots} slots · {trace.header.model} · {trace.header.workload} · recorded with{" "}
           {trace.header.source}. Keys: space play/pause, ←/→ step (shift: 10), Home/End.

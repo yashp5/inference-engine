@@ -1,6 +1,6 @@
 import { assignHues } from '../model/colors'
-import { deriveRequestSpans } from '../model/derive'
-import type { RequestSpan } from '../model/derive'
+import { deriveRequestSpans, deriveStepClock } from '../model/derive'
+import type { RequestSpan, StepClock } from '../model/derive'
 import { createTimeline } from '../model/timeline'
 import type { Timeline } from '../model/timeline'
 import { groupSteps } from './group'
@@ -22,6 +22,8 @@ export interface LoadedTrace {
   hues: Map<string, number>
   /** Requested max_tokens per request id, from gateway arrivals. */
   maxTokens: Map<string, number>
+  /** When each step ran, for the wall-clock axis. */
+  clock: StepClock
   /** Largest step in the trace, to scale per-step bars. */
   peaks: { batchTokens: number; stepTimeUs: number }
 }
@@ -38,6 +40,7 @@ export function buildTrace(jsonl: string, file = '<memory>'): LoadedTrace {
     header,
     timeline: createTimeline(groups, header.nSlots),
     spans: deriveRequestSpans(groups),
+    clock: deriveStepClock(groups),
     hues: assignHues(groups),
     maxTokens: new Map(
       events.flatMap(e => (e.kind === 'arrival' ? [[e.requestId, e.maxTokens] as const] : [])),

@@ -17,7 +17,9 @@ export type Shape =
       radius: number;
       dash?: number[];
     }
-  | { type: "line"; x: number; y: number; h: number; color: string; alpha: number };
+  | { type: "line"; x: number; y: number; h: number; color: string; alpha: number }
+  /** A polyline through [x0, y0, x1, y1, …]. */
+  | { type: "path"; points: number[]; color: string; alpha: number; width: number };
 
 export function clamp01(t: number): number {
   return Math.min(Math.max(t, 0), 1);
@@ -83,6 +85,16 @@ export function paint(
         ctx.roundRect(shape.x, shape.y, shape.w, shape.h, shape.radius);
         ctx.stroke();
         ctx.setLineDash([]);
+        break;
+      case "path":
+        if (shape.points.length < 4) break;
+        ctx.strokeStyle = resolve(shape.color);
+        ctx.lineWidth = shape.width;
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(shape.points[0], shape.points[1]);
+        for (let i = 2; i < shape.points.length; i += 2) ctx.lineTo(shape.points[i], shape.points[i + 1]);
+        ctx.stroke();
         break;
       case "line":
         ctx.fillStyle = resolve(shape.color);
