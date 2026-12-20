@@ -167,7 +167,17 @@ Needs M1's Go tap and `GET /v1/engine/trace?model=` (SSE), plus the `-traceCORSO
 - Play from a buffer at a chosen speed (default 0.1×), with a lag indicator and "jump to live".
 - On a `gap` event, drop the open step and reset the state from the next `StepStats.slots` (`SlotState`) snapshot.
 - Token text is absent unless the server runs with `-traceText`, so render cleanly without it.
-- Select a source with URL params: `?trace=<file>`, `?sim=<seed>`, or `?live=<origin>&model=<name>`.
+- Select a source with URL params: `?trace=<file>` or `?live=<origin>&model=<name>`.
+
+**Frontend: done.** `Timeline.append`, incremental spans, clock and hues, `LiveTrace` (resync groups, idle stretches capped at 1 s, trimmed past 30k steps), a live `Playback` on trace time, and `LiveViewer` (a minute-wide history window). For development, the Vite dev server serves `/v1/engine/trace?model=<recorded trace>` from `public/traces/`, with snapshot fields added and an optional `&gapEvery=<s>`: open `?live=http://localhost:5173&model=continuous-mixed-c8`.
+
+**What the viewer expects from the backend** (proto fields are already in `inference.proto`):
+- Each SSE `data:` line is one `TraceEvent` in protojson, as in §1. Every new connection starts with a `header`, including EventSource reconnects. A changed header starts the view over; the same header resyncs.
+- Every `StepStats` carries `slots` (active slots only: `slotId`, `requestId`, `nPast`, `promptTokens`, `tokensGenerated`) and `waitingIds` (head first). A viewer that joins late, or after a `gap`, starts from the next one. `nPast` must equal `promptTokens + tokensGenerated - 1`, and the per-step invariants now check it.
+- `Admitted.promptTokens` and `KvPressure{kind, requestId, slotId}` events, where the engine knows them. Inference covers their absence.
+- `t_us` is monotonic microseconds from any origin; the viewer counts from the first event. `gateway.arrived` events give TTFT.
+- The worker sends `EngineInfo` once per Engine stream, so the tap can write the header.
+- A slow subscriber gets `{"gap":{"dropped":"N"}}` instead of blocking. CORS follows `-traceCORSOrigin`.
 
 ---
 

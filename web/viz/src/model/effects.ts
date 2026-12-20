@@ -1,4 +1,4 @@
-import { FinishReason } from "../gen/inference";
+import { FinishReason, KvPressure_Kind } from "../gen/inference";
 import type { StepGroup } from "../trace/schema";
 import type { CompletedRequest, ReplayState } from "./state";
 
@@ -37,19 +37,26 @@ export interface StepEffects {
 export const NO_EFFECTS: StepEffects = { decoded: new Set(), finished: new Map() };
 
 export function stepEffects(group: StepGroup | undefined, state: ReplayState): StepEffects {
-  if (!group) return NO_EFFECTS;
+  if (!group || group.resync) return NO_EFFECTS;
   const applied = state.stepIndex - 1;
   let prefill: StepEffects["prefill"];
   const sampled = new Set<number>();
+  // M1 reports KV pressure; without it, it is inferred below.
+  let reported: { rollback?: string; evicted: Set<string> } | undefined;
 
   for (const event of group.events) {
     if (event.kind !== "engine") continue;
     const payload = event.payload;
     if (payload.$case === "admitted") {
       const { slotId, requestId } = payload.admitted;
-      prefill = { slotId, requestId, tokens: group.stats?.prefillTokens ?? 0 };
+      prefill = { slotId, requestId, tokens: payload.admitted.promptTokens || (group.stats?.prefillTokens ?? 0) };
     } else if (payload.$case === "token") {
       sampled.add(payload.token.slotId);
+    } else if (payload.$case === "kvPressure") {
+      reported ??= { evicted: new Set() };
+      const { kind, requestId } = payload.kvPressure;
+      if (kind === KvPressure_Kind.KIND_ROLLBACK) reported.rollback = requestId;
+      if (kind === KvPressure_Kind.KIND_EVICT) reported.evicted.add(requestId);
     }
   }
 
@@ -67,12 +74,16 @@ export function stepEffects(group: StepGroup | undefined, state: ReplayState): S
     finished.set(request.slotId, {
       request,
       kv: request.promptTokens + Math.max(request.tokensGenerated - 1, 0),
-      evicted: request.reason === FinishReason.FINISH_REASON_ERROR && sampled.size === 0,
+      evicted: reported
+        ? reported.evicted.has(request.requestId)
+        : request.reason === FinishReason.FINISH_REASON_ERROR && sampled.size === 0,
     });
   }
 
   const prefillTokens = group.stats?.prefillTokens ?? 0;
-  const rollback = !prefill && prefillTokens > 0 ? { requestId: state.waiting[0], tokens: prefillTokens } : undefined;
+  const rollback = reported
+    ? reported.rollback !== undefined ? { requestId: reported.rollback, tokens: prefillTokens } : undefined
+    : !prefill && prefillTokens > 0 ? { requestId: state.waiting[0], tokens: prefillTokens } : undefined;
 
   return { prefill, decoded, finished, rollback };
 }

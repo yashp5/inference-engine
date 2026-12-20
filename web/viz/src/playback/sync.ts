@@ -60,27 +60,34 @@ export function timeAt(end: readonly number[], position: number): number {
  */
 export function syncToClock(master: Playback, clock: StepClock): Playback {
   const { end } = clock;
-  const length = end.length;
-  const meanStepUs = length > 0 && end[length - 1] > 0 ? end[length - 1] / length : 1;
+  // A live clock grows in place: read its length on every use. The master
+  // changes (setLength) whenever it grows, which refreshes the snapshot.
+  const steps = () => end.length;
+  const meanStepUs = () => {
+    const n = end.length;
+    return n > 0 && end[n - 1] > 0 ? end[n - 1] / n : 1;
+  };
 
   let source: PlaybackSnapshot | undefined;
   let snapshot: PlaybackSnapshot | undefined;
   const getSnapshot = (): PlaybackSnapshot => {
     const m = master.getSnapshot();
     if (m !== source || !snapshot) {
+      const length = steps();
       const position = positionAt(end, m.position);
       const next: PlaybackSnapshot = {
         position,
         length,
         // a trace that has finished holds still while the other plays on
         playing: m.playing && position < length,
-        speed: m.speed / meanStepUs,
+        speed: m.speed / meanStepUs(),
         scrubbing: m.scrubbing,
       };
       source = m;
       // keep the old object when nothing visible changed, for cheap equality
       snapshot =
         snapshot &&
+        snapshot.length === next.length &&
         snapshot.position === next.position &&
         snapshot.playing === next.playing &&
         snapshot.speed === next.speed &&
@@ -99,14 +106,14 @@ export function syncToClock(master: Playback, clock: StepClock): Playback {
     toggle: master.toggle,
     seek(position) {
       if (!Number.isFinite(position)) return;
-      master.seek(timeAt(end, Math.min(Math.max(position, 0), length)));
+      master.seek(timeAt(end, Math.min(Math.max(position, 0), steps())));
     },
     stepBy(delta) {
-      const step = Math.min(Math.max(Math.floor(getSnapshot().position) + Math.trunc(delta), 0), length);
+      const step = Math.min(Math.max(Math.floor(getSnapshot().position) + Math.trunc(delta), 0), steps());
       master.pause();
       master.seek(timeAt(end, step));
     },
-    setSpeed: (steps) => master.setSpeed(steps * meanStepUs),
+    setSpeed: (perSecond) => master.setSpeed(perSecond * meanStepUs()),
     setScrubbing: master.setScrubbing,
     advance: () => {
       // the master's clock drives time; a synced view has no clock of its own

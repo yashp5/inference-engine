@@ -2,17 +2,26 @@ import { useState } from "react";
 import "./App.css";
 import type { CatalogEntry } from "./trace/load";
 import Compare from "./view/Compare";
+import LiveViewer from "./view/LiveViewer";
 import { useCatalog, useLoadedTrace, useLoadedTraces } from "./view/useTrace";
 import Viewer from "./view/Viewer";
 
 /**
  * What the page shows, from the URL so a link can point at it:
- * ?trace=<file> for one trace, ?compare=<file>,<file> for two side by side.
+ * ?trace=<file> for one trace, ?compare=<file>,<file> for two side by side,
+ * ?live=<origin>&model=<name> for an engine's live stream.
  */
-type Route = { kind: "single"; file?: string } | { kind: "compare"; files?: string[] };
+type Route =
+  | { kind: "single"; file?: string }
+  | { kind: "compare"; files?: string[] }
+  | { kind: "live"; origin: string; model: string };
 
 function initialRoute(): Route {
   const params = new URLSearchParams(window.location.search);
+  const live = params.get("live");
+  if (live !== null) {
+    return { kind: "live", origin: live || "http://localhost:8080", model: params.get("model") ?? "" };
+  }
   const compare = params.get("compare");
   if (compare !== null) {
     const files = compare.split(",").filter(Boolean);
@@ -26,6 +35,10 @@ function setUrl(route: Route) {
   const params = new URLSearchParams();
   if (route.kind === "single" && route.file) params.set("trace", route.file);
   if (route.kind === "compare" && route.files) params.set("compare", route.files.join(","));
+  if (route.kind === "live") {
+    params.set("live", route.origin);
+    params.set("model", route.model);
+  }
   // keep the comma readable in ?compare=a,b
   url.search = params.toString().replace(/%2C/gi, ",");
   window.history.replaceState(null, "", url);
@@ -57,6 +70,14 @@ function App() {
   const compare = pair ? () => go({ kind: "compare", files: pair }) : undefined;
   const nav = { catalog: entries ?? [], onSelectTrace: select, onCompare: compare };
 
+  if (route.kind === "live") {
+    return (
+      <div className="app">
+        <h1>Inference engine</h1>
+        <LiveViewer key={`${route.origin}|${route.model}`} origin={route.origin} model={route.model} {...nav} />
+      </div>
+    );
+  }
   if (catalog.status === "error") return <p className="status error">Could not load the trace list: {catalog.error}</p>;
   if (!entries) return <p className="status">Loading traces…</p>;
   if (entries.length === 0) return <p className="status">No traces in public/traces/index.json.</p>;

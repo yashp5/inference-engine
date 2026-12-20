@@ -105,12 +105,14 @@ export function Controls({ playback, speeds = STEP_SPEEDS, stepHint = "step" }: 
  * Traces as text options, like the speeds; labelled by policy unless two
  * share one. "compare" opens static and continuous side by side.
  */
-export function TracePicker({ catalog, file, onSelect, onCompare, comparing = false }: {
+export function TracePicker({ catalog, file, onSelect, onCompare, comparing = false, live = false }: {
   catalog: CatalogEntry[];
   file?: string;
   onSelect: (file: string) => void;
   onCompare?: () => void;
   comparing?: boolean;
+  /** Showing a live stream: a pressed "live" option after the traces. */
+  live?: boolean;
 }) {
   const policies = catalog.map((entry) => entry.policy);
   const label = (entry: CatalogEntry) =>
@@ -130,6 +132,14 @@ export function TracePicker({ catalog, file, onSelect, onCompare, comparing = fa
           <button type="button" className="text-button" aria-pressed={comparing}
             title="Static and continuous side by side, on one clock" onClick={onCompare}>
             compare
+          </button>
+        </>
+      )}
+      {live && (
+        <>
+          <span className="sep" aria-hidden>·</span>
+          <button type="button" className="text-button" aria-pressed title="Streaming from the engine">
+            live
           </button>
         </>
       )}

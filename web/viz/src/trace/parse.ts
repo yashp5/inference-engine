@@ -1,4 +1,4 @@
-import { EngineEvent, FinishReason } from '../gen/inference'
+import { EngineEvent, FinishReason, KvPressure_Kind } from '../gen/inference'
 import type { ReplayEvent, TraceEvent, TraceHeader } from './schema'
 
 function object(value: unknown, field: string): Record<string, unknown> {
@@ -50,15 +50,37 @@ function parseEngine(value: unknown): NonNullable<EngineEvent['payload']> {
   const payload = EngineEvent.fromJSON(engine).payload
   if (!payload) throw new Error(`unknown engine payload: ${kind}`)
 
-  if (payload.$case !== 'stats') text(body.requestId ?? body.request_id, `engine.${kind}.requestId`)
+  // EngineInfo describes the session; the trace tap turns it into a header.
+  const hasRequest = payload.$case !== 'stats' && payload.$case !== 'info'
+  if (hasRequest) text(body.requestId ?? body.request_id, `engine.${kind}.requestId`)
   // fromJSON supplies omitted defaults but would also coerce malformed numbers.
   const counts = payload.$case === 'stats'
-    ? Object.keys(payload.stats)
-    : ['slotId', 'index', 'tokensGenerated', 'tokenId']
+    ? Object.entries(payload.stats).flatMap(([key, v]) => (typeof v === 'number' ? [key] : []))
+    : payload.$case === 'info'
+      ? ['nSlots', 'perSeqCtx', 'nBatch']
+      : ['slotId', 'index', 'tokensGenerated', 'tokenId', 'promptTokens']
   for (const [key, value] of Object.entries(body)) {
     if (value == null) continue
     const field = key.replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase())
     if (counts.includes(field)) integer(value, `engine.${kind}.${key}`)
+  }
+  if (payload.$case === 'stats') {
+    const slots = body.slots ?? []
+    if (!Array.isArray(slots)) throw new Error('engine.stats.slots must be an array')
+    slots.forEach((raw, i) => {
+      const slot = object(raw, `engine.stats.slots[${i}]`)
+      text(slot.requestId, `engine.stats.slots[${i}].requestId`)
+      for (const key of ['slotId', 'nPast', 'promptTokens', 'tokensGenerated']) {
+        if (slot[key] != null) integer(slot[key], `engine.stats.slots[${i}].${key}`)
+      }
+    })
+    const ids = body.waitingIds ?? []
+    if (!Array.isArray(ids) || ids.some(id => typeof id !== 'string' || !id)) {
+      throw new Error('engine.stats.waitingIds must be an array of request ids')
+    }
+  }
+  if (payload.$case === 'kvPressure' && payload.kvPressure.kind === KvPressure_Kind.UNRECOGNIZED) {
+    throw new Error('unknown engine.kvPressure.kind')
   }
   if (payload.$case === 'token' && body.text != null && typeof body.text !== 'string') {
     throw new Error('engine.token.text must be a string')
@@ -74,9 +96,13 @@ function parseEngine(value: unknown): NonNullable<EngineEvent['payload']> {
 
 export function parseTraceLine(line: string): TraceEvent {
   const row = object(JSON.parse(line), 'trace row')
-  const kinds = ['header', 'gateway', 'engine'].filter(key => key in row)
-  if (kinds.length !== 1) throw new Error('expected exactly one header, gateway, or engine event')
+  const kinds = ['header', 'gateway', 'engine', 'gap'].filter(key => key in row)
+  if (kinds.length !== 1) throw new Error('expected exactly one header, gateway, engine or gap event')
   if (kinds[0] === 'header') return { kind: 'header', header: parseHeader(row.header) }
+  if (kinds[0] === 'gap') {
+    const gap = object(row.gap, 'gap')
+    return { kind: 'gap', dropped: integer(gap.dropped ?? 0, 'gap.dropped') }
+  }
 
   const tUs = row.tUs === undefined ? undefined : integer(row.tUs, 'tUs')
   if (kinds[0] === 'engine') return { kind: 'engine', payload: parseEngine(row.engine), tUs }
@@ -100,6 +126,8 @@ export function parseTrace(jsonl: string): { header: TraceHeader; events: Replay
       if (event.kind === 'header') {
         if (header) throw new Error('unexpected second header')
         header = event.header
+      } else if (event.kind === 'gap') {
+        throw new Error('a recorded trace cannot have gaps (live streams only)')
       } else {
         if (!header) throw new Error('expected a header before the first event')
         events.push(event)

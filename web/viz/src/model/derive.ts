@@ -17,56 +17,79 @@ export interface RequestSpan {
 }
 
 /**
- * One pass over the whole trace. Requests that never reach a slot (rejected,
- * or still waiting at the end) have no span.
+ * Builds spans one step group at a time, so a live trace can grow. Requests
+ * that never reach a slot (rejected, or still waiting) get no span.
  */
-export function deriveRequestSpans(groups: readonly StepGroup[]): RequestSpan[] {
-  const spans = new Map<string, RequestSpan>();
-  const arrivals = new Map<string, number>();
+export class SpanBuilder {
+  readonly spans: RequestSpan[] = [];
+  private readonly open = new Map<string, RequestSpan>();
+  private readonly byId = new Map<string, RequestSpan>();
+  private readonly arrivals = new Map<string, number>();
 
-  groups.forEach((group, groupIndex) => {
+  add(group: StepGroup, groupIndex: number): void {
+    if (group.resync && group.stats) {
+      this.resync(group.stats.slots, groupIndex);
+      return;
+    }
     for (const event of group.events) {
       if (event.kind === "arrival") {
-        if (event.tUs !== undefined) arrivals.set(event.requestId, event.tUs);
+        if (event.tUs !== undefined) this.arrivals.set(event.requestId, event.tUs);
         continue;
       }
-
       const payload = event.payload;
-
       if (payload.$case === "admitted") {
         const { requestId, slotId } = payload.admitted;
-        spans.set(requestId, {
-          requestId,
-          slotId,
-          admitStep: groupIndex,
-          arrivedUs: arrivals.get(requestId),
-        });
-      }
-
-      if (payload.$case === "token") {
-        const span = spans.get(payload.token.requestId);
-        if (
-          span &&
-          span.ttftUs === undefined &&
-          span.arrivedUs !== undefined &&
-          event.tUs !== undefined
-        ) {
+        this.start({ requestId, slotId, admitStep: groupIndex, arrivedUs: this.arrivals.get(requestId) });
+      } else if (payload.$case === "token") {
+        const span = this.byId.get(payload.token.requestId);
+        if (span && span.ttftUs === undefined && span.arrivedUs !== undefined && event.tUs !== undefined) {
           span.ttftUs = event.tUs - span.arrivedUs;
         }
-      }
-
-      if (payload.$case === "finished") {
-        const span = spans.get(payload.finished.requestId);
+      } else if (payload.$case === "finished") {
+        const span = this.byId.get(payload.finished.requestId);
         if (span) {
           span.finishStep = groupIndex;
           span.reason = payload.finished.reason;
           span.tokens = payload.finished.tokensGenerated;
+          this.open.delete(span.requestId);
         }
       }
     }
-  });
+  }
 
-  return [...spans.values()];
+  /**
+   * Requests seen in a slot snapshot without their admission start a span
+   * here. Spans whose request vanished during the gap end here, with no
+   * reason, since the finish was missed.
+   */
+  resync(slots: readonly { slotId: number; requestId: string }[], groupIndex: number): void {
+    const present = new Map(slots.map((s) => [s.requestId, s.slotId]));
+    for (const span of [...this.open.values()]) {
+      if (present.get(span.requestId) !== span.slotId) {
+        span.finishStep = groupIndex;
+        this.open.delete(span.requestId);
+      }
+    }
+    for (const [requestId, slotId] of present) {
+      if (!this.open.has(requestId)) {
+        this.start({ requestId, slotId, admitStep: groupIndex, arrivedUs: this.arrivals.get(requestId) });
+      }
+    }
+  }
+
+  private start(span: RequestSpan): void {
+    this.spans.push(span);
+    this.open.set(span.requestId, span);
+    this.byId.set(span.requestId, span);
+    this.arrivals.delete(span.requestId);
+  }
+}
+
+/** All spans of a whole trace in one pass. */
+export function deriveRequestSpans(groups: readonly StepGroup[]): RequestSpan[] {
+  const builder = new SpanBuilder();
+  groups.forEach((group, i) => builder.add(group, i));
+  return builder.spans;
 }
 
 /**
@@ -90,18 +113,19 @@ export interface StepClock {
 /**
  * Step i ends at its StepStats event's tUs and started stepTimeUs before.
  * Without tUs (a trace recorded without timestamps) steps are laid end to end.
+ * Appends in place, so a live trace's clock grows.
  */
+export function appendStepClock(clock: StepClock, group: StepGroup): void {
+  const previous = clock.end.at(-1) ?? 0;
+  const last = group.events.at(-1);
+  const duration = group.stats?.stepTimeUs ?? 0;
+  const stop = Math.max(last?.tUs ?? previous + duration, previous);
+  clock.start.push(Math.max(stop - duration, previous));
+  clock.end.push(stop);
+}
+
 export function deriveStepClock(groups: readonly StepGroup[]): StepClock {
-  const start: number[] = [];
-  const end: number[] = [];
-  let previous = 0;
-  for (const group of groups) {
-    const last = group.events.at(-1);
-    const duration = group.stats?.stepTimeUs ?? 0;
-    const stop = Math.max(last?.tUs ?? previous + duration, previous);
-    start.push(Math.max(stop - duration, previous));
-    end.push(stop);
-    previous = stop;
-  }
-  return { start, end };
+  const clock: StepClock = { start: [], end: [] };
+  for (const group of groups) appendStepClock(clock, group);
+  return clock;
 }

@@ -7,29 +7,38 @@ import type { StepGroup } from "../trace/schema";
 const CHECKPOINT_INTERVAL = 50;
 
 export class Timeline {
-  private readonly groups: StepGroup[];
+  private readonly groups: StepGroup[] = [];
   private readonly checkpoints = new Map<number, ReplayState>();
-  /** Invariant violations by 0-based group index; empty for a clean trace. */
-  readonly violations: ReadonlyMap<number, readonly string[]>;
+  private readonly found = new Map<number, readonly string[]>();
+  /** The state after every group so far, for append. */
+  private last: ReplayState;
 
   constructor(groups: readonly StepGroup[], initialState: ReplayState) {
+    this.last = structuredClone(initialState);
+    this.checkpoints.set(0, structuredClone(this.last));
     // Own the input so later caller mutations cannot invalidate checkpoints.
-    this.groups = structuredClone([...groups]);
-    const violations = new Map<number, string[]>();
-    let state = structuredClone(initialState);
-    this.checkpoints.set(0, structuredClone(state));
+    for (const group of structuredClone([...groups])) this.append(group);
+  }
 
-    for (let index = 0; index < this.groups.length; index += 1) {
-      const next = applyStep(state, this.groups[index]);
-      const errors = checkStepInvariants(state, next, this.groups[index]);
-      if (errors.length > 0) violations.set(index, errors);
-      state = next;
-      const appliedGroups = index + 1;
-      if (appliedGroups % CHECKPOINT_INTERVAL === 0) {
-        this.checkpoints.set(appliedGroups, structuredClone(state));
-      }
+  /** Invariant violations by 0-based group index; empty for a clean trace. */
+  get violations(): ReadonlyMap<number, readonly string[]> {
+    return this.found;
+  }
+
+  /**
+   * Add one closed step at the end (live mode). The timeline keeps the
+   * group as is: the caller must not mutate it afterwards.
+   */
+  append(group: StepGroup): void {
+    const index = this.groups.length;
+    const next = applyStep(this.last, group);
+    const errors = checkStepInvariants(this.last, next, group);
+    if (errors.length > 0) this.found.set(index, errors);
+    this.groups.push(group);
+    this.last = next;
+    if ((index + 1) % CHECKPOINT_INTERVAL === 0) {
+      this.checkpoints.set(index + 1, structuredClone(next));
     }
-    this.violations = violations;
   }
 
   get length(): number {

@@ -17,41 +17,57 @@ export const PALETTE_SIZE = 8;
  * Requests with no arrival event (live traces without gateway events) get a
  * hue when they are admitted.
  */
+export class HueAssigner {
+  readonly hues = new Map<string, number>();
+  private readonly holders: number[];
+  private readonly live = new Set<string>();
+
+  constructor(paletteSize = PALETTE_SIZE) {
+    this.holders = new Array<number>(paletteSize).fill(0);
+  }
+
+  add(group: StepGroup): void {
+    if (group.resync && group.stats) {
+      // after a gap: whoever the snapshot holds or queues is live, no one else
+      const now = new Set([...group.stats.slots.map((s) => s.requestId), ...group.stats.waitingIds]);
+      for (const id of [...this.live]) if (!now.has(id)) this.release(id);
+      for (const id of now) this.take(id);
+      return;
+    }
+    for (const event of group.events) {
+      if (event.kind === "arrival") {
+        this.take(event.requestId);
+        continue;
+      }
+      const p = event.payload;
+      if (p.$case === "admitted") this.take(p.admitted.requestId);
+      else if (p.$case === "finished") this.release(p.finished.requestId);
+      else if (p.$case === "rejected") this.release(p.rejected.requestId);
+    }
+  }
+
+  private take(requestId: string): void {
+    if (this.live.has(requestId)) return;
+    let best = 0;
+    for (let i = 1; i < this.holders.length; i += 1) {
+      if (this.holders[i] < this.holders[best]) best = i;
+    }
+    this.holders[best] += 1;
+    this.live.add(requestId);
+    this.hues.set(requestId, best);
+  }
+
+  private release(requestId: string): void {
+    if (!this.live.delete(requestId)) return;
+    this.holders[this.hues.get(requestId)!] -= 1;
+  }
+}
+
 export function assignHues(
   groups: readonly StepGroup[],
   paletteSize = PALETTE_SIZE,
 ): Map<string, number> {
-  const hues = new Map<string, number>();
-  const holders = new Array<number>(paletteSize).fill(0);
-  const live = new Set<string>();
-
-  const take = (requestId: string) => {
-    if (live.has(requestId)) return;
-    let best = 0;
-    for (let i = 1; i < paletteSize; i += 1) {
-      if (holders[i] < holders[best]) best = i;
-    }
-    holders[best] += 1;
-    live.add(requestId);
-    hues.set(requestId, best);
-  };
-
-  const release = (requestId: string) => {
-    if (!live.delete(requestId)) return;
-    holders[hues.get(requestId)!] -= 1;
-  };
-
-  for (const group of groups) {
-    for (const event of group.events) {
-      if (event.kind === "arrival") {
-        take(event.requestId);
-        continue;
-      }
-      const p = event.payload;
-      if (p.$case === "admitted") take(p.admitted.requestId);
-      else if (p.$case === "finished") release(p.finished.requestId);
-      else if (p.$case === "rejected") release(p.rejected.requestId);
-    }
-  }
-  return hues;
+  const assigner = new HueAssigner(paletteSize);
+  for (const group of groups) assigner.add(group);
+  return assigner.hues;
 }

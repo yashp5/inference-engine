@@ -56,10 +56,12 @@ export function checkStepInvariants(
   const stats = group.stats;
   if (!stats) return errors;
 
+  // A resync group rebuilt the state from the snapshot itself, so only the
+  // totals below say anything; the batch rows depend on the missed events.
   const decodeRows = activeOf(prev).filter(
     (r) => !cancelled.has(r.requestId),
   ).length;
-  if (decodeRows !== stats.batchTokens - stats.prefillTokens) {
+  if (!group.resync && decodeRows !== stats.batchTokens - stats.prefillTokens) {
     errors.push(`${at}: decode rows replay=${decodeRows}, stats=${stats.batchTokens - stats.prefillTokens}`);
   }
 
@@ -74,6 +76,25 @@ export function checkStepInvariants(
   const kvUsed = active.reduce((sum, r) => sum + kvLength(r), 0);
   if (kvUsed !== stats.kvUsed) {
     errors.push(`${at}: kvUsed replay=${kvUsed}, stats=${stats.kvUsed}`);
+  }
+  // M1 snapshot: each active slot's request and KV length, as the engine
+  // holds them. An empty list with active slots is a trace without it.
+  if (stats.slots.length > 0 || stats.activeSlots === 0) {
+    const snapshot = new Map(stats.slots.map((s) => [s.slotId, s]));
+    next.slots.forEach((request, slotId) => {
+      const slot = snapshot.get(slotId);
+      if (request?.requestId !== slot?.requestId) {
+        errors.push(`${at}: slot ${slotId} replay=${request?.requestId ?? "free"}, engine=${slot?.requestId ?? "free"}`);
+      } else if (request && slot && kvLength(request) !== slot.nPast) {
+        errors.push(`${at}: slot ${slotId} nPast replay=${kvLength(request)}, engine=${slot.nPast}`);
+      }
+    });
+  }
+  if (stats.waitingIds.length > 0) {
+    const queued = next.waiting.slice(0, stats.waitingIds.length);
+    if (queued.join() !== stats.waitingIds.join()) {
+      errors.push(`${at}: queue head replay=[${queued.join(", ")}], engine=[${stats.waitingIds.join(", ")}]`);
+    }
   }
   // Arrivals the engine has not drained yet are in next.waiting but not in
   // stats.waiting (see splitWaiting), so only a lower bound holds.

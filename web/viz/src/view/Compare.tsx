@@ -3,24 +3,13 @@ import { ReplayCursor } from "../model/cursor";
 import type { TraceMetrics } from "../model/metrics";
 import { useClock, usePlaybackValue, useReplayState } from "../playback/hooks";
 import type { Playback } from "../playback/store";
-import { createTimePlayback, nextStepEnd, syncToClock, TIME_SPEEDS } from "../playback/sync";
+import { createTimePlayback, nextStepEnd, syncToClock } from "../playback/sync";
 import type { CatalogEntry, LoadedTrace } from "../trace/load";
 import { Controls, Scrubber, StepInfo, TracePicker } from "./Header";
-import type { SpeedOptions } from "./Header";
 import { formatMs } from "./reasons";
 import { useKeyboard } from "./keys";
+import { REAL_TIME_SPEEDS, seconds } from "./speeds";
 import { ReplayBody } from "./Viewer";
-
-const REAL_TIME_SPEEDS: SpeedOptions = {
-  values: TIME_SPEEDS.map((x) => x * 1_000_000),
-  label: (usPerSecond) => `${usPerSecond / 1_000_000}×`,
-  unit: "real time",
-  name: "Speed, times real time",
-};
-
-function seconds(us: number): string {
-  return `${(us / 1_000_000).toFixed(2)} s`;
-}
 
 function Clock({ master }: { master: Playback }) {
   const now = usePlaybackValue(master, (s) => Math.floor(s.position / 10_000) * 10_000);

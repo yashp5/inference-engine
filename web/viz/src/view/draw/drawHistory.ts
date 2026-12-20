@@ -40,7 +40,11 @@ export function createAxis(
   mode: AxisMode,
   clock: StepClock,
   length: number,
-  range?: { lo: number; hi: number },
+  /**
+   * Wall mode's span in trace µs. It widens to cover the whole trace unless
+   * clip is set (live mode's moving window), when it is used as is.
+   */
+  range?: { lo: number; hi: number; clip?: boolean },
 ): HistoryAxis {
   if (mode === "steps" || length === 0) {
     return {
@@ -56,8 +60,8 @@ export function createAxis(
   }
   const { start, end } = clock;
   const last = end[length - 1];
-  const lo = Math.min(range?.lo ?? start[0], start[0]);
-  const hi = Math.max(range?.hi ?? last, last, lo + 1);
+  const lo = range?.clip ? range.lo : Math.min(range?.lo ?? start[0], start[0]);
+  const hi = range?.clip ? Math.max(range.hi, lo + 1) : Math.max(range?.hi ?? last, last, lo + 1);
   return {
     mode,
     length,
@@ -72,7 +76,7 @@ export function createAxis(
       return start[i] + (p - i) * (end[i] - start[i]);
     },
     toPosition(v) {
-      if (v <= lo) return 0;
+      if (v <= start[0]) return 0;
       if (v >= last) return length;
       // the last step starting at or before v
       let a = 0;
@@ -138,6 +142,7 @@ export function drawHistory(input: HistoryInput): Shape[] {
     const last = span.finishStep ?? axis.length - 1;
     const x0 = x(axis.left(span.admitStep));
     const x1 = x(axis.right(last));
+    if (x1 < 0 || x0 > width) continue; // outside a clipped window
     // a 1px surface gap between back-to-back requests in one slot
     const w = x1 - x0 > 3 ? x1 - x0 - 1 : Math.max(x1 - x0, 1);
     const y = laneTop(span.slotId);
@@ -158,6 +163,7 @@ export function drawHistory(input: HistoryInput): Shape[] {
     if (!stats) continue;
     const x0 = x(axis.left(step));
     const x1 = x(axis.right(step));
+    if (x1 < 0 || x0 > width) continue;
     if (x1 - x0 >= MIN_BAR) {
       wide.push({ x0, x1, stats });
       continue;

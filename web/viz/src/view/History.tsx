@@ -62,7 +62,7 @@ interface HistoryProps {
    * (trace microseconds), and seek by time so a click past this trace's
    * end still moves the shared clock there.
    */
-  shared?: { range: { lo: number; hi: number }; seekTime: (us: number) => void };
+  shared?: { range: { lo: number; hi: number; clip?: boolean }; seekTime: (us: number) => void; note?: string };
 }
 
 function History({ trace, playback, shared }: HistoryProps) {
@@ -74,7 +74,7 @@ function History({ trace, playback, shared }: HistoryProps) {
   const axis = useMemo(
     () => createAxis(mode, trace.clock, length, range),
     // range is compared by value: a fresh object each render must not redraw
-    [mode, trace, length, range?.lo, range?.hi], // eslint-disable-line react-hooks/exhaustive-deps
+    [mode, trace, length, range?.lo, range?.hi, range?.clip], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const layout = historyLayout(nSlots);
   const busy = useMemo(() => occupancy(trace.spans, nSlots, length), [trace, nSlots, length]);
@@ -230,7 +230,7 @@ function History({ trace, playback, shared }: HistoryProps) {
         Each bar is a request in its slot, from admission to finish; a grey gap is an idle slot. Tokens per step:
         prefill (dark) on top of decode (light). Step time peaks at {formatMs(trace.peaks.stepTimeUs)}.
         {mode === "wall" && " Wall clock shows the engine's idle gaps between steps."}
-        {shared && " Both runs share this time axis."} Click or drag to seek.
+        {shared && ` ${shared.note ?? "Both runs share this time axis."}`} Click or drag to seek.
       </p>
     </section>
   );

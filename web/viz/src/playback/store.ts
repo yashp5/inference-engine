@@ -33,6 +33,12 @@ export interface Playback {
   advance(seconds: number): void;
 }
 
+/** A playback whose length grows as a live trace arrives. */
+export interface LivePlayback extends Playback {
+  /** Grow (or shrink) the playable range; the position is clamped to it. */
+  setLength(length: number): void;
+}
+
 export function stepOf(snapshot: PlaybackSnapshot): number {
   return Math.floor(snapshot.position);
 }
@@ -45,7 +51,14 @@ export function fractionOf(snapshot: PlaybackSnapshot): number {
  * A small external store for useSyncExternalStore. Each change replaces the
  * snapshot object, so equality checks on it are cheap.
  */
-export function createPlayback(length: number, speed = DEFAULT_SPEED): Playback {
+export function createPlayback(length: number, speed?: number): Playback;
+/**
+ * live: playing on to the end holds there, still playing, and goes on when
+ * setLength adds more; play at the end does not restart.
+ */
+export function createPlayback(length: number, speed: number, options: { live: true }): LivePlayback;
+export function createPlayback(length: number, speed = DEFAULT_SPEED, options?: { live: true }): LivePlayback {
+  const live = options?.live ?? false;
   if (!Number.isInteger(length) || length < 0) {
     throw new RangeError(`length must be a nonnegative integer; received ${length}`);
   }
@@ -62,6 +75,7 @@ export function createPlayback(length: number, speed = DEFAULT_SPEED): Playback 
   const set = (patch: Partial<PlaybackSnapshot>) => {
     const next = { ...snapshot, ...patch };
     if (
+      next.length === snapshot.length &&
       next.position === snapshot.position &&
       next.playing === snapshot.playing &&
       next.speed === snapshot.speed &&
@@ -73,16 +87,16 @@ export function createPlayback(length: number, speed = DEFAULT_SPEED): Playback 
     for (const listener of listeners) listener();
   };
 
-  const playback: Playback = {
+  const playback: LivePlayback = {
     getSnapshot: () => snapshot,
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
     play() {
-      if (length === 0) return;
-      // Play from the end restarts, like a media player.
-      set({ playing: true, position: snapshot.position >= length ? 0 : snapshot.position });
+      if (length === 0 && !live) return;
+      // Play from the end restarts, like a media player; live waits for more.
+      set({ playing: true, position: snapshot.position >= length && !live ? 0 : snapshot.position });
     },
     pause: () => set({ playing: false }),
     toggle: () => (snapshot.playing ? playback.pause() : playback.play()),
@@ -103,8 +117,15 @@ export function createPlayback(length: number, speed = DEFAULT_SPEED): Playback 
     advance(seconds) {
       if (!snapshot.playing || seconds <= 0) return;
       const position = snapshot.position + seconds * snapshot.speed;
-      if (position >= length) set({ position: length, playing: false });
+      if (position >= length) set({ position: length, playing: live });
       else set({ position });
+    },
+    setLength(next) {
+      if (!Number.isInteger(next) || next < 0) {
+        throw new RangeError(`length must be a nonnegative integer; received ${next}`);
+      }
+      length = next;
+      set({ length, position: clamp(snapshot.position) });
     },
   };
   return playback;

@@ -54,6 +54,7 @@ message EngineRequest{
 message Admitted {
     string request_id = 1;
     int32 slot_id = 2;
+    int32 prompt_tokens = 3; // prompt length, prefilled in this step
 }
 
 message Token {
@@ -93,6 +94,40 @@ message StepStats{
     int32 prefill_tokens = 6; // how much of it was prefill
     int32 step_time_us = 7; // llama_decode wall time
     int32 kv_used = 8; // cells occupied, vs n_ctx
+    repeated SlotState slots = 9; // every active slot after the step
+    repeated string waiting_ids = 10; // engine waiting list after the step, head first
+    bool batch_open = 11; // static policy: the batch still admits
+}
+
+// One active slot after a step. Lets a viewer that joins late, or drops
+// events, rebuild state without replaying from the start.
+message SlotState {
+    int32 slot_id = 1;
+    string request_id = 2;
+    int32 n_past = 3; // KV cells held: prompt + generated - 1
+    int32 prompt_tokens = 4;
+    int32 tokens_generated = 5;
+}
+
+// llama_decode returned 1 (no KV slot).
+message KvPressure {
+    enum Kind {
+        KIND_UNSPECIFIED = 0;
+        KIND_ROLLBACK = 1; // the step's admission was undone; it stays at the queue head
+        KIND_EVICT = 2; // nothing to roll back: the longest slot is evicted (Finished ERROR follows)
+    }
+    Kind kind = 1;
+    string request_id = 2;
+    int32 slot_id = 3;
+}
+
+// Sent once when an Engine stream opens, so the trace tap can write a header.
+message EngineInfo {
+    string policy = 1; // "continuous" or "static"
+    int32 n_slots = 2;
+    int32 per_seq_ctx = 3;
+    int32 n_batch = 4;
+    string model = 5;
 }
 
 message EngineEvent{
@@ -102,6 +137,49 @@ message EngineEvent{
         Finished finished = 3;
         StepStats stats = 4;
         Rejected rejected = 5;
+        KvPressure kv_pressure = 6;
+        EngineInfo info = 7;
+    }
+}
+
+// ── Trace (visualizer) ────────────────────────────────────────────────────────
+// One JSONL line or one SSE data: frame from the Go trace tap, in protojson.
+
+message TraceHeader {
+    int32 version = 1; // 1
+    string source = 2; // "go-tap", "recorder-py"
+    string policy = 3;
+    int32 n_slots = 4;
+    int32 per_seq_ctx = 5;
+    int32 n_batch = 6;
+    string model = 7;
+    string workload = 8;
+}
+
+message Arrived {
+    string request_id = 1;
+    int32 max_tokens = 2;
+    int32 priority = 3;
+}
+
+message GatewayEvent {
+    oneof payload {
+        Arrived arrived = 1;
+    }
+}
+
+// Live only: this subscriber fell behind and missed events.
+message Gap {
+    int64 dropped = 1;
+}
+
+message TraceEvent {
+    int64 t_us = 1; // monotonic, microseconds
+    oneof payload {
+        TraceHeader header = 2;
+        GatewayEvent gateway = 3;
+        EngineEvent engine = 4;
+        Gap gap = 5;
     }
 }
 

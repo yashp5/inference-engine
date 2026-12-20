@@ -21,7 +21,7 @@ function CompletedList({ trace, state }: CompletedListProps) {
   return (
     <section className="completed" aria-label="Completed requests">
       <h2>
-        Completed <span className="quiet">{state.completed.length}</span>
+        Completed <span className="quiet">{state.completedCount}</span>
       </h2>
       {rows.length === 0 ? (
         <p className="empty">none yet</p>
@@ -45,7 +45,7 @@ function CompletedList({ trace, state }: CompletedListProps) {
           })}
         </ol>
       )}
-      {state.completed.length > MAX_ROWS && <p className="quiet">latest {MAX_ROWS} shown</p>}
+      {state.completedCount > MAX_ROWS && <p className="quiet">latest {MAX_ROWS} shown</p>}
     </section>
   );
 }
