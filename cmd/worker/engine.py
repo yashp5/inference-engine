@@ -17,7 +17,7 @@ import inference_pb2
 log = logging.getLogger("engine")
 
 MODEL_PATH: str = os.getenv(
-    "MODEL_PATH", "/Users/yash/build/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf"
+    "MODEL_PATH", os.path.expanduser("~/build/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf")
 )
 N_SLOTS: int = int(os.getenv("ENGINE_N_SLOTS", "8"))
 PER_SEQ_CTX: int = int(os.getenv("ENGINE_PER_SEQ_CTX", "512"))
@@ -62,6 +62,7 @@ class Slot:
     )
     n_past: int = 0
     max_tokens: int = 0
+    prompt_tokens: int = 0
     generated: int = 0
     last_token: int = -1
 
@@ -92,6 +93,7 @@ class Engine:
     ) -> None:
         if policy not in ("continuous", "static"):
             raise ValueError(f"unknown policy {policy!r}")
+        self.model_path: str = model_path
         self.policy: str = policy
         self.static_fill_wait_s: float = static_fill_wait_s
         self.ignore_eos: bool = ignore_eos
@@ -155,6 +157,10 @@ class Engine:
     def run(self, inbox: "Queue[inference_pb2.EngineRequest | None]") -> Iterator[inference_pb2.EngineEvent]:
         closed = False
         backoff = False
+
+        yield inference_pb2.EngineEvent(info=inference_pb2.EngineInfo(
+            policy=self.policy, n_slots=self.n_slots, per_seq_ctx=self.per_seq_ctx,
+            n_batch=self.n_batch, model=os.path.basename(self.model_path)))
 
         while True:
             # phase 0: drain the inbox
@@ -255,6 +261,9 @@ class Engine:
                 # Admitted was emitted for the rolled-back request.
                 if admitted is not None:
                     rolled_back, pending = admitted
+                    yield inference_pb2.EngineEvent(kv_pressure=inference_pb2.KvPressure(
+                            kind=inference_pb2.KvPressure.KIND_ROLLBACK,
+                            request_id=pending.request_id, slot_id=rolled_back.id))
                     self._retire(rolled_back)
                     self.waiting.appendleft(pending)  # keep its FIFO place
                     backoff = True
@@ -263,6 +272,9 @@ class Engine:
                     victim = max(self._active(), key=lambda s: s.n_past, default=None)
                     if victim is not None:
                         log.error("step %d: KV exhausted, evicting slot %d", self.step, victim.id)
+                        yield inference_pb2.EngineEvent(kv_pressure=inference_pb2.KvPressure(
+                                    kind=inference_pb2.KvPressure.KIND_EVICT,
+                                    request_id=victim.request_id, slot_id=victim.id))
                         yield self._ev_finished(victim, REASON_ERROR)
                         self._retire(victim)
                 yield self._ev_stats(step_us, prefill_tokens, batch_tokens)
@@ -276,7 +288,7 @@ class Engine:
                 new_slot, _ = admitted
                 yield inference_pb2.EngineEvent(
                     admitted=inference_pb2.Admitted(
-                        request_id=new_slot.request_id, slot_id=new_slot.id
+                        request_id=new_slot.request_id, slot_id=new_slot.id, prompt_tokens=new_slot.prompt_tokens
                     )
                 )
 
@@ -356,6 +368,7 @@ class Engine:
         slot.active = True
         slot.request_id = p.request_id
         slot.max_tokens = p.max_tokens
+        slot.prompt_tokens = len(p.tokens)
         slot.generated = 0
         slot.n_past = 0
         slot.last_token = -1
@@ -373,6 +386,7 @@ class Engine:
         slot.decoder.reset()   # drop any partial multi-byte sequence
         slot.n_past = 0
         slot.max_tokens = 0
+        slot.prompt_tokens = 0
         slot.generated = 0
         slot.last_token = -1
         self.free.append(slot.id)
@@ -457,7 +471,11 @@ class Engine:
                 batch_tokens=batch_tokens,
                 prefill_tokens=prefill_tokens,
                 step_time_us=step_us,
-                kv_used=sum(s.n_past for s in self._active())
+                kv_used=sum(s.n_past for s in self._active()),
+                slots=[inference_pb2.SlotState(slot_id=s.id, request_id=s.request_id, n_past=s.n_past,
+                       prompt_tokens=s.prompt_tokens, tokens_generated=s.generated) for s in self._active()],
+                waiting_ids=[p.request_id for p in self.waiting],
+                batch_open=self._batch_open,
             )
         )
 

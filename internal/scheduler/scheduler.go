@@ -12,6 +12,7 @@ import (
 	"time"
 
 	inferencepb "github.com/yashp5/inference-engine/gen"
+	"github.com/yashp5/inference-engine/internal/trace"
 	"github.com/yashp5/inference-engine/internal/types"
 )
 
@@ -170,6 +171,7 @@ type Engine struct {
 	mu       sync.Mutex
 	inflight map[string]*inflight // request_id -> accumulator
 	stats    atomic.Pointer[types.EngineStats]
+	tap      *trace.Tap
 }
 
 type inflight struct {
@@ -182,7 +184,7 @@ type inflight struct {
 	done         chan struct{} // closed by take(); stops the watcher
 }
 
-func NewEngine(client inferencepb.InferenceClient, admitCh chan *types.InferRequest, nSlots int) *Engine {
+func NewEngine(client inferencepb.InferenceClient, admitCh chan *types.InferRequest, nSlots int, tap *trace.Tap) *Engine {
 	return &Engine{
 		client:  client,
 		admitCh: admitCh,
@@ -192,6 +194,7 @@ func NewEngine(client inferencepb.InferenceClient, admitCh chan *types.InferRequ
 		sem:      make(chan struct{}, nSlots),
 		mu:       sync.Mutex{},
 		inflight: make(map[string]*inflight),
+		tap:      tap,
 	}
 }
 
@@ -270,6 +273,9 @@ func (e *Engine) failAll(err error) {
 	for _, f := range pending {
 		<-e.sem
 		f.req.RespCh <- &types.InferResponse{Error: fmt.Errorf("engine stream failed: %w", err)}
+		// The worker will never finish these; without this the viewer keeps
+		// a queued card for each. Slots are cleared by the next session's resync.
+		e.tap.Rejected(f.req.Body.RequestId, "engine stream failed")
 	}
 }
 
@@ -336,6 +342,7 @@ func (e *Engine) sendAdmit(ctx context.Context, stream inferencepb.Inference_Eng
 	// The dispatcher checks this at pop time, but there is a window between
 	// there and here. Don't burn a slot on a request nobody is waiting for.
 	if req.Ctx.Err() != nil {
+		e.tap.Rejected(req.Body.RequestId, "client gone")
 		return true
 	}
 
@@ -345,6 +352,7 @@ func (e *Engine) sendAdmit(ctx context.Context, stream inferencepb.Inference_Eng
 	select {
 	case e.sem <- struct{}{}:
 	case <-ctx.Done():
+		e.tap.Rejected(req.Body.RequestId, "engine stream closed")
 		req.RespCh <- &types.InferResponse{Error: errors.New("engine stream closed")}
 		return false
 	}
@@ -368,6 +376,7 @@ func (e *Engine) sendAdmit(ctx context.Context, stream inferencepb.Inference_Eng
 	if err != nil {
 		// It never reached the worker, so no event will ever come back for it.
 		// Routed through take so the cancel watcher is stopped as well.
+		e.tap.Rejected(req.Body.RequestId, "engine stream closed")
 		if f, ok := e.take(req.Body.RequestId); ok {
 			e.respond(f, &types.InferResponse{Error: err})
 		}
@@ -407,6 +416,8 @@ func (e *Engine) session(ctx context.Context) error {
 			e.failAll(err)
 			return err
 		}
+		// Before the switch, so the trace keeps the worker's event order.
+		e.tap.Engine(ev)
 		switch p := ev.Payload.(type) {
 		case *inferencepb.EngineEvent_Admitted:
 			if f, ok := e.lookup(p.Admitted.RequestId); ok {
@@ -468,6 +479,8 @@ func (e *Engine) session(ctx context.Context) error {
 				KVUsed:        int(st.KvUsed),
 				ObservedAt:    time.Now(),
 			})
+		case *inferencepb.EngineEvent_Info:
+			log.Printf("engine: session policy=%s slots=%d", p.Info.Policy, p.Info.NSlots)
 		}
 	}
 }

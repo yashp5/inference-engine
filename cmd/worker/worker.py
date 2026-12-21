@@ -38,7 +38,7 @@ log = logging.getLogger("worker")
 
 PORT: str = os.getenv("WORKER_PORT", "50051")
 MAX_WORKERS: int = int(os.getenv("WORKER_MAX_THREADS", "4"))
-MODEL_PATH: str = os.getenv("MODEL_PATH", "/Users/yash/build/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf")
+MODEL_PATH: str = os.getenv("MODEL_PATH", os.path.expanduser("~/build/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf"))
 
 def _validate_request(
     request: inference_pb2.GenerateRequest, context: grpc.ServicerContext

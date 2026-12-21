@@ -27,18 +27,20 @@ type Handler struct {
 	// deadline on req.Ctx. Keeping them separate matters: req.Ctx.Done() is what
 	// triggers a Cancel to the worker, so putting the (short) queue timeout there
 	// would abort healthy generations mid-stream.
-	queueTimeout   time.Duration
-	requestTimeout time.Duration
-	agingInterval  time.Duration
+	queueTimeout    time.Duration
+	requestTimeout  time.Duration
+	agingInterval   time.Duration
+	traceCORSOrigin string
 }
 
-func NewHandler(r RateLimiter, reg *registry.Registry, queueTimeout time.Duration, requestTimeout time.Duration, agingInterval time.Duration) *Handler {
+func NewHandler(r RateLimiter, reg *registry.Registry, queueTimeout time.Duration, requestTimeout time.Duration, agingInterval time.Duration, traceCORSOrigin string) *Handler {
 	return &Handler{
-		reg:            reg,
-		rateLimiter:    r,
-		queueTimeout:   queueTimeout,
-		requestTimeout: requestTimeout,
-		agingInterval:  agingInterval,
+		reg:             reg,
+		rateLimiter:     r,
+		queueTimeout:    queueTimeout,
+		requestTimeout:  requestTimeout,
+		agingInterval:   agingInterval,
+		traceCORSOrigin: traceCORSOrigin,
 	}
 }
 
@@ -158,9 +160,12 @@ func (h *Handler) Completions(w http.ResponseWriter, r *http.Request) {
 		ReceivedAt:    receivedAt,
 	}
 	req.EnqueuedAt = time.Now()
+	tap := lease.Pipeline.Tap()
+	tap.Arrived(reqBody.RequestId, reqBody.MaxTokens, int(priority))
 	err = lease.Pipeline.Submit(req)
 	if errors.Is(err, queue.ErrQueueFull) {
 		w.Header().Set("Retry-After", "1")
+		tap.Rejected(reqBody.RequestId, "queue full")
 		writeJSON(w, http.StatusTooManyRequests, types.ErrorResponse{RequestId: requestId, Error: "queue full"})
 		return
 	}
@@ -182,5 +187,57 @@ func (h *Handler) Completions(w http.ResponseWriter, r *http.Request) {
 		resp.Body.Model = lease.Model
 		resp.Body.TotalTimeMs = int(time.Since(req.ReceivedAt).Milliseconds())
 		writeJSON(w, http.StatusOK, resp.Body)
+	}
+}
+
+func (h *Handler) Trace(w http.ResponseWriter, r *http.Request) {
+	if h.traceCORSOrigin != "" {
+		w.Header().Set("Access-Control-Allow-Origin", h.traceCORSOrigin)
+	}
+	tap, err := h.reg.Tap(r.URL.Query().Get("model"))
+	switch {
+	case errors.Is(err, registry.ErrUnknownModel):
+		writeJSON(w, http.StatusNotFound, types.ErrorResponse{Error: "unknown model"})
+		return
+	case err != nil:
+		writeJSON(w, http.StatusNotFound, types.ErrorResponse{Error: "tracing is off for this model (needs -trace and continuous batching)"})
+		return
+	}
+	flusher, ok := w.(http.Flusher)
+	if !ok {
+		writeJSON(w, http.StatusInternalServerError, types.ErrorResponse{Error: "streaming unsupported"})
+		return
+	}
+	w.Header().Set("Content-Type", "text/event-stream")
+	w.Header().Set("Cache-Control", "no-cache")
+	w.Header().Set("X-Accel-Buffering", "no")
+
+	sub, header := tap.Subscribe()
+	defer sub.Close()
+	if header != nil {
+		fmt.Fprintf(w, "data: %s\n\n", header) // always first: the viewer starts from it
+	}
+	flusher.Flush()
+
+	ping := time.NewTicker(15 * time.Second) // keeps proxies and idle timeouts away
+	defer ping.Stop()
+	for {
+		select {
+		case <-r.Context().Done():
+			return
+		case line, ok := <-sub.C:
+			if !ok {
+				return // tap closed (shutdown)
+			}
+			fmt.Fprintf(w, "data: %s\n\n", line)
+			// drain what's queued, then flush once: ~20 steps/s × ~10 events
+			for n := len(sub.C); n > 0; n-- {
+				fmt.Fprintf(w, "data: %s\n\n", <-sub.C)
+			}
+			flusher.Flush()
+		case <-ping.C:
+			io.WriteString(w, ": ping\n\n")
+			flusher.Flush()
+		}
 	}
 }

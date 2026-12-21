@@ -10,28 +10,30 @@ import (
 	"github.com/yashp5/inference-engine/internal/dispatcher"
 	"github.com/yashp5/inference-engine/internal/queue"
 	"github.com/yashp5/inference-engine/internal/scheduler"
+	"github.com/yashp5/inference-engine/internal/trace"
 	"github.com/yashp5/inference-engine/internal/types"
 )
 
 type Pipeline struct {
 	pq          *queue.PriorityQueue
 	engineStats func() *types.EngineStats
+	tap         *trace.Tap
 	cancel      context.CancelFunc
 }
 
-func New(ctx context.Context, inferClient inferencepb.InferenceClient, cfg config.PipelineConfig) *Pipeline {
+func New(ctx context.Context, inferClient inferencepb.InferenceClient, cfg config.PipelineConfig, tap *trace.Tap) *Pipeline {
 	ctx, cancel := context.WithCancel(ctx)
 
 	pq := queue.NewPriorityQueue(cfg.MaxQueueDepth, cfg.QueueTimeout)
 	reqCh := make(chan *types.InferRequest)
-	dispatcher.NewDispatcher(pq, reqCh).Start(ctx)
+	dispatcher.NewDispatcher(pq, reqCh, tap).Start(ctx)
 
 	// nil in static mode: only the engine stream produces step stats
 	var engineStats func() *types.EngineStats
 	if cfg.ContinuousBatching {
 		// The dispatcher feeds the engine directly. Batching now happens inside
 		// the worker's step loop, so a Batcher here would be pure added latency.
-		engine := scheduler.NewEngine(inferClient, reqCh, cfg.EngineSlots)
+		engine := scheduler.NewEngine(inferClient, reqCh, cfg.EngineSlots, tap)
 		engine.Start(ctx)
 		engineStats = engine.Stats
 		log.Printf("scheduler: continuous batching, engineSlots=%d", cfg.EngineSlots)
@@ -46,6 +48,7 @@ func New(ctx context.Context, inferClient inferencepb.InferenceClient, cfg confi
 	return &Pipeline{
 		pq:          pq,
 		engineStats: engineStats,
+		tap:         tap,
 		cancel:      cancel,
 	}
 }
@@ -68,4 +71,8 @@ func (p *Pipeline) EngineStats() *types.EngineStats {
 
 func (p *Pipeline) Close() {
 	p.cancel()
+}
+
+func (p *Pipeline) Tap() *trace.Tap {
+	return p.tap
 }

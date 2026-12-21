@@ -5,7 +5,7 @@ GEN_DIR          = gen
 PYTHON_GEN_DIR   = cmd/worker
 SERVER_BIN       = $(BINARY_DIR)/server
 PYTHON           = python3.14
-WORKER_PY ?= venv/bin/python
+WORKER_PY ?= venv/bin/python3.14
 
 # Automatically picks up every .proto file in proto/ —
 # no need to manually list them when you add new ones

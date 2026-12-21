@@ -3,9 +3,12 @@ package registry
 import (
 	"context"
 	"errors"
+	"fmt"
+	"strings"
 
 	"github.com/yashp5/inference-engine/internal/config"
 	"github.com/yashp5/inference-engine/internal/pipeline"
+	"github.com/yashp5/inference-engine/internal/trace"
 	"github.com/yashp5/inference-engine/internal/types"
 	"github.com/yashp5/inference-engine/internal/worker"
 	"google.golang.org/grpc"
@@ -14,12 +17,14 @@ import (
 
 var (
 	ErrUnknownModel = errors.New("unknown model")
+	ErrNoTrace      = errors.New("model has no engine trace")
 )
 
 type entry struct {
 	spec     ModelSpec
 	conn     *grpc.ClientConn
 	pipeline *pipeline.Pipeline
+	tap      *trace.Tap
 }
 
 // Registry maps model names to their worker connection and pipeline. In this
@@ -42,8 +47,29 @@ func New(ctx context.Context, catalog []ModelSpec, cfg *config.Config) (*Registr
 			return nil, err
 		}
 		conn.Connect()
-		p := pipeline.New(ctx, inferClient, model.PipelineConfig(cfg))
-		r.models[model.Name] = &entry{model, conn, p}
+		var t *trace.Tap
+		if (cfg.Trace || cfg.TraceFile != "") && model.ContinuousBatching {
+			t = trace.New(trace.Options{Model: model.Name, Text: cfg.TraceText, Workload: cfg.TraceWorkload})
+			if cfg.TraceFile != "" {
+				path := strings.ReplaceAll(cfg.TraceFile, "{model}", model.Name)
+				if len(catalog) > 1 && path == cfg.TraceFile {
+					// this model is not in r.models yet
+					conn.Close()
+					t.Close()
+					r.Close()
+					return nil, errors.New("-traceFile needs {model} when the catalog has several models")
+				}
+				if err := t.WriteFile(path); err != nil {
+					// this model is not in r.models yet
+					conn.Close()
+					t.Close()
+					r.Close()
+					return nil, fmt.Errorf("trace file: %w", err)
+				}
+			}
+		}
+		p := pipeline.New(ctx, inferClient, model.PipelineConfig(cfg), t)
+		r.models[model.Name] = &entry{model, conn, p, t}
 	}
 	if _, ok := r.models[r.defaultModel]; !ok {
 		r.Close()
@@ -54,6 +80,7 @@ func New(ctx context.Context, catalog []ModelSpec, cfg *config.Config) (*Registr
 
 func (r *Registry) Close() {
 	for _, e := range r.models {
+		e.tap.Close()
 		e.pipeline.Close()
 		e.conn.Close()
 	}
@@ -110,4 +137,21 @@ func (r *Registry) Stats() map[string]types.ModelStats {
 		}
 	}
 	return stats
+}
+
+func (r *Registry) Tap(name string) (*trace.Tap, error) {
+	e, ok := r.models[r.Resolve(name)]
+	if !ok {
+		return nil, ErrUnknownModel
+	}
+	if e.tap == nil {
+		return nil, ErrNoTrace
+	}
+	return e.tap, nil
+}
+
+func (r *Registry) CloseTaps() {
+	for _, e := range r.models {
+		e.tap.Close()
+	}
 }

@@ -25,6 +25,11 @@ type Config struct {
 	RateLimitWindow        time.Duration
 	RateLimitBucketTTL     time.Duration
 	RateLimitSweepInterval time.Duration
+	Trace                  bool   // -trace
+	TraceText              bool   // -traceText
+	TraceFile              string // -traceFile; "{model}" is replaced per model
+	TraceCORSOrigin        string // -traceCORSOrigin
+	TraceWorkload          string // -traceWorkload, e.g. "loadtest c=8 mix=16:0.8,256:0.2"
 }
 
 type PipelineConfig struct {
@@ -58,6 +63,11 @@ func Load() *Config {
 	rateLimitWindow := flag.Duration("rateLimitWindow", time.Second, "rate limiter window")
 	rateLimitBucketTTL := flag.Duration("rateLimitBucketTTL", 5*time.Minute, "rate limiter bucket TTL")
 	rateLimitSweepInterval := flag.Duration("rateLimitSweepInterval", 1*time.Minute, "rate limiter sweep interval")
+	trace := flag.Bool("trace", false, "serve GET /v1/engine/trace (continuous-batching models)")
+	traceText := flag.Bool("traceText", false, "include token text in traces")
+	traceFile := flag.String("traceFile", "", "also write each model's trace as JSONL; use {model} with several models")
+	traceCORSOrigin := flag.String("traceCORSOrigin", "", "Access-Control-Allow-Origin for the trace endpoint")
+	traceWorkload := flag.String("traceWorkload", "", "label written to the trace header")
 	flag.Parse()
 
 	return &Config{
@@ -80,5 +90,10 @@ func Load() *Config {
 		RateLimitWindow:        *rateLimitWindow,
 		RateLimitBucketTTL:     *rateLimitBucketTTL,
 		RateLimitSweepInterval: *rateLimitSweepInterval,
+		Trace:                  *trace,
+		TraceText:              *traceText,
+		TraceFile:              *traceFile,
+		TraceCORSOrigin:        *traceCORSOrigin,
+		TraceWorkload:          *traceWorkload,
 	}
 }

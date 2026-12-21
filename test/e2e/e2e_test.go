@@ -1,6 +1,7 @@
 package e2e
 
 import (
+	"bufio"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -16,6 +17,9 @@ import (
 	"syscall"
 	"testing"
 	"time"
+
+	inferencepb "github.com/yashp5/inference-engine/gen"
+	"google.golang.org/protobuf/encoding/protojson"
 )
 
 const engineSlots = 2
@@ -65,6 +69,7 @@ func run(m *testing.M) int {
 		"-httpAddr", fmt.Sprintf("127.0.0.1:%d", httpPort),
 		"-workerAddr", fmt.Sprintf("127.0.0.1:%d", workerPort),
 		"-continuousBatching",
+		"-trace",
 		"-engineSlots", strconv.Itoa(engineSlots),
 		"-requestTimeout", "60s",
 		"-queueTimeout", "30s",
@@ -98,7 +103,7 @@ func run(m *testing.M) int {
 func startWorker() error {
 	python := os.Getenv("WORKER_PYTHON")
 	if python == "" {
-		python = filepath.Join(root, "cmd/worker/venv/bin/python")
+		python = filepath.Join(root, "cmd/worker/venv/bin/python3.14")
 	}
 	f, err := os.OpenFile(filepath.Join(logDir, "worker.log"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
 	if err != nil {
@@ -312,5 +317,68 @@ func TestWorkerCrashAndReconnect(t *testing.T) {
 		if code != http.StatusOK {
 			t.Errorf("request %d after reconnect: status %d", i, code)
 		}
+	}
+}
+
+func TestTraceStream(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, baseURL+"/v1/engine/trace", nil)
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	if ct := resp.Header.Get("Content-Type"); ct != "text/event-stream" {
+		t.Fatalf("content type %q", ct)
+	}
+
+	events := make(chan *inferencepb.TraceEvent, 4096)
+	go func() {
+		defer close(events)
+		sc := bufio.NewScanner(resp.Body)
+		sc.Buffer(make([]byte, 1<<20), 1<<20)
+		for sc.Scan() {
+			data, ok := strings.CutPrefix(sc.Text(), "data: ")
+			if !ok {
+				continue // blank separators and ": ping"
+			}
+			ev := &inferencepb.TraceEvent{}
+			if protojson.Unmarshal([]byte(data), ev) == nil {
+				events <- ev
+			}
+		}
+	}()
+
+	first := <-events
+	if h := first.GetHeader(); h == nil || h.NSlots != engineSlots || h.Policy == "" {
+		t.Fatalf("first event is not a header: %v", first)
+	}
+
+	go complete(ctx, short)
+	var arrived, admitted, snapshot, finished bool
+	var id string
+	for ev := range events {
+		switch {
+		case ev.GetGateway().GetArrived() != nil:
+			arrived, id = true, ev.GetGateway().GetArrived().RequestId
+		case ev.GetEngine().GetAdmitted() != nil:
+			a := ev.GetEngine().GetAdmitted()
+			admitted = a.RequestId == id && a.PromptTokens > 0
+		case ev.GetEngine().GetStats() != nil:
+			for _, s := range ev.GetEngine().GetStats().Slots {
+				if s.RequestId == id && s.NPast == s.PromptTokens+s.TokensGenerated-1 {
+					snapshot = true
+				}
+			}
+		case ev.GetEngine().GetFinished() != nil:
+			finished = ev.GetEngine().GetFinished().RequestId == id
+		}
+		if finished {
+			break
+		}
+	}
+	if !arrived || !admitted || !snapshot || !finished {
+		t.Fatalf("arrived=%t admitted=%t snapshot=%t finished=%t", arrived, admitted, snapshot, finished)
 	}
 }

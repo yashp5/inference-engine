@@ -43,10 +43,12 @@ func main() {
 		log.Printf("model %q: worker=%s continuous=%t", m.Name, m.WorkerAddr, m.ContinuousBatching)
 	}
 
-	h := api.NewHandler(r, reg, cfg.QueueTimeout, cfg.RequestTimeout, cfg.AgingInterval)
+	h := api.NewHandler(r, reg, cfg.QueueTimeout, cfg.RequestTimeout, cfg.AgingInterval, cfg.TraceCORSOrigin)
 	mux := api.NewMux(h)
 
 	srv := &http.Server{Addr: cfg.HTTPAddr, Handler: mux}
+	// Trace streams never end on their own; close them so Shutdown can finish.
+	srv.RegisterOnShutdown(reg.CloseTaps)
 	go srv.ListenAndServe()
 
 	quit := make(chan os.Signal, 1)
