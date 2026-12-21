@@ -8,6 +8,7 @@ import type { LoadedTrace } from "../trace/load";
 import type { TrackScene } from "./draw/drawGrid";
 import { hueToken, reasonStyle } from "./reasons";
 import Track from "./Track";
+import { requestLabel } from "../model/labels";
 
 interface SlotRowsProps {
   trace: LoadedTrace;
@@ -82,7 +83,7 @@ function Label({ trace, request, justAdmitted, finished, next }: {
       <div className="slot-label">
         <div className="slot-line">
           <motion.span layoutId={request.requestId} layout="position" className="req">
-            {request.requestId}
+            {requestLabel(trace, request.requestId)}
           </motion.span>
           {justAdmitted ? (
             <strong>· prefill {request.promptTokens}</strong>
@@ -103,7 +104,7 @@ function Label({ trace, request, justAdmitted, finished, next }: {
       {finished && reason && (
         <div className="slot-line">
           <strong>
-            {finished.request.requestId} · <span style={{ color: reason.color }}>{reason.icon}</span>{" "}
+            {requestLabel(trace, finished.request.requestId)} · <span style={{ color: reason.color }}>{reason.icon}</span>{" "}
             {finished.evicted ? "evicted" : reason.label}
           </strong>
           {finished.evicted && <span className="quiet">· KV full, slot freed</span>}

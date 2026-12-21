@@ -193,3 +193,18 @@ func buildWorkload(mix []mixEntry, n int, seed uint64) []int {
 	}
 	return out
 }
+
+// promptWords are one TinyLlama token each, so makePrompt(n) is n prompt
+// tokens counting BOS ("Once upon a time" is 4 + BOS). Other tokenizers land
+// close, not exact; the trace's Admitted.prompt_tokens has the real count.
+var promptWords = strings.Fields("the cat sat on the mat and the dog ran to the park")
+
+func makePrompt(tokens int) string {
+	var b strings.Builder
+	b.WriteString("Once upon a time")
+	for i := range max(tokens-5, 0) {
+		b.WriteByte(' ')
+		b.WriteString(promptWords[i%len(promptWords)])
+	}
+	return b.String()
+}

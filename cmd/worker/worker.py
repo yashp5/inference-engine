@@ -223,7 +223,8 @@ class InferenceServicer(inference_pb2_grpc.InferenceServicer):
                     self._engine = None
 
 def serve() -> None:
-    parser = argparse.ArgumentParser(description="Inference worker")
+    # allow_abbrev=False: a stale "--mode" once matched "--model-path" as a prefix
+    parser = argparse.ArgumentParser(description="Inference worker", allow_abbrev=False)
     _ = parser.add_argument("--model-path", default=MODEL_PATH, help="Path to GGUF model")
     _ = parser.add_argument("--port", default=PORT, help="Port to listen on")
     _ = parser.add_argument("--llm-n-ctx",type=int, default=512, help="context window for the unary/streaming Llama instance only")

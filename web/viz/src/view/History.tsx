@@ -8,6 +8,7 @@ import type { AxisMode, HistoryAxis, HistoryHit } from "./draw/drawHistory";
 import { paint } from "./draw/shapes";
 import { onThemeChange, tokenColor } from "./draw/theme";
 import { formatMs, hueToken, reasonStyle } from "./reasons";
+import { requestLabel } from "../model/labels";
 
 function axisX(axis: HistoryAxis, width: number, position: number): number {
   return ((axis.at(position) - axis.lo) / (axis.hi - axis.lo)) * width;
@@ -19,7 +20,7 @@ function Tooltip({ trace, hit }: { trace: LoadedTrace; hit: HistoryHit }) {
     const reason = span.reason !== undefined ? reasonStyle(span.reason) : undefined;
     return (
       <>
-        <strong>{span.requestId}</strong> · slot {span.slotId}
+        <strong>{requestLabel(trace, span.requestId)}</strong> · slot {span.slotId}
         <div className="quiet">
           steps {span.admitStep + 1}–{span.finishStep !== undefined ? span.finishStep + 1 : "end"}
           {reason && (

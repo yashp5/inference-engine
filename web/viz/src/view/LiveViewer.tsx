@@ -3,7 +3,7 @@ import { ReplayCursor } from "../model/cursor";
 import { useClock, usePlaybackValue, useReplayState } from "../playback/hooks";
 import { createPlayback } from "../playback/store";
 import type { LivePlayback, Playback } from "../playback/store";
-import { syncToClock } from "../playback/sync";
+import { resumeAfterIdle, syncToClock } from "../playback/sync";
 import { connectLive, liveUrl } from "../sources/live";
 import type { LiveStatus, LiveTrace } from "../sources/live";
 import type { CatalogEntry, LoadedTrace } from "../trace/load";
@@ -12,8 +12,12 @@ import { useKeyboard } from "./keys";
 import { REAL_TIME_SPEEDS } from "./speeds";
 import { ReplayBody } from "./Viewer";
 
-/** Live playback starts slow enough to follow single steps. */
-export const LIVE_SPEED = 0.1;
+/**
+ * Live playback runs at real time: trace time never outruns the wall clock
+ * (idle stretches are only ever cut), so 1× stays at the newest step however
+ * busy the engine is. Slower speeds fall behind; "jump to live" restores 1×.
+ */
+export const LIVE_SPEED = 1;
 /** The history strip shows this much trace time around the playhead. */
 const WINDOW_US = 60_000_000;
 /** It moves in jumps of this, so it does not redraw every frame. */
@@ -37,8 +41,8 @@ interface Received {
 
 /**
  * A model's engine as it runs, from the Go trace tap. Steps play from a
- * buffer at a chosen speed on trace time, so at 0.1× the view falls behind
- * the engine; "jump to live" catches up.
+ * buffer at a chosen speed on trace time: at 1× the view keeps up, at 0.1×
+ * it falls behind the engine; "jump to live" catches up.
  */
 function LiveViewer({ origin, model, catalog, onSelectTrace, onCompare }: LiveViewerProps) {
   const [status, setStatus] = useState<LiveStatus>({ kind: "connecting" });
@@ -54,7 +58,11 @@ function LiveViewer({ origin, model, catalog, onSelectTrace, onCompare }: LiveVi
       model,
       (trace: LoadedTrace, live: LiveTrace) => {
         const head = Math.ceil(trace.clock.end.at(-1) ?? 0);
+        const before = master.getSnapshot();
+        const held = started.current && before.playing && before.position >= before.length;
         master.setLength(head);
+        const resume = resumeAfterIdle(trace.clock, before.position, held);
+        if (resume !== undefined) master.seek(resume);
         if (!started.current) {
           // open at the newest step, playing
           started.current = true;
@@ -115,6 +123,7 @@ function LiveBody({ received, status, master, origin, catalog, onSelectTrace, on
   const jumpToLive = useMemo(
     () => () => {
       master.seek(master.getSnapshot().length);
+      master.setSpeed(LIVE_SPEED * 1_000_000); // slower would fall behind again
       master.play();
     },
     [master],

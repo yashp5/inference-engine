@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import type { ReplayState } from "../model/state";
 import type { LoadedTrace } from "../trace/load";
 import { formatMs, reasonStyle } from "./reasons";
+import { requestLabel } from "../model/labels";
 
 interface CompletedListProps {
   trace: LoadedTrace;
@@ -34,7 +35,7 @@ function CompletedList({ trace, state }: CompletedListProps) {
               <motion.li key={done.requestId} layoutId={done.requestId} layout="position" className="done">
                 <span className="dot" style={{ background: reason.color }} aria-hidden />
                 <span>
-                  {done.requestId} · {reason.icon} {reason.label}
+                  {requestLabel(trace, done.requestId)} · {reason.icon} {reason.label}
                 </span>
                 <span className="done-meta quiet">
                   {firstToken !== undefined && `TTFT ${formatMs(firstToken)} · `}

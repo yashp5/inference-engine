@@ -7,6 +7,7 @@ import { Timeline } from "../model/timeline";
 import type { LoadedTrace } from "../trace/load";
 import { parseTraceLine } from "../trace/parse";
 import type { ReplayEvent, StepGroup, TraceHeader } from "../trace/schema";
+import { RequestLabeler } from "../model/labels";
 
 /**
  * Live mode: events from the Go trace tap's server-sent event stream
@@ -67,6 +68,7 @@ export class LiveTrace {
   private timeline?: Timeline;
   private spans = new SpanBuilder();
   private hues = new HueAssigner();
+  private labels = new RequestLabeler();
   private clock: StepClock = { start: [], end: [] };
   private maxTokens = new Map<string, number>();
   private peaks = { batchTokens: 0, stepTimeUs: 0 };
@@ -148,6 +150,7 @@ export class LiveTrace {
       timeline,
       spans,
       hues: this.hues.hues,
+      labels: this.labels.labels,
       maxTokens: this.maxTokens,
       clock,
       peaks: { ...this.peaks },
@@ -163,6 +166,7 @@ export class LiveTrace {
     this.groups.push(group);
     this.spans.add(group, index);
     this.hues.add(group);
+    this.labels.add(group);
     appendStepClock(this.clock, group);
     this.peaks.batchTokens = Math.max(this.peaks.batchTokens, group.stats?.batchTokens ?? 0);
     this.peaks.stepTimeUs = Math.max(this.peaks.stepTimeUs, group.stats?.stepTimeUs ?? 0);
@@ -213,6 +217,7 @@ export class LiveTrace {
     this.groups = [];
     this.spans = new SpanBuilder();
     this.hues = new HueAssigner();
+    this.labels = new RequestLabeler();
     this.clock = { start: [], end: [] };
     this.maxTokens = new Map();
     this.peaks = { batchTokens: 0, stepTimeUs: 0 };

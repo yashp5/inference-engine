@@ -232,11 +232,21 @@ func (b *Benchmark) Run() (*Report, []reqRecord) {
 					return
 				}
 				idx := int(n - 1)
+				// Cycle through different prompt lengths deterministically by request index.
+				prompts := [...]string{
+					"Hello!",
+					"Once upon a time, in a quiet village,",
+					"Explain why the sky appears blue during the day and turns orange or red around sunset.",
+					"A traveler arrives in a coastal town just before a storm. The harbor is empty, the shops are closing, and a light is flashing from an abandoned lighthouse. Write the opening of a mystery story describing what the traveler sees and what they decide to do next.",
+					"Design a community garden for a neighborhood with limited space and a modest budget. The available site is a rectangular lot between two apartment buildings, with direct sunlight in the morning and partial shade in the afternoon. Residents want to grow vegetables, herbs, and flowers, and some participants have never gardened before. Describe how you would arrange the planting beds, choose suitable plants, organize watering and composting, and make the space accessible to people of different ages and abilities. Include a simple plan for sharing responsibilities and distributing the harvest fairly throughout the growing season.",
+					"A small public library wants to expand its services without increasing its annual operating budget. It serves a diverse neighborhood that includes families with young children, teenagers, older adults, recent immigrants, and people who do not have reliable internet access at home. The building has a main reading room, a small meeting room, several public computers, and an outdoor courtyard that is rarely used. Staff members have suggested starting homework clubs, offering basic computer classes, organizing language exchanges, lending tools and household equipment, and hosting local history events. However, each proposal requires staff time, storage space, or support from volunteers. Develop a practical twelve-month plan that prioritizes a manageable selection of these ideas. Explain how the library could gather input from residents, identify potential partners, recruit and train volunteers, schedule activities without disrupting existing services, and measure whether the changes are useful. Discuss likely obstacles, including accessibility needs, inconsistent volunteer availability, and competing demands for the meeting room. Finish by describing how staff should review the results and decide which programs to continue, modify, or stop after the first year.",
+				}
 				payload := &types.CompletionsRequest{
-					Prompt:      "Once upon a time",
+					Prompt:      prompts[idx%len(prompts)],
 					MaxTokens:   b.workload[idx],
 					Temperature: 0.7,
 				}
+
 				body, err := json.Marshal(payload)
 				if err != nil {
 					b.errch <- err

@@ -90,10 +90,14 @@ export function checkStepInvariants(
       }
     });
   }
+  // Membership, not order: the Go tap publishes Arrived before the request
+  // enters the priority queue, so concurrent arrivals (and priorities) can
+  // reach the engine in another order. splitWaiting shows the engine's.
   if (stats.waitingIds.length > 0) {
-    const queued = next.waiting.slice(0, stats.waitingIds.length);
-    if (queued.join() !== stats.waitingIds.join()) {
-      errors.push(`${at}: queue head replay=[${queued.join(", ")}], engine=[${stats.waitingIds.join(", ")}]`);
+    const waiting = new Set(next.waiting);
+    const unknown = stats.waitingIds.filter((id) => !waiting.has(id));
+    if (unknown.length > 0 || new Set(stats.waitingIds).size !== stats.waitingIds.length) {
+      errors.push(`${at}: engine queue [${stats.waitingIds.join(", ")}] is not a set of waiting arrivals (unknown: ${unknown.join(", ") || "none"})`);
     }
   }
   // Arrivals the engine has not drained yet are in next.waiting but not in

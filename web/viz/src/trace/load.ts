@@ -8,6 +8,7 @@ import type { Timeline } from '../model/timeline'
 import { groupSteps } from './group'
 import { parseTrace } from './parse'
 import type { ReplayEvent, TraceHeader } from './schema'
+import { assignLabels } from '../model/labels'
 
 export interface CatalogEntry {
   policy: TraceHeader['policy']
@@ -22,6 +23,8 @@ export interface LoadedTrace {
   spans: RequestSpan[]
   /** Hue index per request id; see model/colors. */
   hues: Map<string, number>
+  /** Display name per request id (R1, R2… for UUIDs); see model/labels. */
+  labels: Map<string, string>
   /** Requested max_tokens per request id, from gateway arrivals. */
   maxTokens: Map<string, number>
   /** When each step ran, for the wall-clock axis. */
@@ -54,6 +57,7 @@ export function buildTraceFromEvents(header: TraceHeader, events: readonly Repla
     clock,
     metrics: traceMetrics({ stats: i => groups[i]?.stats, clock, spans, nSlots: header.nSlots }),
     hues: assignHues(groups),
+    labels: assignLabels(groups),
     maxTokens: new Map(
       events.flatMap(e => (e.kind === 'arrival' ? [[e.requestId, e.maxTokens] as const] : [])),
     ),

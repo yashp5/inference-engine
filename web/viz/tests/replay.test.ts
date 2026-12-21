@@ -22,9 +22,10 @@ const catalog: { policy: string; file: string }[] = JSON.parse(
 );
 
 const traceUrls = [
-  ...["continuous-mixed-c8.jsonl", "static-mixed-c8.jsonl"].map(
-    file => new URL(file, fixtureDirectory),
-  ),
+  // recorder-py traces plus go-*.jsonl recorded through the Go tap (-traceFile)
+  ...readdirSync(fixtureDirectory)
+    .filter(file => file.endsWith(".jsonl"))
+    .map(file => new URL(file, fixtureDirectory)),
   ...readdirSync(edgeDirectory)
     .filter(file => file.endsWith(".jsonl"))
     .map(file => new URL(file, edgeDirectory)),

@@ -70,10 +70,10 @@ run:
 # ── run-worker ─────────────────────────────────────────────────────────────────
 # Runs the Python gRPC worker.
 # Override the interpreter if needed:
-#   make run-worker PYTHON=python3.12
+#   make run-worker WORKER_PY=../../venv/bin/python
 .PHONY: run-worker
 run-worker:
-	$(PYTHON) cmd/worker/worker.py --mode stream
+	cd cmd/worker && $(WORKER_PY) worker.py
 
 BENCH_MIX   ?= 16:0.8,256:0.2
 BENCH_SWEEP ?= 8,16,32
@@ -130,7 +130,7 @@ help:
 	@echo "Variables:"
 	@echo "  PYTHON        Python interpreter to use (default: python3.14)"
 	@echo "                Example: make generate PYTHON=python3.12"
-	@echo "  WORKER_PY     Python used by the test targets, relative to cmd/worker/"
+	@echo "  WORKER_PY     Python for run-worker and the test targets, relative to cmd/worker/"
 	@echo "                (default: venv/bin/python, i.e. cmd/worker/venv)"
 	@echo "                Example: make test WORKER_PY=../../venv/bin/python"
 	@echo ""

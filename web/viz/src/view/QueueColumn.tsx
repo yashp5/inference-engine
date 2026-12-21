@@ -4,6 +4,7 @@ import type { ReplayState } from "../model/state";
 import { splitWaiting } from "../model/state";
 import type { LoadedTrace } from "../trace/load";
 import { hueVar } from "./reasons";
+import { requestLabel } from "../model/labels";
 
 interface QueueColumnProps {
   trace: LoadedTrace;
@@ -35,7 +36,7 @@ function Card({ trace, requestId, note, inFlight, rolledBack }: {
     >
       <span className="swatch" style={{ background: hueVar(trace.hues.get(requestId)) }} />
       <span>
-        {requestId}
+        {requestLabel(trace, requestId)}
         {note && <span className={rolledBack ? "card-note error" : "card-note"}> · {note}</span>}
       </span>
       {maxTokens !== undefined && <span className="card-meta quiet">max {maxTokens} tokens</span>}

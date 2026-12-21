@@ -1,3 +1,4 @@
+import { LIVE_SPEED } from "../src/view/LiveViewer";
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { liveReplay, rowsBetween } from "../src/dev/liveReplay";
@@ -5,7 +6,7 @@ import type { LiveReplay } from "../src/dev/liveReplay";
 import { kvLength } from "../src/model/state";
 import type { ReplayState } from "../src/model/state";
 import { createPlayback } from "../src/playback/store";
-import { syncToClock } from "../src/playback/sync";
+import { resumeAfterIdle, syncToClock } from "../src/playback/sync";
 import { IDLE_CAP_US, LiveTrace, liveUrl } from "../src/sources/live";
 import { buildTrace } from "../src/trace/load";
 import { parseTrace, parseTraceLine } from "../src/trace/parse";
@@ -222,4 +223,31 @@ describe("live playback", () => {
     master.seek(20);
     expect(steps.getSnapshot().position).toBe(2);
   });
+});
+
+test("live playback at LIVE_SPEED keeps up with a busy engine; 0.1x falls behind", () => {
+  const run = (speed: number) => {
+    const playback = createPlayback(0, speed * 1_000_000, { live: true });
+    playback.play();
+    // a busy engine: trace time grows as fast as the wall clock, 50 ms a frame
+    for (let t = 1; t <= 200; t += 1) {
+      playback.setLength(t * 50_000);
+      playback.advance(0.05);
+    }
+    const { position, length } = playback.getSnapshot();
+    return length - position;
+  };
+  expect(run(LIVE_SPEED)).toBe(0);
+  expect(run(0.1)).toBeGreaterThan(8_000_000); // 10 s of load, 9 s behind
+});
+
+test("a live view waiting through an idle stretch resumes at the first new step", () => {
+  // steps end at 1.00 s and 1.05 s; then 1 s idle (capped), and a step that
+  // ran from 2.04 s to 2.05 s when the benchmark started
+  const clock = { start: [0.95e6, 1.0e6, 2.04e6], end: [1.0e6, 1.05e6, 2.05e6] };
+  expect(resumeAfterIdle(clock, 1.05e6, true)).toBe(2.04e6);
+  // scrolled back, or paused: leave the playhead where the user put it
+  expect(resumeAfterIdle(clock, 1.05e6, false)).toBeUndefined();
+  // mid-step with nothing skipped: no jump
+  expect(resumeAfterIdle(clock, 2.045e6, true)).toBeUndefined();
 });

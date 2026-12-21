@@ -2,15 +2,18 @@ import codecs
 import json
 from re import A
 import warnings
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from google.protobuf.json_format import MessageToDict
 
 import pytest
 from conftest import make_engine
+import engine
 from engine import N_SLOTS, Engine
 
 from helpers import Run, admit, cancel, drive, kind
 import inference_pb2
+import inference_pb2 as pb
 
 MakeEngine = Callable[..., Engine]
 
@@ -202,3 +205,78 @@ def test_policy_continuous(make_engine: MakeEngine):
     assert max(s.active_slots for s in run.stats()) == 2
     assert pos[("finished", "r1")] < pos[("admitted", "r3")] < pos[("finished", "r2")]
     assert not any(s.free_slots >= 1 and s.waiting >= 1 and s.prefill_tokens == 0 for s in run.stats())
+
+# ── KV pressure ──────────────────────────────────────────────────────────────
+# Validation keeps prompt + max_tokens within per_seq_ctx, so llama_decode never
+# runs out of cells on its own. The evict test lifts that limit on a shape no
+# other test uses (make_engine caches engines) and lets a sequence outgrow its
+# share: per_seq_ctx=64 is padded up to 256 cells per sequence.
+
+@contextmanager
+def unchecked_kv(eng: Engine) -> Iterator[Engine]:
+    per_seq_ctx, ignore_eos = eng.per_seq_ctx, eng.ignore_eos
+    eng.per_seq_ctx, eng.ignore_eos = 1 << 20, True
+    try:
+        yield eng
+    finally:
+        eng.per_seq_ctx, eng.ignore_eos = per_seq_ctx, ignore_eos
+
+def _pressure(run: Run) -> list[tuple[int, pb.KvPressure]]:
+    return [(i, e.kv_pressure) for i, e in enumerate(run.events) if kind(e) == "kv_pressure"]
+
+def test_kv_exhausted_evicts_longest(make_engine: MakeEngine):
+    with unchecked_kv(make_engine(n_slots=2, per_seq_ctx=64, n_batch=64)) as eng:
+        run = drive(eng, [admit("long", PROMPTS["c"], 1000), admit("short", PROMPTS["a"], 8)])
+
+    [(at, kv)] = _pressure(run)
+    assert kv.kind == pb.KvPressure.KIND_EVICT and kv.request_id == "long"
+    finished = run.finished("long")
+    assert finished is not None and finished.reason == pb.FINISH_REASON_ERROR
+    assert kind(run.events[at + 1]) == "finished"  # EVICT names the Finished that follows
+    assert run.finished("short").reason == pb.FINISH_REASON_LENGTH
+    # nothing was computed in the failed step, so it samples no tokens
+    assert not [t for t in run.tokens("long") if t.index >= finished.tokens_generated]
+
+def _fail_prefill(monkeypatch: pytest.MonkeyPatch, n_tokens: int, times: int | None) -> None:
+    """llama_decode returns 1 for batches holding an n_tokens prefill, `times`
+    times (None: always). With per-sequence KV (kv_unified=False) a new
+    request's cells are always free, so a real rollback can't be provoked; a
+    prompt too big for them aborts inside llama.cpp instead of returning 1."""
+    real = engine.llama_cpp.llama_decode
+    left = [times]
+
+    def decode(ctx, batch):
+        if batch.n_tokens >= n_tokens and left[0] != 0:
+            if left[0] is not None:
+                left[0] -= 1
+            return 1
+        return real(ctx, batch)
+
+    monkeypatch.setattr(engine.llama_cpp, "llama_decode", decode)
+
+BIG = "hello " * 40  # its prefill is the only batch this large
+
+def test_kv_rollback_keeps_queue_place(eng: Engine, monkeypatch: pytest.MonkeyPatch):
+    solo = drive(eng, [admit("a", PROMPTS["c"], 12)]).tokens_ids("a")
+    eng.reset()
+    n_big = len(eng.tokenize(BIG))
+    _fail_prefill(monkeypatch, n_big, times=2)
+    run = drive(eng, [admit("a", PROMPTS["c"], 12), admit("big", BIG, 4)])
+
+    rollbacks = [kv for _, kv in _pressure(run)]
+    assert len(rollbacks) == 2
+    assert all(kv.kind == pb.KvPressure.KIND_ROLLBACK and kv.request_id == "big" for kv in rollbacks)
+    assert [a.request_id for a in run.of("admitted")] == ["a", "big"]  # never Admitted until it fit
+    assert run.finished("big").reason == pb.FINISH_REASON_LENGTH
+    assert run.tokens_ids("a") == solo  # failed steps left a's KV untouched
+    # the rollback step reports the prefill it undid (the viewer reads it)
+    assert sum(1 for s in run.stats() if s.prefill_tokens == n_big) == 3
+
+def test_kv_rollback_alone_rejects(eng: Engine, monkeypatch: pytest.MonkeyPatch):
+    # nothing else running can free cells: retrying would spin forever
+    _fail_prefill(monkeypatch, len(eng.tokenize(BIG)), times=None)
+    run = drive(eng, [admit("big", BIG, 4)])
+
+    [(_, kv)] = _pressure(run)
+    assert kv.kind == pb.KvPressure.KIND_ROLLBACK
+    assert "does not fit the KV cache" in run.rejected("big")[0].reason

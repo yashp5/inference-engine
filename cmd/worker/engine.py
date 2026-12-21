@@ -265,9 +265,18 @@ class Engine:
                             kind=inference_pb2.KvPressure.KIND_ROLLBACK,
                             request_id=pending.request_id, slot_id=rolled_back.id))
                     self._retire(rolled_back)
-                    self.waiting.appendleft(pending)  # keep its FIFO place
-                    backoff = True
-                    log.warning("step %d: no KV slot, rolled back admission", self.step)
+                    if not self._active():
+                        # Nothing running can free cells, so a retry fails the
+                        # same way forever. Unreachable today: with per-sequence
+                        # KV (kv_unified=False) a new request's cells are empty
+                        # and validation keeps its prompt within them.
+                        log.error("step %d: prompt %d never fits the KV cache, rejecting",
+                                  self.step, len(pending.tokens))
+                        yield self._ev_rejected(pending.request_id, "prompt does not fit the KV cache")
+                    else:
+                        self.waiting.appendleft(pending)  # keep its FIFO place
+                        backoff = True
+                        log.warning("step %d: no KV slot, rolled back admission", self.step)
                 else:
                     victim = max(self._active(), key=lambda s: s.n_past, default=None)
                     if victim is not None:

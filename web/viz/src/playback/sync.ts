@@ -146,3 +146,16 @@ export function nextStepEnd(clocks: readonly StepClock[], t: number, direction: 
   }
   return best;
 }
+
+/**
+ * Where a live playhead that was waiting at the newest step (`held`, at
+ * trace time `t`) should go when more steps arrive: the start of the first
+ * new step. The view already sat through the idle stretch in real time, so
+ * playing the (capped) gap again would put it behind just as load starts.
+ * Undefined when it was not waiting or nothing was skipped.
+ */
+export function resumeAfterIdle(clock: StepClock, t: number, held: boolean): number | undefined {
+  if (!held) return undefined;
+  const next = clock.start[stepsEndedBy(clock.end, t)];
+  return next !== undefined && next > t ? next : undefined;
+}

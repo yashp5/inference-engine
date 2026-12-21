@@ -2,6 +2,7 @@ import type { StepEffects } from "../model/effects";
 import type { ReplayState } from "../model/state";
 import type { LoadedTrace } from "../trace/load";
 import { formatMs, hueVar } from "./reasons";
+import { requestLabel } from "../model/labels";
 
 const pct = (value: number, max: number) => `${max > 0 ? Math.min((value / max) * 100, 100) : 0}%`;
 
@@ -45,7 +46,7 @@ function StepAnatomy({ trace, state, effects }: { trace: LoadedTrace; state: Rep
       <p className="quiet">
         {prefill > 0 && (
           <>
-            {prefill} prefill{admitted ? ` (${admitted})` : ""}
+            {prefill} prefill{admitted ? ` (${requestLabel(trace, admitted)})` : ""}
             {rollback && <span className="warning"> ✕ rolled back</span>} +{" "}
           </>
         )}
