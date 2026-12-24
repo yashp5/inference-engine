@@ -52,6 +52,20 @@ function setUrl(route: Route) {
   window.history.replaceState(null, "", url);
 }
 
+const REPO_URL = "https://github.com/yashp5/inference-engine";
+
+function Title() {
+  return (
+    <div className="title-row">
+      <h1>Inference engine</h1>
+      <a className="text-button repo-link" href={REPO_URL} target="_blank" rel="noreferrer"
+        title="Source, and how to run the engine for live mode">
+        GitHub ↗
+      </a>
+    </div>
+  );
+}
+
 /** The first static and the first continuous trace, baseline first. */
 function defaultPair(entries: CatalogEntry[]): string[] | undefined {
   const statik = entries.find((e) => e.policy === "static");
@@ -84,7 +98,7 @@ function App() {
   if (route.kind === "live") {
     return (
       <div className="app">
-        <h1>Inference engine</h1>
+        <Title />
         <LiveViewer key={`${route.origin}|${route.model}`} origin={route.origin} model={route.model} {...nav} />
       </div>
     );
@@ -109,7 +123,7 @@ function App() {
 
   return (
     <div className={route.kind === "compare" ? "app wide" : "app"}>
-      <h1>Inference engine</h1>
+      <Title />
       {route.kind === "compare" && compared.status === "ready" ? (
         <Compare key={files!.join("|")} traces={compared.value} {...nav} />
       ) : (

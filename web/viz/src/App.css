@@ -13,6 +13,11 @@ h1 {
   font-weight: 600;
 }
 
+/* Title, with the repository link at the right edge. */
+.title-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.title-row h1 { margin: 0; }
+.repo-link { font-size: 12px; }
+
 h2 {
   margin: 0 0 6px;
   font-size: 14px;
@@ -397,7 +402,7 @@ input:focus-visible { outline: 2px solid var(--hue-0); outline-offset: 2px; }
   max-width: 1680px;
   padding: 20px clamp(24px, 4vw, 72px) 20px;
 }
-.app.wide h1 { margin-bottom: 8px; }
+.app.wide .title-row { margin-bottom: 8px; }
 .compare .header { gap: 6px; padding-bottom: 8px; }
 
 .panes {
