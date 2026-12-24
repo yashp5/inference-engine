@@ -33,6 +33,6 @@ export function useReplayState(
 }
 
 /** Run the clock for as long as the component is mounted. */
-export function useClock(playback: Playback): void {
-  useEffect(() => startClock(playback), [playback]);
+export function useClock(playback: Playback, maxFrameSeconds?: number): void {
+  useEffect(() => startClock(playback, undefined, maxFrameSeconds), [playback, maxFrameSeconds]);
 }

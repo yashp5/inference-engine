@@ -1,7 +1,11 @@
 import type { Playback } from "./store";
 
-/** Longest frame gap to honour; a backgrounded tab should not leap ahead. */
-const MAX_FRAME_SECONDS = 0.1;
+/**
+ * Longest frame gap to honour in a recorded trace: a backgrounded tab should
+ * not leap ahead. Live playback passes Infinity: it must follow real time,
+ * and a slow frame under load would otherwise put it behind the engine.
+ */
+export const MAX_FRAME_SECONDS = 0.1;
 
 export interface FrameScheduler {
   request(callback: (timeMs: number) => void): number;
@@ -21,6 +25,7 @@ export const browserFrames: FrameScheduler = {
 export function startClock(
   playback: Playback,
   frames: FrameScheduler = browserFrames,
+  maxFrameSeconds = MAX_FRAME_SECONDS,
 ): () => void {
   let last: number | undefined;
   let handle = 0;
@@ -29,7 +34,7 @@ export function startClock(
   const tick = (timeMs: number) => {
     if (stopped) return;
     if (last !== undefined) {
-      const seconds = Math.min((timeMs - last) / 1000, MAX_FRAME_SECONDS);
+      const seconds = Math.min((timeMs - last) / 1000, maxFrameSeconds);
       playback.advance(seconds);
     }
     last = timeMs;

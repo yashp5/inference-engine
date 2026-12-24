@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -11,6 +12,7 @@ import (
 
 	"github.com/yashp5/inference-engine/internal/api"
 	"github.com/yashp5/inference-engine/internal/config"
+	"github.com/yashp5/inference-engine/internal/loadgen"
 	"github.com/yashp5/inference-engine/internal/registry"
 )
 
@@ -44,9 +46,21 @@ func main() {
 	}
 
 	h := api.NewHandler(r, reg, cfg.QueueTimeout, cfg.RequestTimeout, cfg.AgingInterval, cfg.TraceCORSOrigin)
+	var runner *loadgen.Runner
+	if cfg.LoadTest {
+		runner = loadgen.NewRunner(selfURL(cfg.HTTPAddr)+"/v1/completions",
+			loadgen.Limits{MaxConcurrency: cfg.LoadTestMaxConcurrency, MaxRequests: cfg.LoadTestMaxRequests},
+			cfg.RequestTimeout+5*time.Second)
+		h.EnableLoadTest(runner)
+		log.Printf("load test API: on (max concurrency %d, max requests %d)", cfg.LoadTestMaxConcurrency, cfg.LoadTestMaxRequests)
+	}
 	mux := api.NewMux(h)
 
 	srv := &http.Server{Addr: cfg.HTTPAddr, Handler: mux}
+	if runner != nil {
+		// its requests go to this server; end them so Shutdown can finish
+		srv.RegisterOnShutdown(runner.Stop)
+	}
 	// Trace streams never end on their own; close them so Shutdown can finish.
 	srv.RegisterOnShutdown(reg.CloseTaps)
 	go srv.ListenAndServe()
@@ -60,4 +74,17 @@ func main() {
 
 	srv.Shutdown(ctx)
 	reg.Close()
+}
+
+// selfURL is how the load test reaches this server: a ":8080" or "0.0.0.0"
+// listen address is dialled on loopback.
+func selfURL(addr string) string {
+	host, port, err := net.SplitHostPort(addr)
+	if err != nil {
+		return "http://" + addr
+	}
+	if host == "" || host == "0.0.0.0" || host == "::" {
+		host = "127.0.0.1"
+	}
+	return "http://" + net.JoinHostPort(host, port)
 }

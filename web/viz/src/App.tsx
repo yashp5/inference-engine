@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import type { CatalogEntry } from "./trace/load";
+import { LIVE_ROUTE_KEY } from "./view/Header";
 import Compare from "./view/Compare";
 import LiveViewer from "./view/LiveViewer";
 import { useCatalog, useLoadedTrace, useLoadedTraces } from "./view/useTrace";
@@ -41,6 +42,13 @@ function setUrl(route: Route) {
   }
   // keep the comma readable in ?compare=a,b
   url.search = params.toString().replace(/%2C/gi, ",");
+  if (route.kind === "live") {
+    try {
+      localStorage.setItem(LIVE_ROUTE_KEY, url.search);
+    } catch {
+      // storage blocked: "live" falls back to localhost:8080
+    }
+  }
   window.history.replaceState(null, "", url);
 }
 
@@ -54,6 +62,9 @@ function defaultPair(entries: CatalogEntry[]): string[] | undefined {
 function App() {
   const catalog = useCatalog();
   const [route, setRoute] = useState(initialRoute);
+  useEffect(() => {
+    if (route.kind === "live") setUrl(route); // normalizes the URL and remembers it for "live"
+  }, [route]);
   const entries = catalog.status === "ready" ? catalog.value : undefined;
   const pair = entries && defaultPair(entries);
 

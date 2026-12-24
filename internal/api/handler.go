@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/yashp5/inference-engine/internal/loadgen"
 	"github.com/yashp5/inference-engine/internal/queue"
 	"github.com/yashp5/inference-engine/internal/registry"
 	"github.com/yashp5/inference-engine/internal/types"
@@ -31,6 +32,7 @@ type Handler struct {
 	requestTimeout  time.Duration
 	agingInterval   time.Duration
 	traceCORSOrigin string
+	loadtest        *loadgen.Runner // nil unless -loadtest
 }
 
 func NewHandler(r RateLimiter, reg *registry.Registry, queueTimeout time.Duration, requestTimeout time.Duration, agingInterval time.Duration, traceCORSOrigin string) *Handler {

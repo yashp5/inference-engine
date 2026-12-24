@@ -101,6 +101,18 @@ export function Controls({ playback, speeds = STEP_SPEEDS, stepHint = "step" }: 
   );
 }
 
+/** Remembered by App when a live stream opens, so "live" goes back to it. */
+export const LIVE_ROUTE_KEY = "viz.liveRoute";
+const DEFAULT_LIVE_ROUTE = "?live=http://localhost:8080&model=default";
+
+function liveHref(): string {
+  try {
+    return localStorage.getItem(LIVE_ROUTE_KEY) ?? DEFAULT_LIVE_ROUTE;
+  } catch {
+    return DEFAULT_LIVE_ROUTE; // storage blocked
+  }
+}
+
 /**
  * Traces as text options, like the speeds; labelled by policy unless two
  * share one. "compare" opens static and continuous side by side.
@@ -111,7 +123,7 @@ export function TracePicker({ catalog, file, onSelect, onCompare, comparing = fa
   onSelect: (file: string) => void;
   onCompare?: () => void;
   comparing?: boolean;
-  /** Showing a live stream: a pressed "live" option after the traces. */
+  /** Showing a live stream: "live" (always offered, last) is pressed. */
   live?: boolean;
 }) {
   const policies = catalog.map((entry) => entry.policy);
@@ -135,13 +147,16 @@ export function TracePicker({ catalog, file, onSelect, onCompare, comparing = fa
           </button>
         </>
       )}
-      {live && (
-        <>
-          <span className="sep" aria-hidden>·</span>
-          <button type="button" className="text-button" aria-pressed title="Streaming from the engine">
-            live
-          </button>
-        </>
+      <span className="sep" aria-hidden>·</span>
+      {live ? (
+        <button type="button" className="text-button" aria-pressed title="Streaming from the engine">
+          live
+        </button>
+      ) : (
+        // a page load, like any ?live= link: the route is read from the URL
+        <a className="text-button" href={liveHref()} title="Stream a running engine (Go server with -trace)">
+          live
+        </a>
       )}
     </div>
   );

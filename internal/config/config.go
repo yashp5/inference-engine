@@ -30,6 +30,9 @@ type Config struct {
 	TraceFile              string // -traceFile; "{model}" is replaced per model
 	TraceCORSOrigin        string // -traceCORSOrigin
 	TraceWorkload          string // -traceWorkload, e.g. "loadtest c=8 mix=16:0.8,256:0.2"
+	LoadTest               bool   // -loadtest
+	LoadTestMaxConcurrency int    // -loadtestMaxConcurrency
+	LoadTestMaxRequests    int    // -loadtestMaxRequests
 }
 
 type PipelineConfig struct {
@@ -68,6 +71,9 @@ func Load() *Config {
 	traceFile := flag.String("traceFile", "", "also write each model's trace as JSONL; use {model} with several models")
 	traceCORSOrigin := flag.String("traceCORSOrigin", "", "Access-Control-Allow-Origin for the trace endpoint")
 	traceWorkload := flag.String("traceWorkload", "", "label written to the trace header")
+	loadTest := flag.Bool("loadtest", false, "serve /v1/loadtest, so the visualizer can start load tests against this server; never on a public server")
+	loadTestMaxConcurrency := flag.Int("loadtestMaxConcurrency", 64, "largest concurrency /v1/loadtest accepts")
+	loadTestMaxRequests := flag.Int("loadtestMaxRequests", 2000, "most requests one /v1/loadtest run may send")
 	flag.Parse()
 
 	return &Config{
@@ -95,5 +101,8 @@ func Load() *Config {
 		TraceFile:              *traceFile,
 		TraceCORSOrigin:        *traceCORSOrigin,
 		TraceWorkload:          *traceWorkload,
+		LoadTest:               *loadTest,
+		LoadTestMaxConcurrency: *loadTestMaxConcurrency,
+		LoadTestMaxRequests:    *loadTestMaxRequests,
 	}
 }

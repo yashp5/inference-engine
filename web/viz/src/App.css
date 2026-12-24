@@ -63,6 +63,8 @@ p { margin: 0; }
   cursor: pointer;
   font-variant-numeric: tabular-nums;
 }
+/* "live" in the trace picker is a link; it should read like the buttons */
+a.text-button { font: inherit; text-decoration: none; }
 .text-button:hover { color: var(--ink); background: var(--wash); }
 .text-button.play { color: var(--ink); font-weight: 600; min-width: 68px; text-align: left; }
 .text-button[aria-pressed="true"] {
@@ -107,6 +109,28 @@ input:focus-visible { outline: 2px solid var(--hue-0); outline-offset: 2px; }
   white-space: nowrap;
 }
 .lag { display: inline-flex; align-items: baseline; gap: 8px; }
+
+/* Live mode: a load test against the watched engine (server -loadtest).
+   Inputs are underlined text in the page's inks, not boxes. */
+.load-panel { font-size: 12px; gap: 14px; align-items: baseline; }
+.load-panel label { display: inline-flex; align-items: baseline; gap: 6px; }
+.load-panel input {
+  padding: 1px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--axis);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.load-panel input:disabled { color: var(--ink-2); border-bottom-color: var(--grid); }
+.load-panel input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+.load-panel input::-webkit-inner-spin-button { display: none; }
+.load-panel .text-button.play { font-size: 13px; min-width: 0; }
+/* one line: the result is cut with an ellipsis and shown whole on hover */
+.load-panel .load-status { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.load-panel { flex-wrap: nowrap; }
 .lag .quiet { min-width: 7ch; text-align: right; }
 .live-dot { color: var(--good); }
 .live-dot span { font-size: 9px; vertical-align: 1px; }

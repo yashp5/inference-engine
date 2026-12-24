@@ -8,6 +8,7 @@ import { connectLive, liveUrl } from "../sources/live";
 import type { LiveStatus, LiveTrace } from "../sources/live";
 import type { CatalogEntry, LoadedTrace } from "../trace/load";
 import { Controls, Scrubber, StepInfo, TracePicker } from "./Header";
+import LoadPanel from "./LoadPanel";
 import { useKeyboard } from "./keys";
 import { REAL_TIME_SPEEDS } from "./speeds";
 import { ReplayBody } from "./Viewer";
@@ -48,7 +49,8 @@ function LiveViewer({ origin, model, catalog, onSelectTrace, onCompare }: LiveVi
   const [status, setStatus] = useState<LiveStatus>({ kind: "connecting" });
   const [received, setReceived] = useState<Received>();
   const master = useMemo(() => createPlayback(0, LIVE_SPEED * 1_000_000, { live: true }), []);
-  useClock(master);
+  // no frame cap: slow frames under load must not put the view behind
+  useClock(master, Infinity);
   const url = liveUrl(origin, model);
 
   useEffect(() => {
@@ -77,13 +79,15 @@ function LiveViewer({ origin, model, catalog, onSelectTrace, onCompare }: LiveVi
   }, [url, model, master]);
 
   const nav = { catalog, onSelectTrace, onCompare };
-  if (!received) return <Waiting status={status} url={url} {...nav} />;
-  return <LiveBody received={received} status={status} master={master} origin={origin} {...nav} />;
+  if (!received) return <Waiting status={status} url={url} origin={origin} model={model} {...nav} />;
+  return <LiveBody received={received} status={status} master={master} origin={origin} model={model} {...nav} />;
 }
 
-function Waiting({ status, url, catalog, onSelectTrace, onCompare }: {
+function Waiting({ status, url, origin, model, catalog, onSelectTrace, onCompare }: {
   status: LiveStatus;
   url: string;
+  origin: string;
+  model: string;
   catalog: CatalogEntry[];
   onSelectTrace: (file: string) => void;
   onCompare?: () => void;
@@ -101,16 +105,18 @@ function Waiting({ status, url, catalog, onSelectTrace, onCompare }: {
           <p className={status.kind === "error" ? "status error" : "status"}>{text}</p>
           <TracePicker catalog={catalog} onSelect={onSelectTrace} onCompare={onCompare} live />
         </div>
+        {status.kind !== "error" && <LoadPanel origin={origin} model={model} />}
       </header>
     </div>
   );
 }
 
-function LiveBody({ received, status, master, origin, catalog, onSelectTrace, onCompare }: {
+function LiveBody({ received, status, master, origin, model, catalog, onSelectTrace, onCompare }: {
   received: Received;
   status: LiveStatus;
   master: LivePlayback;
   origin: string;
+  model: string;
   catalog: CatalogEntry[];
   onSelectTrace: (file: string) => void;
   onCompare?: () => void;
@@ -172,6 +178,7 @@ function LiveBody({ received, status, master, origin, catalog, onSelectTrace, on
           <Scrubber playback={master} label="Time" />
           <TracePicker catalog={catalog} onSelect={onSelectTrace} onCompare={onCompare} live />
         </div>
+        <LoadPanel origin={origin} model={model} />
       </header>
       <ReplayBody trace={trace} playback={playback} state={state} sharedHistory={sharedHistory} />
       <footer className="footnote quiet small">

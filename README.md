@@ -208,7 +208,7 @@ cd inference-engine
 # for bench/analyze.py; the worker itself
 # needs grpcio, grpcio-tools, grpcio-reflection, protobuf and llama-cpp-python.)
 python3 -m venv cmd/worker/venv
-cmd/worker/venv/bin/pip install -r requirements.txt
+cmd/worker/venv/bin/pip install -r cmd/worker/requirements.txt
 
 # Download a model (example)
 mkdir -p models/
@@ -234,6 +234,40 @@ To use continuous batching instead of the default static batching, start both si
 cmd/worker/venv/bin/python cmd/worker/worker.py --model-path "$MODEL_PATH" --engine-slots 8
 go run ./cmd/server -continuousBatching -engineSlots 8
 ```
+
+### Live mode: watch the engine in the visualizer
+
+The visualizer (`web/viz/`) replays recorded traces of the engine, step by step: slots and their KV cache, the waiting queue, each step's prefill and decode tokens. It is published at **https://yashp5.github.io/inference-engine/**. Its **live** mode streams the trace of an engine running on your machine instead, and can start load tests against it.
+
+Live mode needs continuous batching. Run the worker and the server, with tracing and the load test API on:
+
+```bash
+# terminal 1: the worker
+cmd/worker/venv/bin/python cmd/worker/worker.py --model-path "$MODEL_PATH" --engine-slots 8 --max-threads 16
+
+# terminal 2: the server; the CORS origin is the page that will watch it
+go run ./cmd/server -continuousBatching -engineSlots 8 -trace -loadtest \
+  -traceCORSOrigin=https://yashp5.github.io
+```
+
+Then open the published site, choose **live** in the trace picker (it connects to `http://localhost:8080`, model `default`), and press **▶ run** in the load test row. Requests arrive in the queue, take slots, and finish as the engine runs them.
+
+- **Browsers:** Chrome and Firefox let an https page connect to `http://localhost`; Safari doesn't, so in Safari run the viewer locally (below). Recent Chrome versions ask whether the site may access devices on your local network: allow it, or live mode can't connect.
+- **One origin per server:** `-traceCORSOrigin` takes a single origin. To watch from the local viewer instead, restart the server with `-traceCORSOrigin=http://localhost:5173`.
+- **Another server or model:** open `?live=<server origin>&model=<name>` on the site, e.g. `https://yashp5.github.io/inference-engine/?live=http://localhost:9090&model=default`. The site remembers the last one.
+- **Load tests:** `-loadtest` serves `/v1/loadtest`, which sends real requests to this server's own `/v1/completions`. One run at a time, capped by `-loadtestMaxConcurrency` and `-loadtestMaxRequests`. Anyone who can reach the server can start one, so never use `-loadtest` on a server open to the internet. Load from the command line shows up in live mode too: `go run ./bench -concurrency 8 -totalRequest 24 -maxTokensDist 16:0.8,256:0.2`.
+- **Recording a trace:** add `-traceFile=web/viz/fixtures/<name>.jsonl` (and `-traceWorkload` to describe it). The file is truncated when the server starts, so give each recording a new name. Stop the server with Ctrl-C so the file is flushed. Token text is left out unless you pass `-traceText`.
+
+To run the viewer itself locally (needs Node and pnpm):
+
+```bash
+cd web/viz
+pnpm install
+pnpm dev     # http://localhost:5173; start the server with -traceCORSOrigin=http://localhost:5173
+pnpm test    # type check and tests
+```
+
+The site redeploys from `.github/workflows/viz-pages.yml` on every push to `main` that touches `web/viz/`.
 
 To regenerate protobuf code after editing `proto/inference.proto`:
 
@@ -274,6 +308,14 @@ Go server flags (`go run ./cmd/server -h`):
 | `-rateLimitN`, `-rateLimitWindow` | `100`, `1s` | Token bucket: N requests per window |
 | `-rateLimitBucketTTL` | `5m` | Drop a client's bucket after this long idle |
 | `-rateLimitSweepInterval` | `1m` | How often idle buckets are swept |
+| `-trace` | `false` | Serve the live trace at `GET /v1/engine/trace` (continuous-batching models) |
+| `-traceCORSOrigin` | none | `Access-Control-Allow-Origin` for the trace and load test endpoints, e.g. `https://yashp5.github.io` |
+| `-traceFile` | none | Also record each model's trace as JSONL; `{model}` is replaced per model. Truncated on start |
+| `-traceText` | `false` | Include token text in traces |
+| `-traceWorkload` | none | Description written to the trace header |
+| `-loadtest` | `false` | Serve `/v1/loadtest`, so the visualizer can start load tests. Local use only |
+| `-loadtestMaxConcurrency` | `64` | Largest concurrency `/v1/loadtest` accepts |
+| `-loadtestMaxRequests` | `2000` | Most requests one load test may send |
 
 Python worker flags (`cmd/worker/worker.py`):
 
@@ -547,6 +589,25 @@ Returns 200 `{"status": "ok"}` when the gRPC connection to the worker is ready, 
 ```
 
 `in_flight` counts requests past the rate limiter that haven't been answered, queued ones included. `engine` is the worker's latest step stats; it appears only in continuous mode while an engine stream is live.
+
+### GET /v1/engine/trace
+
+With `-trace`: a server-sent event stream of the engine's trace for `?model=<name>` (default model if empty), one JSON trace event per `data:` line. The first event is a header describing the engine; then come gateway arrivals and the engine's events and step stats. A client that falls behind gets a `gap` event and resyncs from the next step's snapshot. The visualizer's live mode reads it.
+
+### /v1/loadtest
+
+With `-loadtest`: a closed-loop load test against this server.
+
+- `POST` starts one, returning 202 with its status, 400 for a bad spec, or 409 if one is running:
+
+  ```json
+  {"model": "default", "concurrency": 8, "requests": 24,
+   "max_tokens": "16:0.8,256:0.2", "prompt_tokens": "8:0.35,64:0.3,160:0.2,240:0.15"}
+  ```
+
+  `max_tokens` and `prompt_tokens` are `tokens:weight` mixes; an empty `prompt_tokens` sends a 5-token prompt.
+- `GET` returns the current or last run: `state` (`idle`, `running`, `done`, `stopped`), `sent`, `ok`, `rejected`, `timed_out`, `failed`, `wall_ms`, `p50_ms`, `p95_ms`.
+- `DELETE` stops a run.
 
 ## How This Compares to Production Systems
 

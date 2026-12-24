@@ -2,12 +2,15 @@
 # recorded traces bundled. Needs Settings → Pages → Source: "GitHub Actions"
 # on the repository.
 #
-# Manual for now (Actions → viz pages → Run workflow): the site goes out once
-# live mode (F7) lands. Then add a push trigger:
-#   push: { branches: [main], paths: [web/viz/**, .github/workflows/viz-pages.yml] }
+# Runs on every push to main that touches the viewer, and by hand from
+# Actions → viz pages → Run workflow. The site is static: its live mode
+# connects to an engine the visitor runs locally (see the README).
 name: viz pages
 
 on:
+  push:
+    branches: [main]
+    paths: [web/viz/**, .github/workflows/viz-pages.yml]
   workflow_dispatch:
 
 permissions:

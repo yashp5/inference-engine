@@ -15,6 +15,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/yashp5/inference-engine/internal/loadgen"
 	"github.com/yashp5/inference-engine/internal/types"
 )
 
@@ -63,7 +64,7 @@ func main() {
 		}
 	}
 
-	mixEntry, err := parseMix(*maxTokensDistPtr)
+	maxMix, err := loadgen.ParseMix(*maxTokensDistPtr)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "cannot parse mix entry: %v\n", err)
 		os.Exit(1)
@@ -74,7 +75,7 @@ func main() {
 			total = *reqPerWorkerPtr * level
 		}
 
-		workload := buildWorkload(mixEntry, total, *seedPtr)
+		workload := loadgen.BuildWorkload(maxMix, total, *seedPtr)
 
 		b := NewBenchmark(*targetUrlPtr, *labelPtr, *timeoutPtr, total, level, workload)
 

@@ -94,3 +94,13 @@ test("the clock advances by frame time, caps long gaps, and stops cleanly", () =
   fire(7000);
   expect(playback.getSnapshot().position).toBeCloseTo(1.5);
 });
+
+test("an uncapped clock (live) keeps every millisecond of a slow frame", () => {
+  const playback = createPlayback(10_000_000, 1_000_000, { live: true });
+  const { frames, fire } = fakeFrames();
+  startClock(playback, frames, Infinity);
+  playback.play();
+  fire(1000);
+  fire(1250); // a 250 ms frame under load counts in full at 1×
+  expect(playback.getSnapshot().position).toBeCloseTo(250_000);
+});
